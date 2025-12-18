@@ -1,0 +1,63 @@
+CREATE:new and create route
+GET-->/Listig/new --->       form
+                               |
+                               |
+                               |
+ post--->listing    submit  < -- 
+
+
+
+
+
+*****************************
+UPDATE: edit and upadate route
+get --> /listing/:id/edit--> edit form
+                                   |
+                                   |
+                                submit
+put--> /listing/:id
+
+
+
+
+
+**************************************
+//what is EJS MATE: it is also know as include parcial it is help to create the layouts
+
+
+
+
+
+
+**********************************
+//navbar:
+https://getbootstrap.com/docs/5.3/components/navbar/
+
+
+
+
+
+
+**************************************************
+middleware: it is the intermediary
+request----->middleware------->response
+
+* in express middleware ocurrse function that is work perform after request and before response
+
+common middleware function:
+*methodeOverride:set update  function
+*bodyParser
+*express.static
+*express.urlencoded
+
+
+what do middleware:
+* execute any code
+* make changes to the request and the response object
+* end the request response cycle
+* call the next middleware function in the stack
+
+
+
+
+

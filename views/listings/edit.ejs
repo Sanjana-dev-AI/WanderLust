@@ -1,0 +1,37 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+</style>
+<body>
+<h1>Edit Listing</h1>
+
+<form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
+    <input name="listing[title]" value="<%= listing.title %>" type="text" placeholder="Enter title" required>
+    <hr>
+    
+    <textarea name="listing[description]" placeholder="Enter description" required><%= listing.description %></textarea>
+    <hr>
+    
+    <input name="listing[image]" value="<%= listing.image %>" type="text" placeholder="Enter image URL">
+    <hr>
+    
+    <input name="listing[price]" value="<%= listing.price %>" type="number" placeholder="Enter price" required>
+    <hr>
+    
+    <input name="listing[location]" value="<%= listing.location %>" type="text" placeholder="Enter location" required>
+    <hr>
+    
+    <input name="listing[country]" value="<%= listing.country %>" type="text" placeholder="Enter country" required>
+    <hr>
+    
+    <button>Edit Listing</button>
+</form>
+
+</body>
+</html>

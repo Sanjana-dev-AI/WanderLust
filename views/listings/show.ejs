@@ -1,0 +1,39 @@
+<% layout("/layouts/boilerplate") %>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to right, #ffdde1, #ee9ca7);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+</style>
+<body>
+
+<h1>Listing Details</h1>
+ <img 
+  src="<%= listing.image %>" 
+  class="card-img-top listing-image" 
+  alt="<%= listing.title %>">
+
+<ul>
+  <li>Title: <%= listing.title %></li>
+  <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>
+  <li>Description: <%= listing.description %></li>
+  <li>Location: <%= listing.location %></li>
+  <li>Country: <%= listing.country %></li>
+</ul>
+
+<br>
+
+<a href="/listings/<%= listing._id %>/edit" class="edit-btn">Edit Listing</a>
+
+
+<br><br>
+
+<form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+    <button type="submit">Delete Listing</button>
+</form>
+
+</body>
+
