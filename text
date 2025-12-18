@@ -45,10 +45,10 @@ request----->middleware------->response
 * in express middleware ocurrse function that is work perform after request and before response
 
 common middleware function:
-*methodeOverride:set update  function
-*bodyParser
-*express.static
-*express.urlencoded
+* methodeOverride:set update  function
+* bodyParser
+* express.static
+* express.urlencoded
 
 
 what do middleware:
@@ -57,7 +57,50 @@ what do middleware:
 * end the request response cycle
 * call the next middleware function in the stack
 
+*** USING next: in this condition middleware not send the response it means middleware call to next middleware
+
+theire are following type of middleware 
+1. application type middleware
+2. router-level middleware
+3. error handaling middleware
+4. built in middleware
+5. third party middleware
+
+
+*************************************************
+* Creating UTILITY middleware: it is work just like a loggger(it is help to print anything on theconsole window)
 
 
 
+* middleware w0rk as a callback function
+
+
+
+
+*****************************************************
+* API Token as query string:let create a middleware for an api that chacks if the access token was passed in the query string or not
+
+
+
+****************************************************
+HANDLING ERROR:express default error handler
+
+
+
+
+*************************************************
+HTTP response  status codes
+1. informational response (100-199)
+2. successful response (200-299)
+3. redirection massage (300-399)
+4. client error response (400-499)
+5. server error response(500-599)
+
+
+
+
+*****************************************************
+MONGOOSE ERROR:
+1. validation error
+2. cast error
 
