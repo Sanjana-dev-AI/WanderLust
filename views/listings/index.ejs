@@ -1,4 +1,5 @@
 <% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/style.css">
 
     <!--
 <form action="/listings/new" method="GET">
@@ -111,9 +112,8 @@
 }
 </style>
 
-<div class="container mt-5">
+  <hr>
   <h1 class="mb-4 text-center">All Listings</h1>
-
   <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
     <% for(let listing of allListings) { %>
       <div class="col">
@@ -155,6 +155,6 @@
         </div>
       </div>
     <% } %>
-  </div>
+
 </div>
 

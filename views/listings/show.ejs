@@ -1,18 +1,7 @@
 <% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/style.css">
 <style>
-  body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(to right, #ffdde1, #ee9ca7);
-    min-height: 100vh;
-    padding: 20px;
-  }
- body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(to right, #ffdde1, #ee9ca7);
-  min-height: 100vh;
-  padding: 20px;
-  margin: 0;
-}
+
 
 h1 {
   text-align: center;
@@ -26,6 +15,7 @@ h1 {
   display: flex;
   justify-content: flex-start;
   max-width: 900px;
+  height:630px;
   margin: 0 auto;
   gap: 30px;
   flex-wrap: wrap;
@@ -216,6 +206,7 @@ h1 {
 }
 
 </style>
+<h1> Show room details</h1>
 
 <div class="listing-container">
 
@@ -240,7 +231,7 @@ h1 {
     src="<%= listing.image %>" 
     class="listing-image" 
     alt="<%= listing.title %>" 
-    style="width: 100%; max-width: 600px; height: auto; object-fit: cover; border-radius: 12px;"
+    style="width: 1000%; max-width: 600px; height: 300px; object-fit: cover; border-radius: 12px;"
 >
     <ul>
       <li>Title: <%= listing.title %></li>

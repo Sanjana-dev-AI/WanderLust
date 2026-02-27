@@ -55,10 +55,31 @@ app.get('/listings/:id',async(req,res)=>{
     res.render("listings/show",{listing});
 })
 //create route;
-app.post('/listings',async(req,res)=>{ const newListing=new Listing(req.body.listing);
+// app.post('/listings',async(req,res)=>{ const newListing=new Listing(req.body.listing);
+//     await newListing.save();
+//     res.redirect("/listings");
+// });
+
+
+app.post("/listings", async (req, res) => {
+  try {
+    const { title, price, description, location, country, image } = req.body;
+
+    if(!title || title.trim() === "") {
+      return res.status(400).send("fill the all information");
+    }
+
+    const newListing = new Listing({ title, price, description, location, country, image });
     await newListing.save();
     res.redirect("/listings");
+  } catch (e) {
+    console.log(e);
+    res.status(500).send(e.message);
+  }
 });
+
+
+
 //edit route
 app.get('/listings/:id/edit',async(req,res)=>{
      const id = req.params.id.trim(); // 👈 VERY IMPORTANT
