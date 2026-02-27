@@ -1,10 +1,115 @@
 <% layout("/layouts/boilerplate") %>
-<body>
+
     <!--
 <form action="/listings/new" method="GET">
     <button type="submit">Create new Listing</button>
 </form>
 -->
+<style>
+  /* =========================
+   LISTING PAGE STYLING
+========================= */
+
+/* Card Styling */
+.listing-card {
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+}
+
+.listing-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Image Wrapper */
+.card-img-wrapper {
+  overflow: hidden;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Image Zoom Effect */
+.card-img-top {
+  transition: transform 0.5s ease;
+}
+
+.listing-card:hover .card-img-top {
+  transform: scale(1.08);
+}
+
+/* Overlay Effect */
+.overlay-custom {
+  background: rgba(0,0,0,0.4);
+  opacity: 0;
+  transition: 0.4s ease;
+}
+
+.listing-card:hover .overlay-custom {
+  opacity: 1;
+}
+
+/* Heart Text */
+.heart-icon {
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  animation: fadeInUp 0.4s ease;
+}
+
+/* Price Badge */
+.price-overlay {
+  border-radius: 0 0 12px 0;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(135deg, #ff385c, #e03150);
+}
+
+/* Card Body */
+.card-body {
+  padding: 18px;
+}
+
+.card-title {
+  font-weight: 600;
+  font-size: 18px;
+}
+
+.card-text {
+  font-size: 14px;
+  color: #777;
+}
+
+/* Booking Button */
+.booking-btn {
+  background-color: #ff385c;
+  border: none;
+  border-radius: 10px;
+  padding: 8px 0;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.booking-btn:hover {
+  background-color: #e03150;
+  transform: scale(1.05);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
 
 <div class="container mt-5">
   <h1 class="mb-4 text-center">All Listings</h1>
@@ -28,7 +133,16 @@
 
 
             <div class="price-overlay position-absolute top-0 start-0 bg-danger text-white px-2 py-1">
-              ₹ <%= listing.price.toLocaleString("en-IN") %>/night
+            ₹ 
+
+  Price ₹ :
+  <%= listing.price 
+      ? listing.price.toLocaleString("en-IN") 
+      : "Not Available" 
+  %>
+
+
+  
             </div>
           </div>
           <div class="card-body d-flex flex-column">
@@ -44,5 +158,3 @@
   </div>
 </div>
 
-</body>
-</html>

@@ -1,40 +1,200 @@
 <% layout("/layouts/boilerplate") %>
-<body>
-  <div class="form-container">
-    <h1>Create a New Listing</h1>
-    <form action="/listings" method="POST" class="listing-form">
-      <div class="form-group">
-        <label for="title">Title</label>
-        <input id="title" name="listing[title]" placeholder="Enter title" type="text" required>
-      </div>
+<style>
+  /* =========================
+   CREATE LISTING FORM STYLE
+========================= */
 
-      <div class="form-group">
-        <label for="description">Description</label>
-        <textarea id="description" name="listing[description]" placeholder="Enter description" required></textarea>
-      </div>
+/* Page Background */
+body {
+  background: linear-gradient(135deg, #abc7e3, #eef1f5);
+}
 
-      <div class="form-group">
-        <label for="image">Image URL</label>
-        <input id="image" name="listing[image]" placeholder="Enter image URL" type="text">
-      </div>
+/* Form Container */
+.form-container {
+  max-width: 600px;
+  margin: 60px auto;
+  padding: 35px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+  animation: fadeIn 0.6s ease;
+}
 
-      <div class="form-group">
-        <label for="price">Price</label>
-        <input id="price" name="listing[price]" placeholder="Enter price" type="number" required>
-      </div>
+/* Heading */
+.form-container h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 600;
+  color: #333;
+}
 
-      <div class="form-group">
-        <label for="location">Location</label>
-        <input id="location" name="listing[location]" placeholder="Enter location" type="text" required>
-      </div>
+/* Form Group */
+.form-group {
+  margin-bottom: 18px;
+}
 
-      <div class="form-group">
-        <label for="country">Country</label>
-        <input id="country" name="listing[country]" placeholder="Enter country" type="text" required>
-      </div>
+/* Labels */
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 6px;
+  display: block;
+  color: #444;
+}
 
-      <button type="submit" class="btn-submit">Add Listing</button>
-    </form>
-  </div>
-</body>
-</html>
+/* Inputs & Textarea */
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+/* Focus Effect */
+.form-control:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 3px rgba(255,56,92,0.15);
+  outline: none;
+}
+
+/* Textarea height */
+textarea.form-control {
+  resize: none;
+  height: 100px;
+}
+
+/* Validation */
+.invalid-feedback {
+  font-size: 12px;
+  color: #e03150;
+}
+
+/* Submit Button */
+.btn-submit {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff385c, #e03150);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Hover */
+.btn-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255,56,92,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+  .form-container {
+    margin: 30px 15px;
+    padding: 25px;
+  }
+}
+</style>
+
+<div class="form-container">
+  <h1>Create a New Listing</h1>
+
+  <form 
+    action="/listings" 
+    method="POST" 
+    class="listing-form needs-validation" 
+    novalidate
+  >
+    <div class="form-group">
+      <label for="title">Title</label>
+      <input 
+        id="title" 
+        name="listing[title]" 
+        placeholder="Enter title" 
+        type="text" 
+        class="form-control"
+        required
+      >
+      <div class="invalid-feedback">Title is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Description</label>
+      <textarea 
+        id="description" 
+        name="listing[description]" 
+        placeholder="Enter description" 
+        class="form-control"
+        required
+      ></textarea>
+      <div class="invalid-feedback">Description is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="image">Image URL</label>
+      <input 
+        id="image" 
+        name="listing[image]" 
+        placeholder="Enter image URL" 
+        type="text" 
+        class="form-control"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="price">Price</label>
+      <input 
+        id="price" 
+        name="listing[price]" 
+        placeholder="Enter price" 
+        type="number" 
+        class="form-control"
+        required
+      >
+      <div class="invalid-feedback">Price is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="location">Location</label>
+      <input 
+        id="location" 
+        name="listing[location]" 
+        placeholder="Enter location" 
+        type="text" 
+        class="form-control"
+        required
+      >
+      <div class="invalid-feedback">Location is required</div>
+    </div>
+
+    <div class="form-group">
+      <label for="country">Country</label>
+      <input 
+        id="country" 
+        name="listing[country]" 
+        placeholder="Enter country" 
+        type="text" 
+        class="form-control"
+        required
+      >
+      <div class="invalid-feedback">Country is required</div>
+    </div>
+
+    <button type="submit" class="btn-submit">Add Listing</button>
+  </form>
+</div>

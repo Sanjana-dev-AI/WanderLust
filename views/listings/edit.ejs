@@ -6,10 +6,112 @@
     min-height: 100vh;
     padding: 20px;
 }
+/* =========================
+   EDIT LISTING PAGE STYLE
+========================= */
+
+/* Page Layout Fix */
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+  margin: 0;
+  display: flex;
+  flex-direction: column;   /* Important */
+}
+
+/* Main Content Wrapper */
+.main-content {
+  flex: 1;   /* Pushes footer down */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+/* Form Card */
+form {
+  width: 100%;
+  max-width: 550px;
+  background: #d8bcbc;
+  padding: 35px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: #333;
+}
+
+/* Remove hr */
+hr {
+  display: none;
+}
+
+/* Input & Textarea */
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #ff385c;
+  box-shadow: 0 0 0 3px rgba(255,56,92,0.15);
+  outline: none;
+}
+
+textarea {
+  resize: none;
+  height: 100px;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff385c, #e03150);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255,56,92,0.3);
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
 </style>
 <body>
-<h1>Edit Listing</h1>
+  <center>
+<h1>Edit Listings</h1>
 
 <form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
     <input name="listing[title]" value="<%= listing.title %>" type="text" placeholder="Enter title" required>
@@ -29,9 +131,11 @@
     
     <input name="listing[country]" value="<%= listing.country %>" type="text" placeholder="Enter country" required>
     <hr>
-    
+   
     <button>Edit Listing</button>
+
 </form>
+</center>
 
 </body>
 </html>

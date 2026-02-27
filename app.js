@@ -66,19 +66,18 @@ const listing = await Listing.findById(id);
 
     res.render("listings/edit",{listing});
 });
-//update route
-app.put('/listings/:id',async(req,res)=>{
-    let {id}=req.params;
-    await Listing.findByIdAndUpdate(id,{...req.body.listing});
-   res.redirect(`/listings`);
+// update route
+app.put('/listings/:id', async (req, res) => {
+  let { id } = req.params;
+  await Listing.findByIdAndUpdate(id, { ...req.body.listing });
+  res.redirect('/listings');
 });
 
-//delete route
-app.delete('/listings/:id',async(req,res)=>{
-    let {id}=req.params;
-    let deleteListing= await Listing.findByIdAndDelete(id);
-    console.log("Deleted Listing:", deleteListing);
-    res.redirect("/listings");
+// delete route
+app.delete('/listings/:id', async (req, res) => {
+  let { id } = req.params;
+  await Listing.findByIdAndDelete(id);
+  res.redirect('/listings');
 });
 
 /*

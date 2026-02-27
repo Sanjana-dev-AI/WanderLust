@@ -5,35 +5,162 @@
     background: linear-gradient(to right, #ffdde1, #ee9ca7);
     min-height: 100vh;
     padding: 20px;
+  }
+ body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #ffdde1, #ee9ca7);
+  min-height: 100vh;
+  padding: 20px;
+  margin: 0;
 }
 
+h1 {
+  text-align: center;
+  color: #ff385c;
+  margin-bottom: 25px;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* LISTING CARD CONTAINER */
+.listing-container {
+  display: flex;
+  justify-content: flex-start;
+  max-width: 900px;
+  margin: 0 auto;
+  gap: 30px;
+  flex-wrap: wrap;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+  overflow: hidden;
+}
+
+/* IMAGE RIGHT SIDE */
+.listing-image {
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  border-left: 1px solid #7fb7ec;
+  border-radius: 0 12px 12px 0;
+  box-shadow: inset 0 0 0 rgba(0,0,0,0);
+  transition: transform 0.3s ease;
+}
+
+.listing-image:hover {
+  transform: scale(1.02);
+}
+
+/* DETAILS LEFT SIDE */
+.listing-details {
+  width: 55%;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+/* DETAIL LIST */
+.listing-details ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+}
+
+.listing-details li {
+  margin-bottom: 10px;
+  font-size: 15px;
+  color: #333;
+}
+
+/* BUTTONS BELOW DETAILS */
+.button-group {
+  display: flex;
+  gap: 15px;
+}
+
+.edit-btn,
+.delete-btn {
+  flex: initial; /* same width */
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  text-decoration: none;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.edit-btn {
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+}
+
+.edit-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+.delete-btn {
+  background: linear-gradient(135deg, #ff385c, #e03150);
+  border: none;
+}
+
+.delete-btn:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #e03150, #ff385c);
+}
+
+#delete-form {
+  margin: 0;
+}
+
+/* RESPONSIVE: MOBILE */
+@media (max-width: 768px) {
+  .listing-container {
+    flex-direction: column-reverse; /* image on top or bottom */
+    border-radius: 12px;
+  }
+  .listing-image,
+  .listing-details {
+    width: 100%;
+  }
+  .button-group {
+    flex-direction: row;
+  }
+}
 </style>
-<body>
 
-<h1>Listing Details</h1>
- <img 
-  src="<%= listing.image %>" 
-  class="card-img-top listing-image" 
-  alt="<%= listing.title %>">
+<div class="listing-container">
 
-<ul>
-  <li>Title: <%= listing.title %></li>
-  <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>
-  <li>Description: <%= listing.description %></li>
-  <li>Location: <%= listing.location %></li>
-  <li>Country: <%= listing.country %></li>
-</ul>
+  <div class="listing-details">
+        <img 
+    src="<%= listing.image %>" 
+    class="listing-image" 
+    alt="<%= listing.title %>"
+  >
+    <ul>
+      <li>Title: <%= listing.title %></li>
+      <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>
+      <li>Description: <%= listing.description %></li>
+      <li>Location: <%= listing.location %></li>
+      <li>Country: <%= listing.country %></li>
+    </ul>
 
-<br>
+    <div class="button-group">
+      <a href="/listings/<%= listing._id %>/edit" class="edit-btn">
+        Edit Listing
+      </a>
 
-<a href="/listings/<%= listing._id %>/edit" class="edit-btn">Edit Listing</a>
+      <form id="delete-form"
+            method="POST"
+            action="/listings/<%= listing._id %>?_method=DELETE">
+        <button type="submit" class="delete-btn">
+          Delete Listing
+        </button>
+      </form>
+    </div>
+  </div>
 
 
-<br><br>
-
-<form method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
-    <button type="submit">Delete Listing</button>
-</form>
-
-</body>
-
+</div>
