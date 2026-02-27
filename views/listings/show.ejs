@@ -34,10 +34,48 @@ h1 {
   box-shadow: 0 12px 25px rgba(0,0,0,0.15);
   overflow: hidden;
 }
+/* ===== Heart Animation Overlay ===== */
+.listing-container {
+  position: relative; /* for absolute hearts */
+}
+
+.heart {
+  position: absolute;
+  top: -50px; /* start above container */
+  font-size: 20px;
+  color: red;
+  animation: fall 3s linear infinite;
+  pointer-events: none; /* clicks pass through */
+  opacity: 0.8;
+}
+
+/* multiple hearts with delay */
+.heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+.heart:nth-child(2) { left: 30%; animation-delay: 0.5s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 1s; }
+.heart:nth-child(4) { left: 70%; animation-delay: 1.5s; }
+.heart:nth-child(5) { left: 90%; animation-delay: 2s; }
+
+/* falling animation */
+@keyframes fall {
+  0% {
+    top: -50px;
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    transform: scale(1) rotate(360deg);
+    opacity: 0;
+  }
+}
 
 /* IMAGE RIGHT SIDE */
 .listing-image {
-  width: 50%;
+  width: 70%;
   height: 100%;
   object-fit: cover;
   border-left: 1px solid #7fb7ec;
@@ -81,7 +119,8 @@ h1 {
 .edit-btn,
 .delete-btn {
   flex: initial; /* same width */
-  padding: 10px 0;
+  padding: 10px ;
+  padding-left:20px;
   font-size: 14px;
   font-weight: 600;
   border-radius: 8px;
@@ -129,16 +168,80 @@ h1 {
     flex-direction: row;
   }
 }
+/* ===== Listing Details ===== */
+.listing-details ul {
+  list-style: none; /* Remove default bullets */
+  padding: 0;
+  margin: 0 0 20px 0;
+  border-left: 3px solid #2575fc; /* vertical accent line */
+  background: #fdfdfd;
+  border-radius: 8px;
+  padding: 15px 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.listing-details li {
+  margin-bottom: 12px;
+  font-size: 15px;
+  color: #333;
+  position: relative;
+  padding-left: 10px;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+.listing-details li::before {
+  content: "•"; /* custom bullet */
+  color: #2575fc; /* bullet color */
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+.listing-details li:hover {
+  color: #2575fc; /* highlight text on hover */
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .listing-details ul {
+    padding: 12px 15px;
+  }
+
+  .listing-details li {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+}
+
 </style>
 
 <div class="listing-container">
 
+
+  <!-- Hearts -->
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+  <span class="heart">❤️</span>
+    <span class="heart">❤️</span>
+
+
+
   <div class="listing-details">
-        <img 
+<img 
     src="<%= listing.image %>" 
     class="listing-image" 
-    alt="<%= listing.title %>"
-  >
+    alt="<%= listing.title %>" 
+    style="width: 100%; max-width: 600px; height: auto; object-fit: cover; border-radius: 12px;"
+>
     <ul>
       <li>Title: <%= listing.title %></li>
       <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>
