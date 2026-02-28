@@ -5,6 +5,10 @@ const Listing = require('./models/listing.js');
 const path=require('path');
 const methodOverride=require('method-override');
 const ejsMate=require('ejs-mate');
+const Review = require("./models/review.js");
+
+
+
 //view engine setup
 app.set('view engine','ejs');
 app.set('views',path.join(__dirname,'views'));
@@ -27,6 +31,10 @@ async function main (){
   await mongoose.connect('mongodb://localhost:27017/wanderlust');
   console.log("Connected to MongoDB");
 }
+
+
+app.use(express.urlencoded({ extended: true }));
+app.use(express.json());   
 //===== routes =====//
 
 app.get('/',(req,res)=>{
@@ -48,33 +56,94 @@ res.render("listings/index", { allListings });
 app.get('/listings/new',(req,res)=>{
     res.render("listings/new");
 });
-//show route
-app.get('/listings/:id',async(req,res)=>{
-    let {id}=req.params;
-    const listing=await Listing.findById(id);
-    res.render("listings/show",{listing});
-})
-//create route;
-// app.post('/listings',async(req,res)=>{ const newListing=new Listing(req.body.listing);
-//     await newListing.save();
-//     res.redirect("/listings");
-// });
+app.get('/listings/:id', async (req, res) => {
+    let { id } = req.params;
+
+    const listing = await Listing.findById(id);
+    const reviews = await Review.find({ listing: id });
+
+    res.render("listings/show", { listing, reviews });
+});
+
+app.post("/listings/:id/reviews", async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { name, rating, review } = req.body;
+
+        if (!name || !rating || !review) {
+            return res.status(400).send("All fields required");
+        }
+
+        const newReview = new Review({
+            listing: id,
+            name,
+            rating,
+            review
+        });
+
+        await newReview.save();
+
+        console.log("✅ Review Saved in DB");
+
+        res.redirect(`/listings/${id}`);
+
+    } catch (err) {
+        console.log("❌ ERROR:", err);
+        res.status(500).send("Error saving review");
+    }
+});
+app.delete("/reviews/:reviewId", async (req, res) => {
+    try {
+        let { reviewId } = req.params;
+
+        const review = await Review.findById(reviewId);
+        if (!review) return res.redirect("/listings");
+
+        const listingId = review.listing;
+
+        await Review.findByIdAndDelete(reviewId);
+
+        res.redirect(`/listings/${listingId}`);
+    } catch (err) {
+        console.log(err);
+        res.send("Error deleting review");
+    }
+});
 
 
+// create route;
+
+
+// ===== CREATE ROUTE =====
 app.post("/listings", async (req, res) => {
   try {
+    console.log("Incoming Data:", req.body);
+
     const { title, price, description, location, country, image } = req.body;
 
-    if(!title || title.trim() === "") {
-      return res.status(400).send("fill the all information");
+    // Basic Validation
+    if (!title || !price || !description || !location || !country || !image) {
+      return res.status(400).send("Please fill all information properly");
     }
 
-    const newListing = new Listing({ title, price, description, location, country, image });
+    const newListing = new Listing({
+      title,
+      price,
+      description,
+      location,
+      country,
+      image
+    });
+
     await newListing.save();
+
+    console.log("✅ Listing Saved Successfully");
+
     res.redirect("/listings");
-  } catch (e) {
-    console.log(e);
-    res.status(500).send(e.message);
+
+  } catch (err) {
+    console.log("❌ Error:", err);
+    res.status(500).send("Server Error");
   }
 });
 
@@ -101,20 +170,57 @@ app.delete('/listings/:id', async (req, res) => {
   res.redirect('/listings');
 });
 
-/*
-app.get('/testlistings',async(req,res)=>{
-    let sampleListing=new Listing({
-        title:"Sample Listing",
-        description:"This is a sample listing description.",
-        price:100,
-        location:"Sample Location",
-        country:"Sample Country"
-    });
-    await sampleListing.save();
-    console.log("Sample listing saved to database.");
-    res.send("Sample listing created and saved to database.");
+// Signup form
+app.get('/signup', (req, res) => {
+    res.render('signup');
 });
-*/
+
+// Signup POST
+app.post('/signup', async (req, res) => {
+    try {
+        const { username, password } = req.body;
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        const user = new User({ username, password: hashedPassword });
+        await user.save();
+
+        req.flash('success', 'Account created successfully! Please login.');
+        res.redirect('/login');
+    } catch (e) {
+        console.log(e);
+        req.flash('error', 'Username already exists or some error occurred.');
+        res.redirect('/signup');
+    }
+});
+
+// Login form
+app.get('/login', (req, res) => {
+    res.render('login');
+});
+
+// Login POST
+app.post('/login', async (req, res) => {
+    const { username, password } = req.body;
+    const user = await User.findOne({ username });
+
+    if (!user) {
+        req.flash('error', 'Invalid username or password');
+        return res.redirect('/login');
+    }
+
+    const validPassword = await bcrypt.compare(password, user.password);
+    if (!validPassword) {
+        req.flash('error', 'Invalid username or password');
+        return res.redirect('/login');
+    }
+
+    req.flash('success', 'Logged in successfully!');
+    res.redirect('/');
+});
+
+
+
+
 app.listen(PORT,()=>{
     console.log(`🚀 Server running at http://localhost:${PORT}`);
 });

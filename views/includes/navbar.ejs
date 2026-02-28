@@ -1,3 +1,112 @@
+
+<style>
+  /* =========================
+        CUSTOM NAVBAR
+========================= */
+
+.custom-navbar {
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(15px);
+  padding: 12px 20px;
+  transition: 0.3s ease;
+  border-bottom: 1px solid rgba(238, 227, 227, 0.2);
+}
+
+/* Moving Top Glow Line */
+.custom-navbar::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100%;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #ffffff, transparent);
+  animation: navGlow 5s linear infinite;
+}
+
+@keyframes navGlow {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* Brand Styling */
+.brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.logo-icon {
+  font-size: 22px;
+  color: #ff758c;
+  transition: 0.3s ease;
+}
+
+.navbar-brand:hover .logo-icon {
+  transform: rotate(15deg) scale(1.2);
+}
+
+/* Nav Links */
+.nav-link {
+  color: rgba(255,255,255,0.85) !important;
+  font-weight: 500;
+  position: relative;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+}
+
+/* Underline Hover Animation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -4px;
+  background: linear-gradient(45deg, #ff512f, #dd2476);
+  transition: 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Buttons */
+.btn-outline-dark {
+  border-color: white;
+  color: white;
+  transition: 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+  background: white;
+  color: black;
+}
+
+.btn-dark {
+  background: linear-gradient(45deg, #ff512f, #dd2476);
+  border: none;
+  transition: 0.3s ease;
+}
+
+.btn-dark:hover {
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* Fix Navbar Overlap */
+body {
+  padding-top: 75px;
+}
+  
+
+</style>
+
 <nav class="navbar navbar-expand-md fixed-top custom-navbar">
   <div class="container-fluid">
 

@@ -10,7 +10,24 @@
   /* =========================
    LISTING PAGE STYLING
 ========================= */
-
+body{
+  background: linear-gradient(
+    270deg,
+    #ff512f,
+    #dd2476,
+    #667eea,
+    #00c6ff,
+    #ff512f
+  );
+  background-size: 800% 800%;
+  animation: gradientMove 18s ease infinite;
+}
+/* Smooth Gradient Flow */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
 /* Card Styling */
 .listing-card {
   border: none;
@@ -104,6 +121,27 @@
   from {
     opacity: 0;
     transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  color: white;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
     opacity: 1;

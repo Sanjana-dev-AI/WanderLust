@@ -103,6 +103,173 @@ button:hover {
     transform: translateY(0);
   }
 }
+/* =========================
+   POWERFUL EDIT PAGE STYLE
+========================= */
+
+/* Full Height Layout */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  flex-direction: column;
+
+  /* Strong Animated Gradient */
+  background: linear-gradient(
+    270deg,
+    #ff512f,
+    #dd2476,
+    #667eea,
+    #00c6ff,
+    #ff512f
+  );
+  background-size: 800% 800%;
+  animation: gradientMove 18s ease infinite;
+}
+
+/* Smooth Gradient Flow */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Main Content Center */
+center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Form Card */
+form {
+  width: 100%;
+  max-width: 600px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  animation: fadeInUp 1s ease;
+}
+
+/* Heading */
+h1 {
+  text-align: center;
+  margin-bottom: 25px;
+  color: white;
+  font-size: 28px;
+  letter-spacing: 1px;
+}
+
+/* Remove hr */
+hr {
+  display: none;
+}
+
+/* Inputs & Textarea */
+input, textarea {
+  width: 100%;
+  padding: 12px 15px;
+  margin-bottom: 18px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  transition: 0.3s ease;
+  background: rgba(255,255,255,0.9);
+}
+
+/* Focus Glow Effect */
+input:focus, textarea:focus {
+  transform: scale(1.03);
+  box-shadow: 0 0 20px rgba(255,255,255,0.8);
+  outline: none;
+}
+
+textarea {
+  resize: none;
+  height: 110px;
+}
+
+/* Powerful Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #ff512f, #dd2476);
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: 0.4s ease;
+}
+
+/* Shine Effect */
+button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+  transition: 0.5s;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+}
+
+/* Entry Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  color: white;
+  font-size: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+/* Fade Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
 
 </style>
 <body>
