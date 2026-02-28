@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <title>Welaa Room - Luxury Stay</title>
@@ -22,19 +21,115 @@
 body{
     height:100vh;
     display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(-45deg, #1e3c72, #2a5298, #000428, #004e92);
-    background-size:400% 400%;
-    animation: gradientBG 10s ease infinite;
-    overflow:hidden;
+    justify-content:center;  /* Horizontal center */
+    align-items:center;      /* Vertical center */
+    margin:0;
+}
+body::before{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-3;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    animation: bgSlider 36s infinite ease-in-out;
 }
 
-@keyframes gradientBG {
-    0%{background-position:0% 50%;}
+/* Automatic Image Change */
+@keyframes bgSlider{
+
+    0%{
+        background-image:url("/images/img1.jpg");
+        transform:scale(1);
+    }
+
+    16%{
+        background-image:url("/images/img2.jpg");
+        transform:scale(1.05);
+    }
+
+    32%{
+        background-image:url("/images/img3.jpg");
+        transform:scale(1.1);
+    }
+
+    48%{
+        background-image:url("/images/img4.jpg");
+        transform:scale(1.05);
+    }
+
+    64%{
+        background-image:url("/images/img5.jpg");
+        transform:scale(1.1);
+    }
+
+    80%{
+        background-image:url("/images/img6.jpg");
+        transform:scale(1.05);
+    }
+
+    100%{
+        background-image:url("/images/img1.jpg");
+        transform:scale(1);
+    }
+}
+/* ================= DARK OVERLAY ================= */
+
+/* ================= GRADIENT DARK OVERLAY ================= */
+body::after{
+    content:"";
+    position:absolute;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-2;
+    background: linear-gradient(-45deg, rgba(227, 150, 150, 0.7), rgba(13, 236, 61, 0.5), rgba(218, 63, 200, 0.7));
+    background-size:400% 400%;
+    animation: gradientMove 12s ease infinite;
+}
+
+@keyframes gradientMove{
+   0%{background-position:0% 50%;}
     50%{background-position:100% 50%;}
     100%{background-position:0% 50%;}
 }
+
+/* ================= FLOATING CIRCLES ================= */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgb(231, 173, 173);
+    backdrop-filter:blur(5px);
+    animation: float 8s linear infinite;
+    z-index:-1;
+}
+
+.circle:nth-child(1){
+    width:180px;
+    height:180px;
+    top:8%;
+    left:8%;
+}
+
+.circle:nth-child(2){
+    width:220px;
+    height:220px;
+    bottom:10%;
+    right:10%;
+    animation-duration:12s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-40px);}
+    100%{transform:translateY(0);}
+}
+
 
 /* GLASS CARD */
 .card{
