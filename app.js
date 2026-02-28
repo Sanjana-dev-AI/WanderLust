@@ -107,7 +107,7 @@ app.post("/signup", async (req, res) => {
     const newUser = new User({ username, email, password: hashedPassword });
     await newUser.save();
     req.flash('success', 'Signup successful! Please login.');
-    res.redirect("/login");
+    res.redirect("/listings");
 });
 
 // Login
@@ -135,11 +135,12 @@ app.get("/logout", (req, res) => {
 // ============================
 
 // Show all listings
+// Show all listings
 app.get('/listings', async (req, res) => {
-    const allListings = await Listing.find({});
+    // owner field ko populate karo taaki username aa jaye
+    const allListings = await Listing.find({}).populate('owner', 'username');
     res.render('listings/index', { allListings });
 });
-
 // New listing form
 app.get('/listings/new', isLoggedIn, (req, res) => res.render("listings/new"));
 

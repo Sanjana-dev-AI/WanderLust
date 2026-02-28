@@ -2,235 +2,181 @@
 <link rel="stylesheet" href="/css/style.css">
 
 <style>
-  /* =========================
-   CREATE LISTING FORM STYLE
+/* =========================
+   GLOBAL RESET
 ========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
 
-/* Page Background */
+/* ================= BODY & BACKGROUND ================= */
 body {
-  background: linear-gradient(135deg, #abc7e3, #eef1f5);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* for header, content, footer */
+    background: linear-gradient(270deg, #ff512f, #dd2476, #667eea, #00c6ff);
+    background-size: 800% 800%;
+    animation: gradientFlow 18s ease infinite;
+    color: white;
 }
 
-/* Form Container */
+/* Header styling */
+header {
+    padding: 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+/* Gradient Animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 50%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ================= FORM WRAPPER ================= */
+.form-wrapper {
+    flex: 1; /* push footer down */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Background image slider */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: bgSlider 36s infinite ease-in-out;
+    opacity: 0.6;
+}
+
+/* Background animation */
+@keyframes bgSlider {
+    0% { background-image: url("/images/img1.jpg"); transform: scale(1); }
+    16% { background-image: url("/images/img2.jpg"); transform: scale(1.05); }
+    32% { background-image: url("/images/img7.jpg"); transform: scale(1.1); }
+    48% { background-image: url("/images/img4.jpg"); transform: scale(1.05); }
+    64% { background-image: url("/images/img5.jpg"); transform: scale(1.1); }
+    80% { background-image: url("/images/img6.jpg"); transform: scale(1.05); }
+    100% { background-image: url("/images/img1.jpg"); transform: scale(1); }
+}
+
+/* ================= FORM CONTAINER ================= */
 .form-container {
-  max-width: 600px;
-  margin: 60px auto;
-  padding: 35px;
-  background: #ffffff;
-  border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.1);
-  animation: fadeIn 0.6s ease;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    animation: fadeIn 4s ease-in-out;
 }
 
-/* Heading */
+/* Form Heading */
 .form-container h1 {
-  text-align: center;
-  margin-bottom: 25px;
-  font-weight: 600;
-  color: #333;
+    color: white;
+    margin-bottom: 25px;
+    font-weight: 700;
 }
 
-/* Form Group */
-.form-group {
-  margin-bottom: 18px;
-}
-
-/* Labels */
-.form-group label {
-  font-weight: 500;
-  margin-bottom: 6px;
-  display: block;
-  color: #444;
-}
-
-/* Inputs & Textarea */
-.form-control {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  transition: all 0.3s ease;
-  font-size: 14px;
+/* Input fields */
+.form-container input,
+.form-container textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
 }
 
 /* Focus Effect */
-.form-control:focus {
-  border-color: #ff385c;
-  box-shadow: 0 0 0 3px rgba(255,56,92,0.15);
-  outline: none;
-}
-
-/* Textarea height */
-textarea.form-control {
-  resize: none;
-  height: 100px;
-}
-
-/* Validation */
-.invalid-feedback {
-  font-size: 12px;
-  color: #e03150;
+.form-container input:focus,
+.form-container textarea:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px white;
 }
 
 /* Submit Button */
-.btn-submit {
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ff385c, #e03150);
-  color: white;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-/* Hover */
-.btn-submit:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255,56,92,0.3);
-}
-
-/* Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Responsive */
-@media (max-width: 576px) {
-  .form-container {
-    margin: 30px 15px;
-    padding: 25px;
-  }
-}
-
-
-/* ===== FULL PAGE SETUP ===== */
-body {
-  margin: 0;
-  padding: 0;
-  font-family: 'Segoe UI', sans-serif;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-
-  /* Strong visible gradient */
-  background: linear-gradient(
-    270deg,
-    #ff512f,
-    #dd2476,
-    #667eea,
-    #00c6ff
-  );
-  background-size: 800% 800%;
-  animation: gradientFlow 18s ease infinite;
-}
-
-/* Clear Flow Animation */
-@keyframes gradientFlow {
-  0% { background-position: 0% 50%; }
-  25% { background-position: 50% 50%; }
-  50% { background-position: 100% 50%; }
-  75% { background-position: 50% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Center Content */
-.form-wrapper {
-  flex: 1; /* pushes footer down */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Glass Form */
-.form-container {
-  background: rgba(255, 255, 255, 0.15);
-  padding: 35px;
-  border-radius: 20px;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-  width: 400px;
-  text-align: center;
-  animation: fadeIn 1s ease-in-out;
-}
-
-.form-container h1 {
-  color: white;
-  margin-bottom: 20px;
-}
-
-/* Inputs */
-.form-container input {
-  width: 90%;
-  padding: 12px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: none;
-  outline: none;
-  font-size: 15px;
-  transition: 0.3s;
-}
-
-.form-container input:focus {
-  transform: scale(1.05);
-  box-shadow: 0 0 15px white;
-}
-
-/* Button */
 .form-container button {
-  width: 95%;
-  padding: 12px;
-  margin-top: 15px;
-  border: none;
-  border-radius: 8px;
-  background: linear-gradient(45deg, #ff512f, #dd2476);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
-  transition: 0.3s;
+    width: 95%;
+    padding: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
+/* Button hover */
 .form-container button:hover {
-  transform: scale(1.08);
-  background: linear-gradient(45deg, #00c6ff, #0072ff);
+    transform: scale(1.08);
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
 }
 
-/* Footer */
-footer {
-  text-align: center;
-  padding: 15px;
-  color: white;
-  font-size: 14px;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
-}
-
-/* Fade Animation */
+/* Fade animation */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
+/* ================= FOOTER ================= */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: white;
+    font-size: 14px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 1;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 576px) {
+    .form-container {
+        width: 95%;
+        padding: 25px;
+    }
+
+    header {
+        font-size: 22px;
+    }
+}
 </style>
 
+<hr>
+<center>
+ <h1>Create a New Listing</h1>
+ </center>
+ <center>
 <div class="form-container">
-  <h1>Create a New Listing</h1>
-
 <form action="/listings" method="POST">
 
   <input type="text" name="title" placeholder="Title" required>
@@ -249,3 +195,4 @@ footer {
 
 </form>
 </div>
+</center>

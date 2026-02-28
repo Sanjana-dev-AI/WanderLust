@@ -1,304 +1,214 @@
 <% layout("/layouts/boilerplate") %>
-<link rel="stylesheet" href="/css/style.css">
+<!DOCTYPE html>
+<html lang="en">
 <style>
-
 /* =========================
-   EDIT LISTING PAGE STYLE
+   GLOBAL RESET
 ========================= */
-
-/* Page Layout Fix */
-html, body {
-  height: 100%;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
+/* ================= BODY & BACKGROUND ================= */
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  background: linear-gradient(135deg, #ffdde1, #ee9ca7);
-  margin: 0;
-  display: flex;
-  flex-direction: column;   /* Important */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; /* header + content + footer */
+    background: linear-gradient(270deg, #ff512f, #dd2476, #667eea, #00c6ff);
+    background-size: 800% 800%;
+    animation: gradientFlow 18s ease infinite;
+    color: white;
 }
 
-/* Main Content Wrapper */
-.main-content {
-  flex: 1;   /* Pushes footer down */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
+/* Header */
+header {
+    padding: 25px 20px;
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    margin-bottom: 30px; /* spacing below header */
 }
 
-/* Form Card */
-form {
-  width: 100%;
-  max-width: 550px;
-  background: #d8bcbc;
-  padding: 35px;
-  border-radius: 18px;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.15);
-  animation: fadeIn 0.5s ease;
+/* Background animation */
+@keyframes gradientFlow {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 50%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
-/* Heading */
-h1 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: #333;
+/* Background image slider overlay */
+body::before {
+    content: "";
+    position: fixed;
+    top:0; left:0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    animation: bgSlider 36s infinite ease-in-out;
+    opacity: 0.6;
 }
 
-/* Remove hr */
-hr {
-  display: none;
+@keyframes bgSlider {
+    0%{ background-image:url("/images/img1.jpg"); transform:scale(1); }
+    16%{ background-image:url("/images/img2.jpg"); transform:scale(1.05); }
+    32%{ background-image:url("/images/img7.jpg"); transform:scale(1.1); }
+    48%{ background-image:url("/images/img4.jpg"); transform:scale(1.05); }
+    64%{ background-image:url("/images/img5.jpg"); transform:scale(1.1); }
+    80%{ background-image:url("/images/img6.jpg"); transform:scale(1.05); }
+    100%{ background-image:url("/images/img1.jpg"); transform:scale(1); }
 }
 
-/* Input & Textarea */
-input, textarea {
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 18px;
-  border-radius: 10px;
-  border: 1px solid #ccc;
-  font-size: 14px;
-  transition: all 0.3s ease;
+/* ================= FORM WRAPPER ================= */
+.form-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* stick top a little */
+    padding: 40px 20px;
+    position: relative;
+    z-index: 1;
 }
 
-input:focus, textarea:focus {
-  border-color: #ff385c;
-  box-shadow: 0 0 0 3px rgba(255,56,92,0.15);
-  outline: none;
+/* ================= FORM CONTAINER ================= */
+.form-container {
+    background: rgba(255,255,255,0.15);
+    padding: 40px 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    animation: fadeIn 1s ease-in-out;
+    margin-bottom: 40px; /* spacing below form */
 }
 
+/* Form Heading */
+.form-container h1 {
+    color: white;
+    margin-bottom: 30px; /* more space below heading */
+    font-weight: 700;
+    font-size: 32px;
+}
+
+/* Input fields & textarea */
+.form-container input,
+.form-container textarea {
+    width: 90%;
+    padding: 12px;
+    margin: 12px 0; /* increase vertical spacing */
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+}
+
+/* Focus effect */
+.form-container input:focus,
+.form-container textarea:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px white;
+}
+
+/* Textarea height */
 textarea {
-  resize: none;
-  height: 100px;
+    height: 100px;
+    resize: none;
 }
 
-/* Button */
-button {
-  width: 100%;
-  padding: 10px;
-  border: none;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #ff385c, #e03150);
-  color: white;
-  font-weight: 600;
-  font-size: 15px;
-  cursor: pointer;
-  transition: all 0.3s ease;
+/* Submit Button */
+.form-container button {
+    width: 95%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(255,56,92,0.3);
+/* Button hover */
+.form-container button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(45deg, #00c6ff, #0072ff);
 }
 
-/* Animation */
+/* Fade animation */
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-/* =========================
-   POWERFUL EDIT PAGE STYLE
-========================= */
-
-/* Full Height Layout */
-html, body {
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  font-family: 'Segoe UI', sans-serif;
-  display: flex;
-  flex-direction: column;
-
-  /* Strong Animated Gradient */
-  background: linear-gradient(
-    270deg,
-    #ff512f,
-    #dd2476,
-    #667eea,
-    #00c6ff,
-    #ff512f
-  );
-  background-size: 800% 800%;
-  animation: gradientMove 18s ease infinite;
-}
-
-/* Smooth Gradient Flow */
-@keyframes gradientMove {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-/* Main Content Center */
-center {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Form Card */
-form {
-  width: 100%;
-  max-width: 600px;
-  background: rgba(255, 255, 255, 0.15);
-  padding: 40px;
-  border-radius: 20px;
-  backdrop-filter: blur(15px);
-  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  animation: fadeInUp 1s ease;
-}
-
-/* Heading */
-h1 {
-  text-align: center;
-  margin-bottom: 25px;
-  color: white;
-  font-size: 28px;
-  letter-spacing: 1px;
-}
-
-/* Remove hr */
-hr {
-  display: none;
-}
-
-/* Inputs & Textarea */
-input, textarea {
-  width: 100%;
-  padding: 12px 15px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  border: none;
-  font-size: 15px;
-  transition: 0.3s ease;
-  background: rgba(255,255,255,0.9);
-}
-
-/* Focus Glow Effect */
-input:focus, textarea:focus {
-  transform: scale(1.03);
-  box-shadow: 0 0 20px rgba(255,255,255,0.8);
-  outline: none;
-}
-
-textarea {
-  resize: none;
-  height: 110px;
-}
-
-/* Powerful Button */
-button {
-  width: 100%;
-  padding: 12px;
-  border: none;
-  border-radius: 15px;
-  background: linear-gradient(45deg, #ff512f, #dd2476);
-  color: white;
-  font-size: 16px;
-  font-weight: 600;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  transition: 0.4s ease;
-}
-
-/* Shine Effect */
-button::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
-  transition: 0.5s;
-}
-
-button:hover::before {
-  left: 100%;
-}
-
-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
-  background: linear-gradient(45deg, #00c6ff, #0072ff);
-}
-
-/* Entry Animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* Footer */
 footer {
-  text-align: center;
-  padding: 15px;
-  color: white;
-  font-size: 14px;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
+    text-align: center;
+    padding: 25px 15px;
+    color: white;
+    font-size: 14px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    position: relative;
+    z-index: 1;
 }
 
-/* Fade Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Responsive */
+@media (max-width: 576px) {
+    .form-container {
+        width: 95%;
+        padding: 25px;
+    }
+
+    header {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .form-container h1 {
+        font-size: 26px;
+        margin-bottom: 20px;
+    }
+
+    .form-container input,
+    .form-container textarea {
+        margin: 10px 0;
+    }
+
+    .form-container button {
+        padding: 12px;
+        margin-top: 1px;
+    }
 }
 
 
 
 </style>
-<body>
-  <center>
-<h1>Edit Listings</h1>
-
-<form action="/listings/<%= listing._id %>?_method=PUT" method="POST">
-    <input name="listing[title]" value="<%= listing.title %>" type="text" placeholder="Enter title" required>
-    <hr>
-    
-    <textarea name="listing[description]" placeholder="Enter description" required><%= listing.description %></textarea>
-    <hr>
-    
-    <input name="listing[image]" value="<%= listing.image %>" type="text" placeholder="Enter image URL">
-    <hr>
-    
-    <input name="listing[price]" value="<%= listing.price %>" type="number" placeholder="Enter price" required>
-    <hr>
-    
-    <input name="listing[location]" value="<%= listing.location %>" type="text" placeholder="Enter location" required>
-    <hr>
-    
-    <input name="listing[country]" value="<%= listing.country %>" type="text" placeholder="Enter country" required>
-    <hr>
-   
-    <button>Edit Listing</button>
-
-</form>
+</head>
+<body> 
+ <center>
+   <h1>Edit Listing</h1>
+        <form action="/listings/<%= listing._id %>?_method=PUT" method="POST"  class="form-container">
+            <input name="listing[title]" value="<%= listing.title %>" type="text" placeholder="Enter title" required>
+            <textarea name="listing[description]" placeholder="Enter description" required><%= listing.description %></textarea>
+            <input name="listing[image]" value="<%= listing.image %>" type="text" placeholder="Enter image URL">
+            <input name="listing[price]" value="<%= listing.price %>" type="number" placeholder="Enter price" required>
+            <input name="listing[location]" value="<%= listing.location %>" type="text" placeholder="Enter location" required>
+            <input name="listing[country]" value="<%= listing.country %>" type="text" placeholder="Enter country" required>
+            <button>Edit Listing</button>
+        </form>
 </center>
-
 </body>
 </html>
