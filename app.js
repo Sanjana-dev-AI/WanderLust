@@ -6,19 +6,41 @@ const path=require('path');
 const methodOverride=require('method-override');
 const ejsMate=require('ejs-mate');
 const Review = require("./models/review.js");
+const bcrypt = require("bcrypt");
+const session = require("express-session");
+const flash = require("connect-flash");
+const User = require("./models/user");
 
 
 
 //view engine setup
 app.set('view engine','ejs');
+app.engine("ejs", ejsMate);
 app.set('views',path.join(__dirname,'views'));
 app.use(express.urlencoded({extended:true}));
+app.use(express.json());
 app.use(methodOverride('_method'));
 app.engine('ejs',ejsMate);
 app.use(express.static(path.join(__dirname,'public')));
 
+// views path
+app.set("views", path.join(__dirname, "views"));
+
+
+// static folder
+app.use(express.static(path.join(__dirname, "public")));
+
+
+
+
+
+
 // ✅ PORT define karo (VERY IMPORTANT)
 const PORT = 8080;
+
+
+
+
 // Connect to MongoDB
 main().then(() => {
     console.log("Database connection established");
@@ -32,15 +54,45 @@ async function main (){
   console.log("Connected to MongoDB");
 }
 
+// !================== MIDDLEWARE ==================
+function isLoggedIn(req, res, next) {
+    if (req.session.userId) {
+        next();
+    } else {
+        res.redirect("/login");
+    }
+}
+
 
 app.use(express.urlencoded({ extended: true }));
-app.use(express.json());   
-//===== routes =====//
+app.use(express.json()); 
 
-app.get('/',(req,res)=>{
-    res.send("Hello World");
+app.use(session({
+    secret: "secretkey",
+    resave: false,
+    saveUninitialized: true
+}));
+
+app.use(flash());
+
+app.use((req, res, next) => {
+    res.locals.success = req.flash("success");
+    res.locals.error = req.flash("error");
+    next();
 });
 
+//===== routes =====//
+
+
+app.get('/', async (req, res) => {
+    try {
+        const allListings = await Listing.find({}); // Sab listings fetch karo
+        res.render('listings/index', { allListings }); // pass karo EJS me
+    } catch (err) {
+        console.log(err);
+        res.send("Error loading listings");
+    }
+});
 
 
 app.get('/',(req,res)=>{
@@ -53,6 +105,7 @@ res.render("listings/index", { allListings });
 
 });
 //new route
+
 app.get('/listings/new',(req,res)=>{
     res.render("listings/new");
 });
@@ -111,7 +164,7 @@ app.delete("/reviews/:reviewId", async (req, res) => {
 });
 
 
-// create route;
+
 
 
 // ===== CREATE ROUTE =====
@@ -170,54 +223,80 @@ app.delete('/listings/:id', async (req, res) => {
   res.redirect('/listings');
 });
 
-// Signup form
-app.get('/signup', (req, res) => {
-    res.render('signup');
+
+
+
+//! ================== ROUTES ==================
+
+// Welcome Page
+app.get("/", (req, res) => {
+    res.render("welcome");
+});
+
+
+// Signup Page
+app.get("/signup", (req, res) => {
+    res.render("users/signup");
 });
 
 // Signup POST
-app.post('/signup', async (req, res) => {
-    try {
-        const { username, password } = req.body;
-        const hashedPassword = await bcrypt.hash(password, 12);
+app.post("/signup", async (req, res) => {
+    const { username, email, password } = req.body;
 
-        const user = new User({ username, password: hashedPassword });
-        await user.save();
+    const hashedPassword = await bcrypt.hash(password, 10);
 
-        req.flash('success', 'Account created successfully! Please login.');
-        res.redirect('/login');
-    } catch (e) {
-        console.log(e);
-        req.flash('error', 'Username already exists or some error occurred.');
-        res.redirect('/signup');
-    }
+    const newUser = new User({
+        username,
+        email,
+        password: hashedPassword
+    });
+
+    await newUser.save();
+
+    res.redirect("/login");
 });
 
-// Login form
-app.get('/login', (req, res) => {
-    res.render('login');
+
+// Login Page
+app.get("/login", (req, res) => {
+    res.render("users/login");
 });
 
 // Login POST
 app.post('/login', async (req, res) => {
-    const { username, password } = req.body;
-    const user = await User.findOne({ username });
+    const { email, password } = req.body;
+    const user = await User.findOne({ email });
 
     if (!user) {
-        req.flash('error', 'Invalid username or password');
+        req.flash('error', 'Invalid email or password');
         return res.redirect('/login');
     }
 
     const validPassword = await bcrypt.compare(password, user.password);
     if (!validPassword) {
-        req.flash('error', 'Invalid username or password');
+        req.flash('error', 'Invalid email or password');
         return res.redirect('/login');
     }
 
+    // ✅ Save user in session
+    req.session.user = user;
     req.flash('success', 'Logged in successfully!');
-    res.redirect('/');
+    res.redirect('/listings');  // Login hone ke baad yahan redirect
 });
 
+
+// Protected Page
+app.get("/home", isLoggedIn, async (req, res) => {
+    const user = await User.findById(req.session.userId);
+    res.render("home", { user });
+});
+
+
+// Logout
+app.get("/logout", (req, res) => {
+    req.session.destroy();
+    res.redirect("/");
+});
 
 
 

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welaa Room - Signup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* Animated Luxury Background */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #1a2a6c, #b21f1f, #fdbb2d, #000428);
+    background-size:400% 400%;
+    animation: gradientBG 12s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* Floating Circles */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.05);
+    animation: float 8s linear infinite;
+}
+
+.circle:nth-child(1){
+    width:160px;
+    height:160px;
+    top:12%;
+    left:12%;
+}
+
+.circle:nth-child(2){
+    width:220px;
+    height:220px;
+    bottom:12%;
+    right:12%;
+    animation-duration:12s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-35px);}
+    100%{transform:translateY(0);}
+}
+
+/* Glass Card */
+.card{
+    background: rgba(255,255,255,0.08);
+    padding:50px;
+    border-radius:25px;
+    backdrop-filter: blur(20px);
+    box-shadow: 0 0 50px rgba(0,0,0,0.6);
+    text-align:center;
+    width:380px;
+    color:white;
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+.card h2{
+    margin-bottom:25px;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+/* Inputs */
+input{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:none;
+    border-radius:30px;
+    outline:none;
+    font-size:14px;
+    background:rgba(255,255,255,0.15);
+    color:white;
+    transition:0.3s;
+}
+
+input::placeholder{
+    color:#eee;
+}
+
+input:focus{
+    box-shadow:0 0 12px #ffd700;
+    background:rgba(255,255,255,0.25);
+}
+
+/* Signup Button */
+button{
+    width:100%;
+    padding:12px;
+    border-radius:30px;
+    border:none;
+    background:#ffd700;
+    color:black;
+    font-weight:600;
+    margin-top:15px;
+    cursor:pointer;
+    transition:0.4s;
+}
+
+button:hover{
+    background:white;
+    transform:scale(1.07);
+    box-shadow:0 0 25px #ffd700;
+}
+
+/* Extra Text */
+.extra-link{
+    margin-top:18px;
+    display:block;
+    font-size:14px;
+    color:#ffd700;
+    text-decoration:none;
+}
+
+.extra-link:hover{
+    text-decoration:underline;
+}
+
+.password-hint{
+    font-size:12px;
+    margin-top:5px;
+    opacity:0.8;
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="card">
+    <h2>Create Your Welaa Room Account 🏨</h2>
+
+    <form action="/signup" method="POST">
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="email" name="email" placeholder="Enter Email" required>
+        <input type="password" name="password" placeholder="Create Password" required>
+
+        <div class="password-hint">
+            Use strong password (min 6 characters)
+        </div>
+
+        <button type="submit">Signup</button>
+    </form>
+
+    <a href="/login" class="extra-link">Already have an account? Login</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welaa Room - Luxury Stay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+/* ANIMATED BACKGROUND */
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(-45deg, #1e3c72, #2a5298, #000428, #004e92);
+    background-size:400% 400%;
+    animation: gradientBG 10s ease infinite;
+    overflow:hidden;
+}
+
+@keyframes gradientBG {
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* GLASS CARD */
+.card{
+    background: rgba(255,255,255,0.1);
+    padding:50px;
+    border-radius:20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 0 40px rgba(0,0,0,0.4);
+    text-align:center;
+    color:white;
+    animation: fadeIn 2s ease;
+}
+
+/* TEXT ANIMATION */
+.card h1{
+    font-size:40px;
+    margin-bottom:15px;
+    letter-spacing:2px;
+    animation: slideDown 1.5s ease;
+}
+
+.card p{
+    font-size:16px;
+    margin-bottom:30px;
+    opacity:0.9;
+}
+
+/* BUTTON STYLE */
+.btn{
+    display:inline-block;
+    margin:10px;
+    padding:12px 30px;
+    border-radius:30px;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.4s ease;
+    border:2px solid white;
+    color:white;
+}
+
+.btn:hover{
+    background:white;
+    color:#1e3c72;
+    transform:scale(1.1);
+    box-shadow:0 0 20px white;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.8);}
+    to{opacity:1; transform:scale(1);}
+}
+
+@keyframes slideDown{
+    from{transform:translateY(-50px); opacity:0;}
+    to{transform:translateY(0); opacity:1;}
+}
+
+/* FLOATING CIRCLES */
+.circle{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(255,255,255,0.1);
+    animation: float 8s linear infinite;
+}
+
+.circle:nth-child(1){
+    width:120px;
+    height:120px;
+    top:10%;
+    left:10%;
+}
+
+.circle:nth-child(2){
+    width:200px;
+    height:200px;
+    bottom:10%;
+    right:10%;
+    animation-duration:12s;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-30px);}
+    100%{transform:translateY(0);}
+}
+
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="card">
+    <h1>Welcome to Welaa Room 🏨</h1>
+    <p>Experience Luxury, Comfort & Premium Hospitality</p>
+
+    <a href="/login" class="btn">Login</a>
+    <a href="/signup" class="btn">Signup</a>
+</div>
+
+</body>
+</html>
