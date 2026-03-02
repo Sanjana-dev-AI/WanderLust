@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <% layout("/layouts/boilerplate") %>
 <meta charset="UTF-8">
 <title>Welaa Room - Signup</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -156,9 +157,10 @@ button:hover{
 <div class="circle"></div>
 <div class="circle"></div>
 
-<div class="card">
-    <h2>Create Your Welaa Room Account 🏨</h2>
 
+    <center><h2>Create Your Welaa Room Account 🏨</h2></center>
+    <center>
+<div class="card">
     <form action="/signup" method="POST">
         <input type="text" name="username" placeholder="Enter Username" required>
         <input type="email" name="email" placeholder="Enter Email" required>
@@ -173,6 +175,7 @@ button:hover{
 
     <a href="/login" class="extra-link">Already have an account? Login</a>
 </div>
-
+</center>
+ <%- include("../includes/footer.ejs") %>
 </body>
 </html>
