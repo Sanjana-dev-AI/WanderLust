@@ -26,7 +26,7 @@ body{
     background: linear-gradient(-45deg, #1a2a6c, #b21f1f, #fdbb2d, #000428);
     background-size:400% 400%;
     animation: gradientBG 12s ease infinite;
-    overflow:hidden;
+  
 }
 
 @keyframes gradientBG{
@@ -150,6 +150,41 @@ button:hover{
     opacity:0.8;
 }
 
+
+/* ================= SPECIAL FOOTER ================= */
+
+.login-footer{
+    margin-top:40px;
+    padding:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    background: rgba(0,0,0,0.35);
+    backdrop-filter: blur(10px);
+    border-top:1px solid rgba(255,255,255,0.2);
+    animation: fadeUp 2s ease;
+}
+
+.login-footer p{
+    margin:5px 0;
+    font-size:14px;
+    letter-spacing:1px;
+}
+
+.login-footer span{
+    color:#ffd700;
+    font-weight:600;
+}
+
+@keyframes fadeIn{
+  from{opacity:0; transform:scale(0.8);}
+  to{opacity:1; transform:scale(1);}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
 </style>
 </head>
 <body>
@@ -176,6 +211,10 @@ button:hover{
     <a href="/login" class="extra-link">Already have an account? Login</a>
 </div>
 </center>
- <%- include("../includes/footer.ejs") %>
+<footer class="login-footer">
+    <p>🔐 Secure Login System | Your Data is Protected</p>
+    <p>© 2026 <span>Welaa Room</span> | All Rights Reserved</p>
+    <p>Made with ❤️ for Comfortable Stays</p>
+</footer>
 </body>
 </html>
