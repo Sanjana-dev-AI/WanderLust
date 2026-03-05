@@ -1,4 +1,13 @@
 // ============================
+//      ENV CONFIG
+// ============================
+if (process.env.NODE_ENV !== "production") {
+  require("dotenv").config();
+}
+
+console.log(process.env.SECRET);
+
+// ============================
 //        IMPORTS
 // ============================
 const express = require("express");
@@ -15,6 +24,10 @@ const multer = require("multer");
 const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
+
+// ✅ Cloudinary Storage Import
+const { storage } = require("./cloudeConFig.js");
+const upload = multer({ storage });
 
 // ============================
 //        VIEW ENGINE
@@ -35,7 +48,7 @@ app.use(express.static(path.join(__dirname, "public")));
 //        SESSION + FLASH
 // ============================
 app.use(session({
-  secret: "supersecretkey",
+  secret: process.env.SECRET || "fallbacksecret",
   resave: false,
   saveUninitialized: false,
   cookie: { httpOnly: true }
@@ -43,7 +56,7 @@ app.use(session({
 
 app.use(flash());
 
-// Global flash + user
+// Global flash + user middleware
 app.use(async (req, res, next) => {
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
@@ -53,6 +66,7 @@ app.use(async (req, res, next) => {
   } else {
     res.locals.user = null;
   }
+
   next();
 });
 
@@ -80,22 +94,8 @@ async function isOwner(req, res, next) {
 //        DATABASE
 // ============================
 mongoose.connect("mongodb://127.0.0.1:27017/wanderlust")
-  .then(() => console.log("MongoDB Connected"))
+  .then(() => console.log("✅ MongoDB Connected"))
   .catch(err => console.log(err));
-
-// ============================
-//        MULTER CONFIG
-// ============================
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "public/uploads/");
-  },
-  filename: function (req, file, cb) {
-    cb(null, Date.now() + "-" + file.originalname);
-  }
-});
-
-const upload = multer({ storage: storage });
 
 // ============================
 //        ROUTES
@@ -188,7 +188,7 @@ app.post("/login", async (req, res) => {
 
 // Logout
 app.get("/logout", (req, res) => {
-  req.session.userId = null;
+  req.session.destroy();
   req.flash("success", "Logged out successfully!");
   res.redirect("/login");
 });
@@ -209,7 +209,7 @@ app.get("/listings/new", isLoggedIn, (req, res) => {
   res.render("listings/new");
 });
 
-// Create listing (with image upload)
+// Create listing (Cloudinary image upload)
 app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
 
   const { title, price, description, location, country } = req.body;
@@ -225,7 +225,7 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
     description,
     location,
     country,
-    image: "/uploads/" + req.file.filename,
+    image: req.file.path,   // ✅ Cloudinary URL
     owner: req.session.userId
   });
 
@@ -305,16 +305,11 @@ app.delete("/reviews/:reviewId", isLoggedIn, async (req, res) => {
     return res.redirect(`/listings/${review.listing}`);
   }
 
-  await Listing.findByIdAndUpdate(review.listing, {
-    $pull: { reviews: review._id }
-  });
-
   await Review.findByIdAndDelete(req.params.reviewId);
 
   req.flash("success", "Review deleted!");
   res.redirect(`/listings/${review.listing}`);
 });
-
 
 // ============================
 //        SERVER
