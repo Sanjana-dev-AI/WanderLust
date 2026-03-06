@@ -23,7 +23,7 @@ const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
 
-const { storage } = require("./cloudeConFig.js");
+const { storage } = require("./CloudeConFig.js");
 const upload = multer({ storage });
 
 // ============================
