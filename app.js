@@ -284,18 +284,22 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
 
 // Show listing
 app.get("/listings/:id", async (req, res) => {
+  const { id } = req.params;
 
-  let { id } = req.params;
+  
+  const listing = await Listing.findById(id).populate("owner", "username");
 
-  const listing = await Listing.findById(id).populate("owner");
 
-  const reviews = await Review.find({ listing: id }).populate("author");
+  const reviews = await Review.find({ listing: id }).populate("author", "username");
+
+  // Logged-in user
+  const currentUser = req.session.userId ? await User.findById(req.session.userId) : null;
 
   res.render("listings/show", {
     listing,
-    reviews
+    reviews,
+    user: currentUser 
   });
-
 });
 
 // Edit listing
@@ -342,6 +346,7 @@ app.delete("/listings/:id",isLoggedIn,isOwner,async(req,res)=>{
 // ============================
 
 // Add review
+
 app.post("/listings/:id/reviews",isLoggedIn,async(req,res)=>{
 
   const {rating,review} = req.body;

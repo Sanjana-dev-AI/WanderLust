@@ -436,6 +436,7 @@ h1 {
     }
 }
 
+
 /* ===== Form Container ===== */
 #reviewForm {
     max-width: 700px;
@@ -663,11 +664,18 @@ footer {
   }
 </style>
 
+<% layout("/layouts/boilerplate") %>
+<link rel="stylesheet" href="/css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+/* (Include all your existing CSS from previous snippet here) */
+</style>
+
 <hr><hr>
 <h1> Show room details</h1>
 
 <div class="listing-container">
-
 
   <!-- Hearts -->
   <span class="heart">❤️</span>
@@ -675,17 +683,9 @@ footer {
   <span class="heart">❤️</span>
   <span class="heart">❤️</span>
   <span class="heart">❤️</span>
-  <span class="heart">❤️</span>
-  <span class="heart">❤️</span>
-  <span class="heart">❤️</span>
-  <span class="heart">❤️</span>
-  <span class="heart">❤️</span>
-    <span class="heart">❤️</span>
-
-
 
   <div class="listing-details">
-<img src="<%= listing.image.url %>" class="listing-image" alt="<%= listing.title %>">
+    <img src="<%= listing.image.url %>" class="listing-image" alt="<%= listing.title %>">
     <ul>
       <li>Title: <%= listing.title %></li>
       <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>
@@ -694,28 +694,19 @@ footer {
       <li>Country: <%= listing.country %></li>
     </ul>
 
-<% if (user && listing.owner && listing.owner._id.equals(user._id)) { %>
-
-    <div class="button-group">
-        <a href="/listings/<%= listing._id %>/edit" class="edit-btn">
-            Edit Listing
-        </a>
-
-        <form id="delete-form"
-              method="POST"
-              action="/listings/<%= listing._id %>?_method=DELETE">
-            <button type="submit" class="delete-btn">
-                Delete Listing
-            </button>
+    <% if (user && listing.owner && listing.owner._id.equals(user._id)) { %>
+      <div class="button-group">
+        <a href="/listings/<%= listing._id %>/edit" class="edit-btn">Edit Listing</a>
+        <form id="delete-form" method="POST" action="/listings/<%= listing._id %>?_method=DELETE">
+            <button type="submit" class="delete-btn">Delete Listing</button>
         </form>
-    </div>
-
-<% } %>
-    
+      </div>
+    <% } %>
   </div>
 </div>
+
 <center><h2>Add Your Review</h2></center>
-<form method="POST" action="/listings/<%= listing._id %>/reviews"   id="reviewForm">
+<form method="POST" action="/listings/<%= listing._id %>/reviews" id="reviewForm">
     <label for="rating">Rating:</label>
     <select name="rating" id="rating" required>
         <option value="">Select rating</option>
@@ -729,12 +720,9 @@ footer {
     <textarea name="review" id="review" rows="4" cols="50" required></textarea>
     <button type="submit">Submit Review</button>
 </form>
+
 <center><h3>All Reviews</h3></center>
-
-
-
 <div id="reviewsContainer">
-
   <% reviews.forEach(function(r){ %>
     <div class="review-item">
 
@@ -754,7 +742,6 @@ footer {
         </strong>
         -
         <%= "⭐".repeat(r.rating) %>
-
         <p><%= r.review %></p>
       </div>
 
@@ -762,7 +749,6 @@ footer {
       let reviewAuthorId = r.author && r.author._id 
         ? r.author._id.toString() 
         : null;
-
       let userId = user ? user._id.toString() : null;
       %>
 
@@ -774,20 +760,25 @@ footer {
 
     </div>
   <% }) %>
-
 </div>
+
 <!-- Map Container -->
 <div id="map"></div>
 
+<!-- Current User JS -->
+<script>
+const currentUser = {
+    id: "<%= user ? user._id : '' %>",
+    name: "<%= user ? user.username : 'User' %>"
+};
+</script>
+
 <!-- Leaflet JS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
 <script>
-
 const locationText = "<%= listing.location %>, <%= listing.country %>";
 
 async function loadMap() {
-
   const response = await fetch(
     `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(locationText)}`
   );
@@ -812,11 +803,9 @@ async function loadMap() {
     .addTo(map)
     .bindPopup("<b><%= listing.title %></b><br><%= listing.location %>")
     .openPopup();
-
 }
 
 loadMap();
-
 </script>
 
 <script>
@@ -829,7 +818,7 @@ reviewForm.addEventListener("submit", function(e){
     const rating = document.getElementById("rating").value;
     const reviewText = document.getElementById("review").value;
 
-    const name = "User"; // default name if not provided
+    const name = currentUser.name; // now owner username will show
 
     // Create review element
     const reviewDiv = document.createElement('div');
@@ -845,16 +834,17 @@ reviewForm.addEventListener("submit", function(e){
     content.classList.add('review-content');
     content.innerHTML = `<strong>${name}</strong> - ${'⭐'.repeat(rating)}<p>${reviewText}</p>`;
 
-    // Delete button
-    const deleteBtn = document.createElement('button');
-    deleteBtn.classList.add('delete-btn');
-    deleteBtn.textContent = 'Delete';
-    deleteBtn.addEventListener('click', () => reviewDiv.remove());
-
-    // Append
     reviewDiv.appendChild(avatar);
     reviewDiv.appendChild(content);
-    reviewDiv.appendChild(deleteBtn);
+
+    // Delete button only for owner
+    if(currentUser.id){
+        const deleteBtn = document.createElement('button');
+        deleteBtn.classList.add('delete-btn');
+        deleteBtn.textContent = 'Delete';
+        deleteBtn.addEventListener('click', () => reviewDiv.remove());
+        reviewDiv.appendChild(deleteBtn);
+    }
 
     reviewsContainer.appendChild(reviewDiv);
 
@@ -864,11 +854,11 @@ reviewForm.addEventListener("submit", function(e){
         heart.classList.add('heart');
         heart.textContent = '❤️';
         reviewsContainer.appendChild(heart);
-
         setTimeout(()=>heart.remove(),3000);
     }
 
     reviewForm.reset();
 });
 </script>
+
 <%- include("../includes/footer.ejs") %>

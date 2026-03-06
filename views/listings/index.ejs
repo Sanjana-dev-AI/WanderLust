@@ -138,6 +138,23 @@ body{
     background:rgba(255,255,255,0.1);
   backdrop-filter:blur(6px);
 }
+/* Card container spacing & size */
+.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card {
+    max-width: 330px;   /* card width kam kar di */
+    height: 100px;      /* card height kam kar di */
+    margin: 0 auto;     /* center alignment */
+}
+
+/* Card image size */
+.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card-img-top {
+    height: 100px;      /* image height kam kar di */
+    object-fit: cover;  /* image crop nicely */
+}
+
+/* Card body padding adjust */
+.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card-body {
+    padding: 10px;
+}
 </style>
 
 <hr>
