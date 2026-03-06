@@ -1,4 +1,8 @@
 {
+  "engines":{
+   "node":"v22.21.0"
+  },
+
   "name": "hotel_l_pro",
   "version": "1.0.0",
   "description": "",

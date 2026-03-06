@@ -75,6 +75,7 @@ function isLoggedIn(req, res, next) {
   next();
 }
 
+
 async function isOwner(req, res, next) {
   const listing = await Listing.findById(req.params.id);
   if (!listing || !listing.owner.equals(req.session.userId)) {
@@ -87,13 +88,13 @@ async function isOwner(req, res, next) {
 // ============================
 //        DATABASE CONNECTION
 // ============================
-mongoose
-  .connect(dburl)
-  .then(() => console.log("✅ MongoDB Atlas Connected"))
-  .catch((err) => console.log("❌ MongoDB Connection Error:", err));
+
 
 // ============================
 //        HOME ROUTE
+mongoose.connect(dburl)
+    .then(() => console.log("✅ MongoDB Atlas Connected"))
+    .catch(err => console.log("❌ MongoDB Connection Error:", err));
 // ============================
 app.get("/", (req, res) => {
   res.render("welcome");
@@ -200,6 +201,18 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
   res.redirect("/listings");
 });
 
+// Search route FIRST
+app.get("/listings/search", async (req,res)=>{
+  let {q} = req.query;
+  let listings = await Listing.find({
+    $or:[
+      {location:{$regex:q,$options:"i"}},
+      {country:{$regex:q,$options:"i"}},
+      {title:{$regex:q,$options:"i"}}
+    ]
+  });
+  res.render("listings/index",{allListings:listings});
+});
 
 // Show listing
 app.get("/listings/:id", async (req, res) => {

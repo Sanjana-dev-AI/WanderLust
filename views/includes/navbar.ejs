@@ -90,6 +90,21 @@
 body {
   padding-top: 75px;
 }
+/* ================= SEARCH BAR FIX ================= */
+form.d-flex {
+    width: 100%;          /* Full width container */
+    max-width: 400px;     /* Optional: max width */
+}
+
+input.search-bar {
+    flex: 1;              /* Take remaining space */
+    min-width: 0;         /* Fix flex shrink issue */
+}
+
+button.search-btn {
+    width: auto;          /* Auto width */
+    padding: 0 12px;      /* Comfortable padding */
+}
 
 </style>
 
