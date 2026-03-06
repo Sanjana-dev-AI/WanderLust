@@ -1,6 +1,6 @@
-
 <style>
-  /* =========================
+
+/* =========================
         CUSTOM NAVBAR
 ========================= */
 
@@ -13,6 +13,7 @@
 }
 
 /* Moving Top Glow Line */
+
 .custom-navbar::before {
   content: "";
   position: absolute;
@@ -29,7 +30,8 @@
   100% { left: 100%; }
 }
 
-/* Brand Styling */
+/* Brand */
+
 .brand-text {
   font-size: 20px;
   font-weight: 700;
@@ -40,111 +42,120 @@
 .logo-icon {
   font-size: 22px;
   color: #ff758c;
-  transition: 0.3s ease;
 }
 
-.navbar-brand:hover .logo-icon {
-  transform: rotate(15deg) scale(1.2);
-}
+/* Links */
 
-/* Nav Links */
 .nav-link {
   color: rgba(255,255,255,0.85) !important;
   font-weight: 500;
   position: relative;
-  transition: 0.3s ease;
 }
 
 .nav-link:hover {
   color: #ffffff !important;
 }
 
-/* Underline Hover Animation */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  width: 0%;
-  height: 2px;
-  left: 0;
-  bottom: -4px;
-  background: linear-gradient(45deg, #ff512f, #dd2476);
-  transition: 0.3s ease;
+/* Search Bar */
+
+.search-bar{
+  width:260px;
+  border-radius:30px;
+  padding:6px 14px;
+  border:none;
+  outline:none;
 }
 
-.nav-link:hover::after {
-  width: 100%;
+.search-btn{
+  border-radius:30px;
+  padding:6px 16px;
+  background:linear-gradient(45deg,#ff512f,#dd2476);
+  border:none;
+  color:white;
+}
+
+.search-btn:hover{
+  background:linear-gradient(45deg,#00c6ff,#0072ff);
 }
 
 /* Buttons */
-.btn-outline-dark {
-  border-color: white;
-  color: white;
-  transition: 0.3s ease;
-}
-
-.btn-outline-dark:hover {
-  background: white;
-  color: black;
-}
 
 .btn-dark {
   background: linear-gradient(45deg, #ff512f, #dd2476);
   border: none;
-  transition: 0.3s ease;
-}
-
-.btn-dark:hover {
-  background: linear-gradient(45deg, #00c6ff, #0072ff);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
 }
 
 /* Fix Navbar Overlap */
+
 body {
   padding-top: 75px;
 }
-  
 
 </style>
 
+
+
 <nav class="navbar navbar-expand-md fixed-top custom-navbar">
-  <div class="container-fluid">
 
-    <a class="navbar-brand d-flex align-items-center gap-2" href="/">
-      <i class="fa-regular fa-compass logo-icon"></i>
-      <span class="brand-text">Wanderlust</span>
-    </a>
+<div class="container-fluid">
 
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav"
-    >
-      <span class="navbar-toggler-icon"></span>
-    </button>
+<a class="navbar-brand d-flex align-items-center gap-2" href="/">
+<i class="fa-regular fa-compass logo-icon"></i>
+<span class="brand-text">Wanderlust</span>
+</a>
 
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav mx-auto gap-2">
-        <li class="nav-item">
-        </li>
-        <li class="nav-item">
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" href="/listings/new">Host</a>
-          
-        </li>
-                <li class="nav-item">
-          <a   class="nav-link" href="/listings">all listing</a>
-          
-        </li>
-      </ul>
 
-      <div class="d-flex gap-2">
-       
-        <a href="/logout" class="btn btn-dark btn-sm">logout</a>
-      </div>
-    </div>
+<button
+class="navbar-toggler"
+type="button"
+data-bs-toggle="collapse"
+data-bs-target="#navbarNav"
+>
+<span class="navbar-toggler-icon"></span>
+</button>
 
-  </div>
+
+<div class="collapse navbar-collapse" id="navbarNav">
+
+
+<ul class="navbar-nav mx-auto gap-3">
+
+<li class="nav-item">
+<a class="nav-link" href="/listings/new">Host</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="/listings">All Listing</a>
+</li>
+
+</ul>
+
+
+<!-- SEARCH BAR -->
+
+<form class="d-flex me-3" action="/listings/search" method="GET">
+
+<input
+class="form-control search-bar me-2"
+type="search"
+name="q"
+placeholder="Search location..."
+>
+
+<button class="search-btn">
+<i class="fa-solid fa-magnifying-glass"></i>
+</button>
+
+</form>
+
+
+<div class="d-flex gap-2">
+
+<a href="/logout" class="btn btn-dark btn-sm">Logout</a>
+
+</div>
+
+
+</div>
+</div>
 </nav>

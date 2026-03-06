@@ -5,8 +5,6 @@ if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
 
-console.log(process.env.SECRET);
-
 // ============================
 //        IMPORTS
 // ============================
@@ -25,7 +23,6 @@ const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
 
-// ✅ Cloudinary Storage Import
 const { storage } = require("./cloudeConFig.js");
 const upload = multer({ storage });
 
@@ -45,20 +42,22 @@ app.use(methodOverride("_method"));
 app.use(express.static(path.join(__dirname, "public")));
 
 // ============================
-//        SESSION + FLASH
+//        SESSION
 // ============================
 const sessionOptions = {
-    secret: "mysupersecretcode",
-    resave: false,
-    saveUninitialized: true
+  secret: "mysupersecretcode",
+  resave: false,
+  saveUninitialized: true
 };
 
 app.use(session(sessionOptions));
-
 app.use(flash());
 
-// Global flash + user middleware
+// ============================
+//     GLOBAL VARIABLES
+// ============================
 app.use(async (req, res, next) => {
+
   res.locals.success = req.flash("success");
   res.locals.error = req.flash("error");
 
@@ -72,22 +71,29 @@ app.use(async (req, res, next) => {
 });
 
 // ============================
-//        AUTH MIDDLEWARE
+//      AUTH MIDDLEWARE
 // ============================
 function isLoggedIn(req, res, next) {
+
   if (!req.session.userId) {
-    req.flash("error", "You must be logged in!");
+    req.flash("error", "You must login first!");
     return res.redirect("/login");
   }
+
   next();
 }
 
 async function isOwner(req, res, next) {
-  const listing = await Listing.findById(req.params.id);
+
+  let listing = await Listing.findById(req.params.id);
+
   if (!listing || !listing.owner.equals(req.session.userId)) {
+
     req.flash("error", "Not authorized!");
     return res.redirect("/listings");
+
   }
+
   next();
 }
 
@@ -95,123 +101,159 @@ async function isOwner(req, res, next) {
 //        DATABASE
 // ============================
 mongoose.connect("mongodb://127.0.0.1:27017/wanderlust")
-  .then(() => console.log("✅ MongoDB Connected"))
-  .catch(err => console.log(err));
+.then(()=>console.log("✅ MongoDB Connected"))
+.catch(err=>console.log(err));
 
 // ============================
-//        ROUTES
+//        HOME
 // ============================
-
-// Home
-app.get("/", (req, res) => res.render("welcome"));
-
+app.get("/", (req,res)=>{
+  res.render("welcome");
+});
 
 // ============================
 //        AUTH ROUTES
 // ============================
 
 // Signup
-app.get("/signup", (req, res) => res.render("users/signup"));
+app.get("/signup",(req,res)=>{
+  res.render("users/signup");
+});
 
-app.post("/signup", async (req, res) => {
-  try {
-    let { username, email, password } = req.body;
+app.post("/signup", async(req,res)=>{
+
+  try{
+
+    let {username,email,password} = req.body;
 
     email = email.trim().toLowerCase();
 
     const emailRegex = /^[^\s@]+@gmail\.com$/;
-    if (!emailRegex.test(email)) {
-      req.flash("error", "Invalid Gmail format!");
+
+    if(!emailRegex.test(email)){
+      req.flash("error","Invalid Gmail format!");
       return res.redirect("/signup");
     }
 
-    const existingUser = await User.findOne({ email });
-    if (existingUser) {
-      req.flash("error", "Email already registered!");
+    const existingUser = await User.findOne({email});
+
+    if(existingUser){
+      req.flash("error","Email already registered!");
       return res.redirect("/signup");
     }
 
-    const hashed = await bcrypt.hash(password, 10);
+    const hashed = await bcrypt.hash(password,10);
 
     const newUser = new User({
       username,
       email,
-      password: hashed
+      password:hashed
     });
 
     await newUser.save();
 
-    req.flash("success", "Signup successful! Please login.");
+    req.flash("success","Signup successful! Please login.");
     res.redirect("/login");
 
-  } catch (err) {
+  }catch(err){
+
     console.log(err);
-    req.flash("error", "Something went wrong!");
+    req.flash("error","Something went wrong!");
     res.redirect("/signup");
+
   }
+
 });
 
 // Login
-app.get("/login", (req, res) => {
+app.get("/login",(req,res)=>{
   res.render("users/login");
 });
 
-app.post("/login", async (req, res) => {
-  try {
-    let { email, password } = req.body;
+app.post("/login", async(req,res)=>{
+
+  try{
+
+    let {email,password} = req.body;
 
     email = email.trim().toLowerCase();
 
-    const user = await User.findOne({ email });
+    const user = await User.findOne({email});
 
-    if (!user) {
-      req.flash("error", "Email not registered!");
+    if(!user){
+      req.flash("error","Email not registered!");
       return res.redirect("/login");
     }
 
-    const isMatch = await bcrypt.compare(password, user.password);
+    const isMatch = await bcrypt.compare(password,user.password);
 
-    if (!isMatch) {
-      req.flash("error", "Wrong password!");
+    if(!isMatch){
+      req.flash("error","Wrong password!");
       return res.redirect("/login");
     }
 
     req.session.userId = user._id;
-    req.flash("success", "Logged in successfully!");
+
+    req.flash("success","Logged in successfully!");
     res.redirect("/listings");
 
-  } catch (err) {
+  }catch(err){
+
     console.log(err);
-    req.flash("error", "Something went wrong!");
+    req.flash("error","Something went wrong!");
     res.redirect("/login");
+
   }
+
 });
 
 // Logout
 app.get("/logout",(req,res)=>{
-    req.flash("success","Logged out successfully!");
-    req.session.destroy();
-    res.redirect("/login");
-});
 
+  req.session.destroy(()=>{
+    res.redirect("/login");
+  });
+
+});
 
 // ============================
 //      LISTING ROUTES
 // ============================
 
 // Show all listings
-app.get("/listings", async (req, res) => {
-  const allListings = await Listing.find({}).populate("owner", "username");
-  res.render("listings/index", { allListings });
+app.get("/listings", async(req,res)=>{
+
+  const allListings = await Listing.find({}).populate("owner","username");
+
+  res.render("listings/index",{allListings});
+
 });
 
-// New listing form
-app.get("/listings/new", isLoggedIn, (req, res) => {
+// Search listings
+app.get("/listings/search", async(req,res)=>{
+
+  let {q} = req.query;
+
+  let listings = await Listing.find({
+
+    $or:[
+      {location:{$regex:q,$options:"i"}},
+      {country:{$regex:q,$options:"i"}},
+      {title:{$regex:q,$options:"i"}}
+    ]
+
+  });
+
+  res.render("listings/index",{allListings:listings});
+
+});
+
+// New listing
+app.get("/listings/new",isLoggedIn,(req,res)=>{
   res.render("listings/new");
 });
 
-// Create listing (Cloudinary image upload)
-
+// Create listing
 app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
 
   const { title, price, description, location, country } = req.body.listing;
@@ -227,7 +269,10 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
     description,
     location,
     country,
-    image: req.file.path,  // Cloudinary URL
+    image: {
+      url: req.file.path,
+      filename: req.file.filename
+    },
     owner: req.session.userId
   });
 
@@ -236,93 +281,111 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
   req.flash("success", "Listing created successfully!");
   res.redirect("/listings");
 });
-// Show single listing
+
+// Show listing
 app.get("/listings/:id", async (req, res) => {
 
-  const listing = await Listing.findById(req.params.id)
-    .populate("owner", "username");
+  let { id } = req.params;
 
-  const reviews = await Review.find({ listing: req.params.id })
-    .populate("author", "username");
+  const listing = await Listing.findById(id).populate("owner");
 
-  res.render("listings/show", { listing, reviews });
+  const reviews = await Review.find({ listing: id }).populate("author");
+
+  res.render("listings/show", {
+    listing,
+    reviews
+  });
+
 });
 
-// Edit form
-app.get("/listings/:id/edit", isLoggedIn, isOwner, async (req, res) => {
+// Edit listing
+app.get("/listings/:id/edit",isLoggedIn,isOwner,async(req,res)=>{
+
   const listing = await Listing.findById(req.params.id);
-  res.render("listings/edit", { listing });
+
+  res.render("listings/edit",{listing});
+
 });
 
-// Update
-app.put("/listings/:id", upload.single("image"), async (req, res) => {
+// Update listing
+app.put("/listings/:id",upload.single("image"),async(req,res)=>{
 
-    let { id } = req.params;
-    let updatedData = req.body.listing;
+  let {id} = req.params;
+  let updatedData = req.body.listing;
 
-    if(req.file){
-        updatedData.image = req.file.path; // Cloudinary URL
-    }
+  if(req.file){
+    updatedData.image = {
+      url:req.file.path,
+      filename:req.file.filename
+    };
+  }
 
-    await Listing.findByIdAndUpdate(id, updatedData);
+  await Listing.findByIdAndUpdate(id,updatedData);
 
-    res.redirect(`/listings/${id}`);
+  res.redirect(`/listings/${id}`);
+
 });
 
-// Delete
-app.delete("/listings/:id", isLoggedIn, isOwner, async (req, res) => {
+// Delete listing
+app.delete("/listings/:id",isLoggedIn,isOwner,async(req,res)=>{
+
   await Listing.findByIdAndDelete(req.params.id);
-  req.flash("success", "Listing deleted!");
-  res.redirect("/listings");
-});
 
+  req.flash("success","Listing deleted!");
+
+  res.redirect("/listings");
+
+});
 
 // ============================
 //        REVIEW ROUTES
 // ============================
 
 // Add review
-app.post("/listings/:id/reviews", isLoggedIn, async (req, res) => {
+app.post("/listings/:id/reviews",isLoggedIn,async(req,res)=>{
 
-  const { rating, review } = req.body;
-
-  if (!rating || !review) {
-    req.flash("error", "All fields required!");
-    return res.redirect(`/listings/${req.params.id}`);
-  }
+  const {rating,review} = req.body;
 
   const newReview = new Review({
-    listing: req.params.id,
+
+    listing:req.params.id,
     rating,
     review,
-    author: req.session.userId
+    author:req.session.userId
+
   });
 
   await newReview.save();
 
-  req.flash("success", "Review added!");
+  req.flash("success","Review added!");
+
   res.redirect(`/listings/${req.params.id}`);
+
 });
 
 // Delete review
-app.delete("/reviews/:reviewId", isLoggedIn, async (req, res) => {
+app.delete("/reviews/:reviewId",isLoggedIn,async(req,res)=>{
 
   const review = await Review.findById(req.params.reviewId);
 
-  if (!review.author.equals(req.session.userId)) {
-    req.flash("error", "You can delete only your review!");
+  if(!review.author.equals(req.session.userId)){
+
+    req.flash("error","You can delete only your review!");
     return res.redirect(`/listings/${review.listing}`);
+
   }
 
   await Review.findByIdAndDelete(req.params.reviewId);
 
-  req.flash("success", "Review deleted!");
+  req.flash("success","Review deleted!");
+
   res.redirect(`/listings/${review.listing}`);
+
 });
 
 // ============================
 //        SERVER
 // ============================
-app.listen(8080, () => {
+app.listen(8080,()=>{
   console.log("🚀 Server running at http://localhost:8080");
 });

@@ -24,14 +24,6 @@ body{
   100% { background-position: 0% 50%; }
 }
 
-/* Page Heading */
-h1{
-  color:white;
-  font-weight:700;
-  letter-spacing:1px;
-  text-shadow:0 3px 10px rgba(0,0,0,0.3);
-}
-
 /* Card Styling */
 .listing-card {
   border: none;
@@ -39,7 +31,6 @@ h1{
   overflow: hidden;
   transition: all 0.3s ease;
   background: #fff;
-  animation: fadeIn 0.6s ease;
 }
 
 .listing-card:hover {
@@ -47,14 +38,10 @@ h1{
   box-shadow: 0 15px 35px rgba(0,0,0,0.15);
 }
 
-/* Image Wrapper */
 .card-img-wrapper {
   overflow: hidden;
-  border-top-left-radius: 16px;
-  border-top-right-radius: 16px;
 }
 
-/* Image Zoom Effect */
 .card-img-top {
   transition: transform 0.5s ease;
 }
@@ -63,7 +50,6 @@ h1{
   transform: scale(1.08);
 }
 
-/* Overlay Effect */
 .overlay-custom {
   background: rgba(0,0,0,0.4);
   opacity: 0;
@@ -74,137 +60,163 @@ h1{
   opacity: 1;
 }
 
-/* Heart Text */
 .heart-icon {
   color: white;
   font-size: 18px;
   font-weight: bold;
-  letter-spacing: 1px;
-  animation: fadeInUp 0.4s ease;
 }
 
-/* Price Badge */
 .price-overlay {
   border-radius: 0 0 12px 0;
   font-weight: 600;
   font-size: 14px;
   background: linear-gradient(135deg, #ff385c, #e03150);
-  box-shadow:0 5px 15px rgba(0,0,0,0.3);
 }
 
-/* Card Body */
 .card-body {
   padding: 18px;
 }
 
 .card-title {
   font-weight: 600;
-  font-size: 18px;
 }
 
-.card-text {
-  font-size: 14px;
-  color: #777;
-}
-
-/* Booking Button */
 .booking-btn {
   background-color: #ff385c;
   border: none;
   border-radius: 10px;
-  padding: 8px 0;
-  font-weight: 500;
-  transition: 0.3s ease;
 }
 
 .booking-btn:hover {
   background-color: #e03150;
-  transform: scale(1.05);
 }
 
-/* Animation */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* FILTERS */
+
+#filters{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
 }
 
-/* Footer */
-footer {
-  text-align: center;
-  padding: 15px;
-  color: white;
-  font-size: 14px;
-  background: rgba(0, 0, 0, 0.3);
-  backdrop-filter: blur(5px);
+.filter{
+  text-align:center;
+  margin-right:2rem;
+  margin-top:2rem;
+  opacity:0.7;
 }
 
-/* Fade Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.filter:hover{
+  opacity:1;
+  cursor:pointer;
 }
 
-/* =========================
-   RESPONSIVE GRID
-========================= */
+/* GST TEXT */
 
-/* Desktop → 3 cards */
-@media (min-width: 992px){
-  .row-cols-lg-3 > * {
-    flex: 0 0 auto;
-    width: 33.333333%;
-  }
+.gst-text{
+  display:none;
+  margin-left:5px;
+  font-weight:500;
+}
+#filters{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:0.5rem;   /* icons ke beech equal spacing */
 }
 
-/* Tablet → 2 cards */
-@media (max-width: 991px){
-  .row-cols-md-2 > * {
-    flex: 0 0 auto;
-    width: 50%;
-  }
+/* GST switch ko thoda near lao */
+
+#filters .form-check{
+  margin-left:1rem;
 }
 
-/* Mobile → 1 card */
-@media (max-width: 600px){
-  .row-cols-sm-1 > * {
-    flex: 0 0 auto;
-    width: 100%;
-  }
-
-  h1{
-    font-size:26px;
-  }
-
-  .card-title{
-    font-size:16px;
-  }
-
-  .card-img-top{
-    height:220px !important;
-  }
+.ms-auto{
+  border:2px solid white;
+  border-radius:25px;
+  padding:6px 14px;
+    background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(6px);
 }
-
 </style>
 
-
-<hr>
 <hr>
 
-<h1 class="mb-4 text-center">All Listings</h1>
+<div id="filters">
 
-<div class="row row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4">
+  <div class="filter">
+    <div><i class="fa-solid fa-fire"></i></div>
+    <p>tranding</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-bed"></i></div>
+    <p>rooms</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain-city"></i></div>
+    <p>Iconic Cities</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-mountain"></i></div>
+    <p>Mountains</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-brands fa-fort-awesome"></i></div>
+    <p>Castles</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Amozing pool</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-campground"></i></div>
+    <p>Camping</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-cow"></i></div>
+    <p>Farms</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-regular fa-snowflake"></i></div>
+    <p>Arctic</p>
+  </div>
+    <div class="filter">
+    <div><i class="fa-solid fa-igloo"></i></div>
+    <p>Domes</p>
+  </div>
+
+  <div class="filter">
+    <div><i class="fa-solid fa-sailboat"></i></div>
+    <p>Boats</p>
+  </div>
+
+  <!-- BOOTSTRAP GST SWITCH -->
+
+  <div class="ms-auto mt-3 me-4">
+
+    <div class="form-check form-switch">
+
+      <input class="form-check-input" type="checkbox" id="gstSwitch">
+
+      <label class="form-check-label text-white">
+        Display GST
+      </label>
+
+    </div>
+
+  </div>
+
+</div>
+
+<div class="row row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4 mt-3">
 
 <% for(let listing of allListings) { %>
 
@@ -225,7 +237,7 @@ style="height: 20rem; object-fit: cover; width: 100%;"
 <span class="heart-icon">&hearts; SANJANA</span>
 </div>
 
-<div class="price-overlay position-absolute top-0 start-0 bg-danger text-white px-2 py-1">
+<div class="price-overlay position-absolute top-0 start-0 text-white px-2 py-1">
 
 ₹ Price :
 
@@ -234,17 +246,24 @@ style="height: 20rem; object-fit: cover; width: 100%;"
 : "Not Available" 
 %>
 
+<span class="gst-text">
++18% GST
+</span>
+
 </div>
 
 </div>
 
 <div class="card-body d-flex flex-column">
+
 <h5 class="card-title"><%= listing.title %></h5>
-<p class="card-text">location:
-<%= listing.location %>
+
+<p class="card-text">
+location: <%= listing.location %>
 </p>
-<p class="card-text">country:
-<%= listing.country %>
+
+<p class="card-text">
+country: <%= listing.country %>
 </p>
 
 <p class="card-text">
@@ -264,5 +283,32 @@ Details
 <% } %>
 
 </div>
+
+
+<script>
+
+let gstSwitch = document.getElementById("gstSwitch");
+
+gstSwitch.addEventListener("change", function(){
+
+let gstTexts = document.querySelectorAll(".gst-text");
+
+gstTexts.forEach(function(el){
+
+if(gstSwitch.checked){
+
+el.style.display = "inline";
+
+}else{
+
+el.style.display = "none";
+
+}
+
+});
+
+});
+
+</script>
 
 <%- include("../includes/footer.ejs") %>
