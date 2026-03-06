@@ -685,7 +685,7 @@ footer {
 
 
   <div class="listing-details">
-<img src="<%= listing.image %>" class="listing-image" alt="<%= listing.title %>">
+<img src="<%= listing.image.url %>" class="listing-image" alt="<%= listing.title %>">
     <ul>
       <li>Title: <%= listing.title %></li>
       <li>Price ₹ : <%= listing.price.toLocaleString("en-IN") %></li>

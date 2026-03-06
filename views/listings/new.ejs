@@ -189,6 +189,34 @@ padding:10px;
 }
 
 }
+/* Hide default file input button */
+.file-input {
+    display: none;
+}
+
+/* Custom file label */
+.file-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    color: #fff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.file-label:hover {
+    background: linear-gradient(135deg, #2575fc, #6a11cb);
+}
+
+/* Show selected file name */
+.file-name {
+    display: inline-block;
+    margin-left: 10px;
+    font-size: 14px;
+    color: #333;
+}
 
 </style>
 
@@ -205,7 +233,11 @@ padding:10px;
 
 <textarea name="listing[description]" placeholder="Enter Description" required></textarea>
 
-<input type="file" name="image" accept="image/*" required class="file-input">
+<label class="file-label">
+    Choose File
+    <input type="file" name="image" class="file-input" accept="image/*" onchange="document.getElementById('file-name').textContent = this.files[0].name">
+</label>
+<span id="file-name" class="file-name">No file chosen</span>
 
 <input name="listing[price]" type="number" placeholder="Enter Price" required>
 
