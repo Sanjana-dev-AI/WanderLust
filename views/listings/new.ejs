@@ -1,208 +1,219 @@
 <% layout("/layouts/boilerplate") %>
 <link rel="stylesheet" href="/css/style.css">
-<style>
- /* ===========================
-   GOOGLE FONT (Optional but Recommended)
-=========================== */
-/* Add this in <head>:
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-*/
 
-/* ===========================
-   GLOBAL STYLING
-=========================== */
+<style>
+
+/* ================= GLOBAL ================= */
 body{
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    min-height:100vh;
+min-height:1400px;
+padding:20px;
+display:flex;
+flex-direction:column;
 }
 
-/* ================= BACKGROUND ANIMATION ================= */
+/* ================= BACKGROUND ================= */
 
 body::before{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    top:0;
-    left:0;
-    z-index:-3;
-    background-size:cover;
-    background-position:center;
-    animation: bgSlider 36s infinite ease-in-out;
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-3;
+background-size:cover;
+background-position:center;
+animation:bgSlider 36s infinite ease-in-out;
 }
 
 @keyframes bgSlider{
-    0%{background-image:url("/images/img1.jpg");}
-    25%{background-image:url("/images/img2.jpg");}
-    50%{background-image:url("/images/img3.jpg");}
-    75%{background-image:url("/images/img4.jpg");}
-    100%{background-image:url("/images/img1.jpg");}
+0%{background-image:url("/images/img1.jpg");}
+25%{background-image:url("/images/img2.jpg");}
+50%{background-image:url("/images/img3.jpg");}
+75%{background-image:url("/images/img4.jpg");}
+100%{background-image:url("/images/img1.jpg");}
 }
 
-/* ================= GRADIENT OVERLAY ================= */
+/* ================= GRADIENT ================= */
 
 body::after{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    top:0;
-    left:0;
-    z-index:-2;
-    background: linear-gradient(-45deg, rgba(227,150,150,0.7), rgba(13,236,61,0.5), rgba(218,63,200,0.7));
-    background-size:400% 400%;
-    animation: gradientMove 12s ease infinite;
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+top:0;
+left:0;
+z-index:-2;
+background: linear-gradient(-45deg, rgba(227,150,150,0.7), rgba(13,236,61,0.5), rgba(218,63,200,0.7));
+background-size:400% 400%;
+animation: gradientMove 12s ease infinite;
 }
 
 @keyframes gradientMove{
-   0%{background-position:0% 50%;}
-   50%{background-position:100% 50%;}
-   100%{background-position:0% 50%;}
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
 }
 
-/* ===========================
-   HEADING
-=========================== */
-h1 {
-    color: white;
-    margin-top: 50px;
-    font-size: 38px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+/* ================= HEADING ================= */
+
+h1{
+color:white;
+margin-top:50px;
+font-size:38px;
+font-weight:700;
+letter-spacing:2px;
+text-shadow:0 5px 20px rgba(0,0,0,0.4);
 }
 
-/* ===========================
-   FORM CONTAINER (GLASS EFFECT)
-=========================== */
-.form-container {
-    backdrop-filter: blur(20px);
-    background: rgba(255, 255, 255, 0.15);
-    padding: 45px;
-    margin-top: 40px;
-    width: 440px;
-    border-radius: 25px;
-    box-shadow: 0 25px 60px rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.2);
-    transition: all 0.4s ease;
+/* ================= FORM CONTAINER ================= */
+
+.listing-form-container{
+width:420px;
+max-width:95%;
+margin:50px auto;
+padding:35px;
+border:black 2px solid;
+border-radius:12px;
+box-shadow:0 10px 25px rgba(0,0,0,0.1);
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
 }
 
-.form-container:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 35px 80px rgba(0,0,0,0.4);
+/* ================= FORM ================= */
+
+.listing-form{
+display:flex;
+flex-direction:column;
+gap:15px;
+width:100%;
 }
 
-/* ===========================
-   INPUT FIELDS
-=========================== */
-form input {
-    width: 100%;
-    padding: 14px 18px;
-    margin: 15px 0;
-    border-radius: 12px;
-    border: none;
-    font-size: 15px;
-    outline: none;
-    background: rgba(255,255,255,0.9);
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
-    transition: all 0.3s ease;
+/* ================= INPUT ================= */
+
+.listing-form input,
+.listing-form textarea{
+padding:12px;
+border:1px solid #ccc;
+border-radius:6px;
+font-size:14px;
+transition:0.3s;
+width:100%;
+box-sizing:border-box;
 }
 
-form input:focus {
-    transform: scale(1.03);
-    box-shadow: 0 0 15px rgba(255,255,255,0.8);
+/* ================= INPUT FOCUS ================= */
+
+.listing-form input:focus,
+.listing-form textarea:focus{
+border-color:#ff385c;
+outline:none;
+box-shadow:0 0 5px rgba(255,56,92,0.3);
 }
 
-/* ===========================
-   FILE INPUT CUSTOM STYLE
-=========================== */
-input[type="file"] {
-    background: white;
-    padding: 10px;
-    cursor: pointer;
+/* ================= TEXTAREA ================= */
+
+.listing-form textarea{
+resize:none;
+height:100px;
 }
 
-/* ===========================
-   BUTTON (NEON GLOW EFFECT)
-=========================== */
-button {
-    width: 100%;
-    padding: 14px;
-    border-radius: 50px;
-    border: none;
-    background: linear-gradient(90deg, #ff512f, #dd2476);
-    color: white;
-    font-size: 16px;
-    font-weight: 600;
-    cursor: pointer;
-    margin-top: 10px;
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 25px rgba(221, 36, 118, 0.4);
+/* ================= FILE INPUT ================= */
+
+.file-input{
+padding:8px;
+border:1px dashed #aaa;
+cursor:pointer;
+background:white;
 }
 
-button:hover {
-    transform: translateY(-3px) scale(1.05);
-    box-shadow: 0 15px 40px rgba(221, 36, 118, 0.7);
+/* ================= BUTTON ================= */
+
+.listing-form button{
+padding:12px;
+background:#ff385c;
+border:none;
+border-radius:6px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+color:white;
 }
 
-/* ===========================
-   FOOTER
-=========================== */
-footer {
-    margin-top: 60px;
-    color: white;
+.listing-form button:hover{
+background:#e31c5f;
 }
 
-/* ===========================
-   RESPONSIVE DESIGN
-=========================== */
-@media (max-width: 500px) {
-    .form-container {
-        width: 90%;
-        padding: 30px;
-    }
+/* ================= RESPONSIVE ================= */
 
-    h1 {
-        font-size: 28px;
-        text-align: center;
-    }
+/* Tablet */
+
+@media (max-width:768px){
+
+h1{
+font-size:30px;
+text-align:center;
 }
+
+.listing-form-container{
+width:85%;
+padding:30px;
+}
+
+}
+
+/* Mobile */
+
+@media (max-width:480px){
+
+h1{
+font-size:24px;
+margin-top:20px;
+}
+
+.listing-form-container{
+width:95%;
+padding:20px;
+margin:30px auto;
+}
+
+.listing-form input,
+.listing-form textarea{
+font-size:13px;
+padding:10px;
+}
+
+.listing-form button{
+font-size:15px;
+padding:10px;
+}
+
+}
+
 </style>
 
-<hr><hr><hr><hr><br><br><br><br><br><br><br><br><br>
-<hr><hr><hr>
 <center>
 <h1>Create a New Listing</h1>
 </center>
 
 <center>
-<div class="form-container">
+<div class="listing-form-container">
 
-<form action="/listings" method="POST" enctype="multipart/form-data">
+<form action="/listings" method="POST" enctype="multipart/form-data" class="listing-form">
 
-  <input type="text" name="title" placeholder="Title" required>
-  <br>
+<input name="listing[title]" type="text" placeholder="Enter Title" required>
 
-  <input type="number" name="price" placeholder="Price" required>
-  <br>
+<textarea name="listing[description]" placeholder="Enter Description" required></textarea>
 
-  <input type="text" name="description" placeholder="Description" required>
-  <br>
+<input type="file" name="image" accept="image/*" required class="file-input">
 
-  <input type="text" name="location" placeholder="Location" required>
-  <br>
+<input name="listing[price]" type="number" placeholder="Enter Price" required>
 
-  <input type="text" name="country" placeholder="Country" required>
-  <br>
+<input name="listing[location]" type="text" placeholder="Enter Location" required>
 
-  <!-- FILE UPLOAD OPTION -->
-  <input type="file" name="image" accept="image/*" required>
-  <br>
+<input name="listing[country]" type="text" placeholder="Enter Country" required>
 
-  <button type="submit">Add Listing</button>
+<button type="submit">Add Listing</button>
 
 </form>
 

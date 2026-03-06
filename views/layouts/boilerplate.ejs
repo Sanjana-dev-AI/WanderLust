@@ -117,6 +117,75 @@ footer a:hover {
     margin-bottom: 10px;
   }
 }
+
+.flash-container{
+    margin-top:130px;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    position:relative;
+    z-index:1000;
+}
+.flash-container{
+    position:fixed;
+    top:80px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2000;
+    width:auto;
+}
+
+/* Alert Box */
+.alert{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    min-width:300px;
+    max-width:500px;
+    padding:12px 20px;
+    margin-bottom:10px;
+    border-radius:12px;
+    font-size:14px;
+    color:white;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    animation: slideDown 0.5s ease;
+}
+
+/* Success */
+.alert-success{
+    background:linear-gradient(45deg,#28a745,#4cd964);
+}
+
+/* Error */
+.alert-danger{
+    background:linear-gradient(45deg,#dc3545,#ff6b6b);
+}
+
+/* Close Button */
+.close-btn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    margin-left:15px;
+}
+
+.close-btn:hover{
+    transform:scale(1.2);
+}
+
+/* Animation */
+@keyframes slideDown{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
 </style>
 
   <!-- Bootstrap CSS -->
@@ -135,29 +204,24 @@ footer a:hover {
   <!-- Custom CSS -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
-
-
-
 <body>
+<div class="flash-container">
 
-  <hr><hr><hr><hr>
+<% if(success && success.length > 0){ %>
+    <div class="alert alert-success">
+        <span><%= success %></span>
+        <button class="close-btn" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+<% } %>
 
-   <!-- FLASH MESSAGES (Navbar ke niche) -->
-  <div class="container mt-3" id="flash-container">
-    <% if (success && success.length > 0) { %>
-      <div class="alert alert-success alert-dismissible fade show" role="alert">
-        <%= success[0] %>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    <% } %>
+<% if(error && error.length > 0){ %>
+    <div class="alert alert-danger">
+        <span><%= error %></span>
+        <button class="close-btn" onclick="this.parentElement.style.display='none'">&times;</button>
+    </div>
+<% } %>
 
-    <% if (error && error.length > 0) { %>
-      <div class="alert alert-danger alert-dismissible fade show" role="alert">
-        <%= error[0] %>
-        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-      </div>
-    <% } %>
-  </div>
+</div>
 
   <!-- NAVBAR (TOP) -->
   <%- include("../includes/navbar.ejs") %>

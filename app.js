@@ -47,12 +47,13 @@ app.use(express.static(path.join(__dirname, "public")));
 // ============================
 //        SESSION + FLASH
 // ============================
-app.use(session({
-  secret: process.env.SECRET || "fallbacksecret",
-  resave: false,
-  saveUninitialized: false,
-  cookie: { httpOnly: true }
-}));
+const sessionOptions = {
+    secret: "mysupersecretcode",
+    resave: false,
+    saveUninitialized: true
+};
+
+app.use(session(sessionOptions));
 
 app.use(flash());
 
@@ -187,10 +188,10 @@ app.post("/login", async (req, res) => {
 });
 
 // Logout
-app.get("/logout", (req, res) => {
-  req.session.destroy();
-  req.flash("success", "Logged out successfully!");
-  res.redirect("/login");
+app.get("/logout",(req,res)=>{
+    req.flash("success","Logged out successfully!");
+    req.session.destroy();
+    res.redirect("/login");
 });
 
 
@@ -210,9 +211,10 @@ app.get("/listings/new", isLoggedIn, (req, res) => {
 });
 
 // Create listing (Cloudinary image upload)
+
 app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
 
-  const { title, price, description, location, country } = req.body;
+  const { title, price, description, location, country } = req.body.listing;
 
   if (!req.file) {
     req.flash("error", "Image required!");
@@ -225,7 +227,7 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
     description,
     location,
     country,
-    image: req.file.path,   // ✅ Cloudinary URL
+    image: req.file.path,  // Cloudinary URL
     owner: req.session.userId
   });
 
@@ -234,7 +236,6 @@ app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
   req.flash("success", "Listing created successfully!");
   res.redirect("/listings");
 });
-
 // Show single listing
 app.get("/listings/:id", async (req, res) => {
 
@@ -254,10 +255,18 @@ app.get("/listings/:id/edit", isLoggedIn, isOwner, async (req, res) => {
 });
 
 // Update
-app.put("/listings/:id", isLoggedIn, isOwner, async (req, res) => {
-  await Listing.findByIdAndUpdate(req.params.id, req.body.listing);
-  req.flash("success", "Listing updated!");
-  res.redirect("/listings");
+app.put("/listings/:id", upload.single("image"), async (req, res) => {
+
+    let { id } = req.params;
+    let updatedData = req.body.listing;
+
+    if(req.file){
+        updatedData.image = req.file.path; // Cloudinary URL
+    }
+
+    await Listing.findByIdAndUpdate(id, updatedData);
+
+    res.redirect(`/listings/${id}`);
 });
 
 // Delete

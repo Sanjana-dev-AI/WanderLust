@@ -1,15 +1,8 @@
 <% layout("/layouts/boilerplate") %>
 <link rel="stylesheet" href="/css/style.css">
 
-    <!--
-<form action="/listings/new" method="GET">
-    <button type="submit">Create new Listing</button>
-</form>
--->
 <style>
-  /* =========================
-   LISTING PAGE STYLING
-========================= */
+
 body{
   background: linear-gradient(
     270deg,
@@ -21,13 +14,24 @@ body{
   );
   background-size: 800% 800%;
   animation: gradientMove 18s ease infinite;
+  min-height:100vh;
 }
+
 /* Smooth Gradient Flow */
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
+
+/* Page Heading */
+h1{
+  color:white;
+  font-weight:700;
+  letter-spacing:1px;
+  text-shadow:0 3px 10px rgba(0,0,0,0.3);
+}
+
 /* Card Styling */
 .listing-card {
   border: none;
@@ -35,6 +39,7 @@ body{
   overflow: hidden;
   transition: all 0.3s ease;
   background: #fff;
+  animation: fadeIn 0.6s ease;
 }
 
 .listing-card:hover {
@@ -84,6 +89,7 @@ body{
   font-weight: 600;
   font-size: 14px;
   background: linear-gradient(135deg, #ff385c, #e03150);
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
 }
 
 /* Card Body */
@@ -127,6 +133,7 @@ body{
     transform: translateY(0);
   }
 }
+
 /* Footer */
 footer {
   text-align: center;
@@ -148,56 +155,113 @@ footer {
     transform: translateY(0);
   }
 }
+
+/* =========================
+   RESPONSIVE GRID
+========================= */
+
+/* Desktop → 3 cards */
+@media (min-width: 992px){
+  .row-cols-lg-3 > * {
+    flex: 0 0 auto;
+    width: 33.333333%;
+  }
+}
+
+/* Tablet → 2 cards */
+@media (max-width: 991px){
+  .row-cols-md-2 > * {
+    flex: 0 0 auto;
+    width: 50%;
+  }
+}
+
+/* Mobile → 1 card */
+@media (max-width: 600px){
+  .row-cols-sm-1 > * {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  h1{
+    font-size:26px;
+  }
+
+  .card-title{
+    font-size:16px;
+  }
+
+  .card-img-top{
+    height:220px !important;
+  }
+}
+
 </style>
 
-  <hr>
-  
-  <h1 class="mb-4 text-center">All Listings</h1>
-  <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
-    <% for(let listing of allListings) { %>
-      <div class="col">
-        <div class="card listing-card h-100 shadow-sm">
-          <div class="card-img-wrapper position-relative">
-            <img 
-  src="<%= listing.image %>" 
-  class="card-img-top" 
-  alt="<%= listing.title %>" 
-  style="height: 20rem; object-fit: cover; width: 100%;"
->
 
+<hr>
+<hr>
+
+<h1 class="mb-4 text-center">All Listings</h1>
+
+<div class="row row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4">
+
+<% for(let listing of allListings) { %>
+
+<div class="col">
+
+<div class="card listing-card h-100 shadow-sm">
+
+<div class="card-img-wrapper position-relative">
+
+<img 
+src="<%= listing.image %>" 
+class="card-img-top" 
+alt="<%= listing.title %>" 
+style="height: 20rem; object-fit: cover; width: 100%;"
+/>
 
 <div class="card-img-overlay overlay-custom d-flex justify-content-center align-items-center">
-  <span class="heart-icon">&hearts; SANJANA</span>
+<span class="heart-icon">&hearts; SANJANA</span>
 </div>
 
+<div class="price-overlay position-absolute top-0 start-0 bg-danger text-white px-2 py-1">
 
-            <div class="price-overlay position-absolute top-0 start-0 bg-danger text-white px-2 py-1">
-            ₹ 
+₹ Price :
 
-  Price ₹ :
-  <%= listing.price 
-      ? listing.price.toLocaleString("en-IN") 
-      : "Not Available" 
-  %>
+<%= listing.price 
+? listing.price.toLocaleString("en-IN") 
+: "Not Available" 
+%>
 
+</div>
 
-  
-            </div>
-          </div>
-          <div class="card-body d-flex flex-column">
-            <h5 class="card-title"><%= listing.title %></h5>
-            <p class="card-text"><%= listing.location %>, <%= listing.country %></p>
-            <p class="card-text">
-  <%= listing.location %>, <%= listing.country %><br>
-  <small>Owner: <%= listing.owner ? listing.owner.username : "Unknown" %></small>
+</div>
+
+<div class="card-body d-flex flex-column">
+<h5 class="card-title"><%= listing.title %></h5>
+<p class="card-text">location:
+<%= listing.location %>
 </p>
-            <a href="/listings/<%= listing._id %>" class="btn btn-primary mt-auto booking-btn">
-              Details
-            </a>
-          </div>
-        </div>
-      </div>
-    <% } %>
+<p class="card-text">country:
+<%= listing.country %>
+</p>
+
+<p class="card-text">
+<small>Owner: <%= listing.owner ? listing.owner.username : "Unknown" %></small>
+</p>
+
+<a href="/listings/<%= listing._id %>" class="btn btn-primary mt-auto booking-btn">
+Details
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+<% } %>
 
 </div>
 

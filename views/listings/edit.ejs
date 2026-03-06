@@ -192,24 +192,109 @@ footer {
         margin-top: 1px;
     }
 }
+.image-upload-box{
+    width:320px;
+    margin:20px auto;
+    padding:20px;
+    border:2px dashed #ccc;
+    border-radius:12px;
+    text-align:center;
+    background:#fafafa;
+    transition:0.3s;
+}
 
+.image-upload-box:hover{
+    border-color:#6c63ff;
+    background:#f5f4ff;
+}
 
+.upload-title{
+    font-size:18px;
+    font-weight:600;
+    margin-bottom:10px;
+}
 
+.preview-img{
+    width:220px;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+    margin-bottom:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.upload-btn{
+    display:inline-block;
+    background:#6c63ff;
+    color:white;
+    padding:10px 18px;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.upload-btn:hover{
+    background:#4b42d6;
+}
 </style>
 </head>
 <body> 
- <center>
-   <h1>Edit Listing</h1>
-        <form action="/listings/<%= listing._id %>?_method=PUT" method="POST"  class="form-container">
-            <input name="listing[title]" value="<%= listing.title %>" type="text" placeholder="Enter title" required>
-            <textarea name="listing[description]" placeholder="Enter description" required><%= listing.description %></textarea>
-            <input name="listing[image]" value="<%= listing.image %>" type="text" placeholder="Enter image URL">
-            <input name="listing[price]" value="<%= listing.price %>" type="number" placeholder="Enter price" required>
-            <input name="listing[location]" value="<%= listing.location %>" type="text" placeholder="Enter location" required>
-            <input name="listing[country]" value="<%= listing.country %>" type="text" placeholder="Enter country" required>
-            <button>Edit Listing</button>
-        </form>
+<center>
+<h1>Edit Listing</h1>
+
+<form action="/listings/<%= listing._id %>?_method=PUT" 
+      method="POST"
+      enctype="multipart/form-data"
+      class="form-container">
+
+    <input name="listing[title]" value="<%= listing.title %>" type="text" required>
+
+    <textarea name="listing[description]" required><%= listing.description %></textarea>
+
+    <p>Current Image</p>
+    
+<div class="image-upload-box">
+
+    <p class="upload-title">Current Image</p>
+
+    <img src="<%= listing.image.url %>" id="imagePreview" class="preview-img">
+
+    <label for="imageUpload" class="upload-btn">
+        Choose New Image
+    </label>
+
+    <input 
+        type="file" 
+        id="imageUpload"
+        name="image" 
+        accept="image/*"
+        onchange="previewImage(event)"
+        hidden
+    >
+
+</div>
+
+    <input name="listing[price]" value="<%= listing.price %>" type="number" required>
+
+    <input name="listing[location]" value="<%= listing.location %>" type="text" required>
+
+    <input name="listing[country]" value="<%= listing.country %>" type="text" required>
+
+    <button>Edit Listing</button>
+
+</form>
 </center>
 <%- include("../includes/footer.ejs") %>
 </body>
+<script>
+function previewImage(event){
+    const reader = new FileReader();
+    reader.onload = function(){
+        const output = document.getElementById('imagePreview');
+        output.src = reader.result;
+    };
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
 </html>
