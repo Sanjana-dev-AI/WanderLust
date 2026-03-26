@@ -346,6 +346,45 @@ app.delete("/reviews/:reviewId", isLoggedIn, async(req,res)=>{
 });
 
 
+
+// Like a listing
+app.post("/listings/:id/like", async (req, res) => {
+  try {
+    const listing = await Listing.findById(req.params.id);
+
+    if (!listing) {
+      return res.json({ success: false });
+    }
+
+    listing.likes += 1; // increase count
+
+    await listing.save();
+
+    res.json({
+      success: true,
+      likes: listing.likes
+    });
+
+  } catch (err) {
+    console.log(err);
+    res.json({ success: false });
+  }
+});
+
+// Share a listing
+app.post("/listings/:id/share", async (req, res) => {
+  const listing = await Listing.findById(req.params.id);
+
+  if (!listing) {
+    return res.json({ success: false });
+  }
+
+  listing.shares += 1;
+  await listing.save();
+
+  res.json({ success: true, shares: listing.shares });
+});
+
 // ============================
 //        SERVER
 // ============================

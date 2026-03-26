@@ -816,6 +816,129 @@ body {
 /* Hide scrollbar visually */
 .listing-row::-webkit-scrollbar { display: none; }
 .listing-row { -ms-overflow-style: none; scrollbar-width: none; }
+/* CSS for card icons */
+.card-icons {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    gap: 15px; /* equal gap between groups */
+    z-index: 10;
+}
+
+/* group for icon + number */
+.icon-group {
+    display: flex;
+    align-items: center;
+    gap: 70px; /* icon aur number ke beech gap */
+}
+
+/* icon style */
+.card-icons i {
+    font-size: 20px;
+    color: #fff;
+    background-color: rgba(0,0,0,0.5);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-icons i:hover {
+    color: #ff4757;
+    transform: scale(1.2);
+    background-color: rgba(255,255,255,0.2);
+}
+.card-icons {
+    position: absolute; /* for overlay on card */
+    top: 10px;
+    right: 10px;
+    display: flex;
+    gap: 50px;
+    z-index: 10;
+}
+
+.card-icons i {
+    font-size: 20px;
+    color: #fff;
+    background-color: rgba(0,0,0,0.5);
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.card-icons i:hover {
+    color: #ff4757; /* heart hover red */
+    transform: scale(1.2);
+    background-color: rgba(255,255,255,0.2);
+}
+
+/* ============================ */
+/* ROTATING COLOR CIRCLE COUNT */
+/* ============================ */
+
+.like-count,
+.share-count {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: white;
+    border-radius: 50%;
+    background: #111;
+    z-index: 1;
+}
+
+/* rotating gradient border */
+.like-count::before,
+.share-count::before {
+    content: "";
+    position: absolute;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: conic-gradient(
+        red,
+        orange,
+        yellow,
+        lime,
+        cyan,
+        blue,
+        magenta,
+        red
+    );
+    animation: rotateCircle 2s linear infinite;
+    z-index: -1;
+}
+
+/* inner circle (mask effect) */
+.like-count::after,
+.share-count::after {
+    content: "";
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: #111;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+/* rotation animation */
+@keyframes rotateCircle {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
 .card{
 
   border-top:3px solid#D62828;
@@ -898,7 +1021,13 @@ animation:borderMove 5s linear infinite;
                   <h5 class="card-title"><%= allListings[j].title %></h5>
                   <p class="card-text">Location: <%= allListings[j].location %></p>
                   <p class="card-text">Country: <%= allListings[j].country %></p>
-                  <p class="card-text"><small>Owner: <%= allListings[j].owner ? allListings[j].owner.username : "Unknown" %></small></p>
+                  <p class="card-text"><small>Owner: <%= allListings[j].owner ? allListings[j].owner.username : "Unknown" %><div class="card-icons" data-id="<%= allListings[j]._id %>">
+    
+    <i class="fa-solid fa-heart like-btn"></i> 
+    <span class="like-count">0</span>
+
+    <i class="fa-solid fa-share-nodes"></i> <span class="share-count"><%= allListings[j].shares ? allListings[j].shares : 0 %></span>
+</div></small></p>
                   <a href="/listings/<%= allListings[j]._id %>" class="btn booking-btn mt-auto">Details</a>
                 </div>
 
@@ -922,7 +1051,104 @@ animation:borderMove 5s linear infinite;
     <span class="visually-hidden">Next</span>
   </button>
 </div>
+
+
 <script>
+document.querySelectorAll(".card-icons").forEach(card => {
+
+  const listingId = card.dataset.id;
+  const share = card.querySelector(".fa-share-nodes");
+  const shareCount = card.querySelector(".share-count");
+
+  share.addEventListener("click", async () => {
+
+    const url = `${window.location.origin}/listings/${listingId}`;
+
+    // 📱 Native share (mobile me popup aayega)
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "Check this listing",       
+          url: url
+        });
+      } catch (err) {
+        console.log(err);
+      }
+    } 
+    else {
+      // 💻 Desktop fallback options
+      const whatsapp = `https://wa.me/?text=${encodeURIComponent(url)}`;
+      const facebook = `https://www.facebook.com/sharer/sharer.php?u=${url}`;
+      const telegram = `https://t.me/share/url?url=${url}`;
+
+      window.open(whatsapp, "_blank"); // default WhatsApp open
+    }
+
+    // backend count update
+    const res = await fetch(`/listings/${listingId}/share`, {
+      method: "POST"
+    });
+
+    const data = await res.json();
+
+    if (data.success) {
+      shareCount.innerText = data.shares;
+    }
+
+  });
+
+});
+</script>
+<script>
+document.addEventListener("click", function(e){
+
+  if(e.target.classList.contains("like-btn")){
+
+    const card = e.target.closest(".card-icons");
+    const countSpan = card.querySelector(".like-count");
+
+    // unique id (har card ke liye)
+    const id = card.dataset.id;
+
+    // previous value lo (agar hai)
+    let count = localStorage.getItem("like_" + id);
+
+    count = count ? parseInt(count) : 0;
+
+    count++; // increase
+
+    // save in localStorage
+    localStorage.setItem("like_" + id, count);
+
+    // update UI
+    countSpan.innerText = count;
+
+    // ❤️ color effect
+    e.target.style.color = "red";
+  }
+
+});
+
+
+// 🔥 PAGE LOAD par saved values load karo
+document.querySelectorAll(".card-icons").forEach(card => {
+
+  const id = card.dataset.id;
+  const countSpan = card.querySelector(".like-count");
+
+  let savedCount = localStorage.getItem("like_" + id);
+
+  if(savedCount){
+    countSpan.innerText = savedCount;
+  }
+
+});
+</script>
+
+<script>
+
+
+  
 const fallContainer = document.getElementById("fallContainer");
 const numberOfItems = 50; // total stars + flowers
 
