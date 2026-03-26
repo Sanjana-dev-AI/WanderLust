@@ -1,4 +1,5 @@
-
+<% layout("/layouts/boilerplate") %>
+<div></div>
 <head>
 <meta charset="UTF-8">
 <title>Welaa Room - Luxury Stay</title>
@@ -8,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
-
 /* RESET */
 *{
     margin:0;
@@ -17,14 +17,17 @@
     font-family:'Poppins', sans-serif;
 }
 
-/* ANIMATED BACKGROUND */
+/* BODY + BACKGROUND */
 body{
-    height:100vh;
+    min-height:100vh;
     display:flex;
-    justify-content:center;  /* Horizontal center */
-    align-items:center;      /* Vertical center */
-    margin:0;
+    justify-content:center;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
 }
+
+/* Animated background */
 body::before{
     content:"";
     position:absolute;
@@ -39,47 +42,17 @@ body::before{
     animation: bgSlider 36s infinite ease-in-out;
 }
 
-/* Automatic Image Change */
 @keyframes bgSlider{
-
-    0%{
-        background-image:url("/images/img1.jpg");
-        transform:scale(1);
-    }
-
-    16%{
-        background-image:url("/images/img2.jpg");
-        transform:scale(1.05);
-    }
-
-    32%{
-        background-image:url("/images/img3.jpg");
-        transform:scale(1.1);
-    }
-
-    48%{
-        background-image:url("/images/img4.jpg");
-        transform:scale(1.05);
-    }
-
-    64%{
-        background-image:url("/images/img5.jpg");
-        transform:scale(1.1);
-    }
-
-    80%{
-        background-image:url("/images/img6.jpg");
-        transform:scale(1.05);
-    }
-
-    100%{
-        background-image:url("/images/img1.jpg");
-        transform:scale(1);
-    }
+    0%{background-image:url("/images/img1.jpg"); transform:scale(1);}
+    16%{background-image:url("/images/img2.jpg"); transform:scale(1.05);}
+    32%{background-image:url("/images/img3.jpg"); transform:scale(1.1);}
+    48%{background-image:url("/images/img4.jpg"); transform:scale(1.05);}
+    64%{background-image:url("/images/img5.jpg"); transform:scale(1.1);}
+    80%{background-image:url("/images/img6.jpg"); transform:scale(1.05);}
+    100%{background-image:url("/images/img1.jpg"); transform:scale(1);}
 }
-/* ================= DARK OVERLAY ================= */
 
-/* ================= GRADIENT DARK OVERLAY ================= */
+/* Gradient overlay */
 body::after{
     content:"";
     position:absolute;
@@ -94,90 +67,80 @@ body::after{
 }
 
 @keyframes gradientMove{
-   0%{background-position:0% 50%;}
+    0%{background-position:0% 50%;}
     50%{background-position:100% 50%;}
     100%{background-position:0% 50%;}
 }
 
-/* ================= FLOATING CIRCLES ================= */
+/* Floating circles */
 .circle{
     position:absolute;
     border-radius:50%;
-    background:rgb(231, 173, 173);
-    backdrop-filter:blur(5px);
+    background:rgba(255,255,255,0.1);
     animation: float 8s linear infinite;
     z-index:-1;
 }
 
-.circle:nth-child(1){
-    width:180px;
-    height:180px;
-    top:8%;
-    left:8%;
-}
-
-.circle:nth-child(2){
-    width:220px;
-    height:220px;
-    bottom:10%;
-    right:10%;
-    animation-duration:12s;
-}
+.circle:nth-child(1){ width:120px; height:120px; top:10%; left:10%; }
+.circle:nth-child(2){ width:200px; height:200px; bottom:10%; right:10%; animation-duration:12s; }
 
 @keyframes float{
     0%{transform:translateY(0);}
-    50%{transform:translateY(-40px);}
+    50%{transform:translateY(-30px);}
     100%{transform:translateY(0);}
 }
 
-
-/* GLASS CARD */
+/* Glass Card */
 .card{
     background: rgba(255,255,255,0.1);
-    padding:50px;
+    padding:3vh 3vw; 
     border-radius:20px;
     backdrop-filter: blur(15px);
     box-shadow: 0 0 40px rgba(0,0,0,0.4);
     text-align:center;
     color:white;
     animation: fadeIn 2s ease;
+    width:50vw;       /* responsive width */
+    max-width:600px;  /* max limit for large screens */
+    min-width:280px;  /* min limit for mobiles */
 }
 
-/* TEXT ANIMATION */
+/* Card Text */
 .card h1{
-    font-size:40px;
-    margin-bottom:15px;
-    letter-spacing:2px;
+    font-size:2.5vw; /* responsive font size */
+    margin-bottom:1.5vh;
+    letter-spacing:1px;
     animation: slideDown 1.5s ease;
 }
 
 .card p{
-    font-size:16px;
-    margin-bottom:30px;
+    font-size:1.2vw;
+    margin-bottom:3vh;
     opacity:0.9;
 }
 
-/* BUTTON STYLE */
+/* Buttons */
 .btn{
     display:inline-block;
-    margin:10px;
-    padding:12px 30px;
+    margin:1vh 1vw;
+    padding:1vh 2vw;
     border-radius:30px;
     text-decoration:none;
     font-weight:500;
     transition:0.4s ease;
-    border:2px solid white;
+    border:2px solid rgb(199, 6, 6);
     color:white;
+    font-size:1.2vw;
 }
 
 .btn:hover{
-    background:white;
+    background:rgb(215, 30, 30);
     color:#1e3c72;
     transform:scale(1.1);
     box-shadow:0 0 20px white;
 }
 
-/* ANIMATIONS */
+/* Animations */
 @keyframes fadeIn{
     from{opacity:0; transform:scale(0.8);}
     to{opacity:1; transform:scale(1);}
@@ -188,39 +151,38 @@ body::after{
     to{transform:translateY(0); opacity:1;}
 }
 
-/* FLOATING CIRCLES */
-.circle{
-    position:absolute;
-    border-radius:50%;
-    background:rgba(255,255,255,0.1);
-    animation: float 8s linear infinite;
+/* Media Queries */
+
+/* Medium Screens (Tablets) */
+@media screen and (max-width:1024px){
+    .card{ width:60vw; padding:4vh 4vw; }
+    .card h1{ font-size:3vw; }
+    .card p{ font-size:1.5vw; }
+    .btn{ font-size:1.5vw; padding:1.5vh 2.5vw; }
 }
 
-.circle:nth-child(1){
-    width:120px;
-    height:120px;
-    top:10%;
-    left:10%;
+/* Small Screens (Mobiles) */
+@media screen and (max-width:768px){
+    .card{ width:75vw; padding:5vh 5vw; }
+    .card h1{ font-size:5vw; }
+    .card p{ font-size:3vw; }
+    .btn{ font-size:3vw; padding:2vh 4vw; display:block; margin:2vh auto; }
 }
 
-.circle:nth-child(2){
-    width:200px;
-    height:200px;
-    bottom:10%;
-    right:10%;
-    animation-duration:12s;
+/* Extra Small Screens (Phones) */
+@media screen and (max-width:412px){
+    .card{ width:90vw; padding:5vh 5vw; }
+    .card h1{ font-size:7vw; }
+    .card p{ font-size:4vw; }
+    .btn{ font-size:4vw; padding:2.5vh 5vw; }
 }
-
-@keyframes float{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-30px);}
-    100%{transform:translateY(0);}
-}
-
 </style>
 </head>
-<body>
 
+<body>
+    <br><br><br><br><br><br><br><br> <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+     <br><br><br><br><br><br><br><br>
+<center>
 <div class="circle"></div>
 <div class="circle"></div>
 
@@ -231,6 +193,6 @@ body::after{
     <a href="/login" class="btn">Login</a>
     <a href="/signup" class="btn">Signup</a>
 </div>
-
+</center>
 </body>
 </html>
