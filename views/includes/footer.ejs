@@ -1,23 +1,35 @@
-
 <style>
-  /* =========================
-        CUSTOM FOOTER
+/* =========================
+   FULL HEIGHT LAYOUT
 ========================= */
-
-.custom-footer {
-  position: relative;
-  margin-top: auto;
-  color: white;
-
-  /* Glass Background */
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(15px);
-
-  border-top: 1px solid rgba(255,255,255,0.2);
-  overflow: hidden;
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Moving Top Glow Line */
+/* Content pushes footer down */
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* =========================
+   CUSTOM FOOTER
+========================= */
+.custom-footer {
+  flex-shrink: 0; /* ensures footer doesn't shrink */
+  position: relative;
+  color: white;
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(15px);
+  border-top: 1px solid rgba(255,255,255,0.2);
+  overflow: hidden;
+  width: 100%;
+}
+
+/* Glow line */
 .custom-footer::before {
   content: "";
   position: absolute;
@@ -27,6 +39,7 @@
   height: 3px;
   background: linear-gradient(90deg, transparent, #ffffff, transparent);
   animation: glowLine 5s linear infinite;
+  z-index: 2;
 }
 
 @keyframes glowLine {
@@ -43,55 +56,30 @@
   color: #fff;
 }
 
-.footer-brand i {
-  margin-right: 8px;
-  color: #ff758c;
-}
+.footer-brand i { margin-right: 8px; color: #ff758c; }
 
 /* Footer Text */
-.footer-text {
-  font-size: 14px;
-  opacity: 0.9;
-  line-height: 1.6;
-}
+.footer-text { font-size: 14px; opacity: 0.9; line-height: 1.6; }
 
 /* Section Titles */
-.footer-title {
-  font-size: 15px;
-  font-weight: 600;
-  margin-bottom: 15px;
-  position: relative;
-}
+.footer-title { font-size: 15px; font-weight: 600; margin-bottom: 15px; }
 
 /* Links */
-.footer-links {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-links li {
-  margin-bottom: 8px;
-}
-
+.footer-links { list-style: none; padding: 0; }
+.footer-links li { margin-bottom: 8px; }
 .footer-links a {
   text-decoration: none;
   color: rgba(255,255,255,0.8);
   font-size: 14px;
   transition: 0.3s ease;
 }
-
-.footer-links a:hover {
-  color: #fff;
-  padding-left: 6px;
-}
+.footer-links a:hover { color: #fff; padding-left: 6px; }
 
 /* Social Icons */
 .footer-social a {
   display: inline-block;
-  margin-right: 12px;
-  width: 38px;
-  height: 38px;
-  line-height: 38px;
+  margin: 5px;
+  width: 38px; height: 38px; line-height: 38px;
   text-align: center;
   border-radius: 50%;
   background: rgba(255,255,255,0.15);
@@ -99,7 +87,6 @@
   font-size: 14px;
   transition: 0.3s ease;
 }
-
 .footer-social a:hover {
   transform: translateY(-5px);
   background: linear-gradient(45deg, #ff512f, #dd2476);
@@ -111,58 +98,85 @@
   background: rgba(0, 0, 0, 0.4);
   font-size: 13px;
   letter-spacing: 0.5px;
+  text-align: center;
+  padding: 8px 0;
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 992px){
+  .custom-footer .row { flex-wrap: wrap; text-align: center; }
+  .footer-brand, .footer-title, .footer-text, .footer-links, .footer-social {
+    text-align: center !important;
+    margin-bottom: 20px;
+  }
+  .footer-links li { display: inline-block; margin: 0 10px 8px 10px; }
+  .footer-social a { margin: 5px; }
+}
+
+@media(max-width: 576px){
+  .footer-links li { display: block; margin-bottom: 8px; }
+  .footer-brand { font-size: 20px; }
+  .footer-title { font-size: 14px; }
+  .footer-text { font-size: 13px; }
 }
 </style>
-<footer class="custom-footer mt-5">
-  <div class="container py-5">
-    <div class="row">
 
-      <!-- Brand -->
-      <div class="col-md-4 mb-4">
-        <h5 class="footer-brand">
-          <i class="fa-regular fa-compass"></i> Wanderlust
-        </h5>
-        <p class="footer-text">
-          Discover unique places to stay, experiences to explore,
-          and adventures around the world.
-        </p>
-      </div>
+<body>
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+  </div>
 
-      <!-- Links -->
-      <div class="col-md-2 mb-4">
-        <h6 class="footer-title">Company</h6>
-        <ul class="footer-links">
-          <li><a href="#">About</a></li>
-          <li><a href="#">Careers</a></li>
-          <li><a href="#">Press</a></li>
-        </ul>
-      </div>
+  <!-- FOOTER -->
+  <footer class="custom-footer mt-5">
+    <div class="container py-5">
+      <div class="row">
 
-      <div class="col-md-2 mb-4">
-        <h6 class="footer-title">Support</h6>
-        <ul class="footer-links">
-          <li><a href="#">Help Center</a></li>
-          <li><a href="#">Safety</a></li>
-          <li><a href="#">Cancellation</a></li>
-        </ul>
-      </div>
-
-      <!-- Social -->
-      <div class="col-md-4 mb-4">
-        <h6 class="footer-title">Follow Us</h6>
-        <div class="footer-social">
-          <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-          <a href="#"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-          <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <!-- Brand -->
+        <div class="col-md-4 mb-4 text-center text-md-start">
+          <h5 class="footer-brand">
+            <i class="fa-regular fa-compass"></i> Wanderlust
+          </h5>
+          <p class="footer-text">
+            Discover unique places to stay, experiences to explore,
+            and adventures around the world.
+          </p>
         </div>
+
+        <!-- Links -->
+        <div class="col-6 col-md-2 mb-4 text-center text-md-start">
+          <h6 class="footer-title">Company</h6>
+          <ul class="footer-links">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-2 mb-4 text-center text-md-start">
+          <h6 class="footer-title">Support</h6>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Safety</a></li>
+            <li><a href="#">Cancellation</a></li>
+          </ul>
+        </div>
+
+        <!-- Social -->
+        <div class="col-12 col-md-4 mb-4 text-center text-md-start">
+          <h6 class="footer-title">Follow Us</h6>
+          <div class="footer-social">
+            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
       </div>
-
     </div>
-  </div>
 
-  <!-- Bottom -->
-  <div class="footer-bottom text-center py-3">
-    © <%= new Date().getFullYear() %> Wanderlust · All rights reserved
-  </div>
-</footer>
+    <div class="footer-bottom">
+      &copy; 2026 Wanderlust. All rights reserved.
+    </div>
+  </footer>
+</body>

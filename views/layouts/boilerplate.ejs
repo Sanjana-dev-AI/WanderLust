@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-  
+  <link rel="stylesheet" href="/css/style.css">
   <title>Wanderlust</title>
 
 <style>
@@ -11,7 +11,64 @@ html, body {
   margin: 0;
   padding: 0;
 }
+/* ===== UNIFORM PAGE SPACING ===== */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+}
 
+/* Sab content ko flex-grow:1 do taki footer bottom me rahe */
+.main-content, .carousel, .card-container, .section {
+    flex: 1 0 auto;  /* grow if needed, shrink, auto height */
+    padding-left: 1rem;
+    padding-right: 1rem;
+    margin-bottom: 2rem; /* uniform spacing from next section/footer */
+}
+
+/* Cards spacing */
+.card {
+    margin-bottom: 2rem; /* uniform spacing between cards */
+}
+
+/* Rows & Columns spacing fix */
+.row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.col, .col-12, .col-md-4 {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* Carousel bottom spacing */
+#listingCarousel {
+    margin-bottom: 2rem;
+}
+
+/* Footer ko bottom me fix karna */
+.footer {
+    flex-shrink: 0; /* footer height fixed, won't shrink */
+    padding: 2rem 1rem;
+    background-color: #041C32; /* aapka footer color */
+    margin-top: 0; /* footer ke upar same distance content ka */
+}
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+    .card, .card-container, .carousel {
+        margin-bottom: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .card, .card-container, .carousel {
+        margin-bottom: 1rem;
+    }
+}
 body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(to right, #ffdde1, #ee9ca7);

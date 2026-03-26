@@ -2,35 +2,48 @@
 <link rel="stylesheet" href="/css/style.css">
 
 <style>
-
+/* ===== BODY & BACKGROUND ===== */
 body{
-  background: linear-gradient(
-    270deg,
-    #ff512f,
-    #dd2476,
-    #667eea,
-    #00c6ff,
-    #ff512f
-  );
-  background-size: 800% 800%;
-  animation: gradientMove 18s ease infinite;
-  min-height:100vh;
+  background-color:#041C32;
+  font-family:"Montserrat", sans-serif;
+  color:white;
+  overflow-x:hidden;
+  margin:0;
+  border-top:2px solid#D62828;
+  border-right:2px solid#D62828;
+  border-bottom:2px solid#D62828;
+  border-left:2px solid#D62828;
+  border-image: linear-gradient(45deg, red, orange, yellow, lime, cyan, blue, magenta, red) 1;
+  animation:borderMove 6s linear infinite;
 }
 
-/* Smooth Gradient Flow */
+@keyframes borderMove{
+  0%{ border-image-source: linear-gradient(45deg, red, orange, yellow, lime, cyan, blue, magenta); }
+  50%{ border-image-source: linear-gradient(45deg, cyan, blue, magenta, red, orange, yellow); }
+  100%{ border-image-source: linear-gradient(45deg, red, orange, yellow, lime, cyan, blue, magenta); }
+}
+
+/* ===== GRADIENT ANIMATION ===== */
+body{
+  background: linear-gradient(270deg, #ff512f, #dd2476, #667eea, #00c6ff, #ff512f);
+  background-size: 800% 800%;
+  animation: gradientMove 18s ease infinite;
+}
+
 @keyframes gradientMove {
   0% { background-position: 0% 50%; }
   50% { background-position: 100% 50%; }
   100% { background-position: 0% 50%; }
 }
 
-/* Card Styling */
+/* ===== CARD / LISTING ===== */
 .listing-card {
   border: none;
   border-radius: 16px;
   overflow: hidden;
   transition: all 0.3s ease;
   background: #fff;
+  color:#000;
 }
 
 .listing-card:hover {
@@ -40,10 +53,14 @@ body{
 
 .card-img-wrapper {
   overflow: hidden;
+  border-radius:0.5rem;
 }
 
 .card-img-top {
   transition: transform 0.5s ease;
+  width:100%;
+  height:250px;
+  object-fit:cover;
 }
 
 .listing-card:hover .card-img-top {
@@ -51,58 +68,76 @@ body{
 }
 
 .overlay-custom {
-  background: rgba(0,0,0,0.4);
+  background: rgba(0,0,0,0.25);
   opacity: 0;
+  border-radius:0.5rem;
   transition: 0.4s ease;
 }
 
 .listing-card:hover .overlay-custom {
-  opacity: 1;
+  opacity:1;
 }
 
 .heart-icon {
-  color: white;
-  font-size: 18px;
-  font-weight: bold;
+  color:#ff4d6d;
+  font-weight:bold;
+  font-size:1rem;
+  position:absolute;
+  top:10px;
+  right:10px;
+  opacity:0;
+  transition:all 0.3s ease;
+}
+
+.listing-card:hover .heart-icon {
+  opacity:1;
+  transform: scale(1.2);
 }
 
 .price-overlay {
-  border-radius: 0 0 12px 0;
-  font-weight: 600;
-  font-size: 14px;
-  background: linear-gradient(135deg, #ff385c, #e03150);
+  font-size:0.9rem;
+  font-weight:600;
+  background: rgba(0,0,0,0.5);
+  padding:4px 8px;
+  border-radius:0 0.5rem 0.5rem 0;
+  position:absolute;
+  top:0;
+  left:0;
+  color:white;
 }
 
 .card-body {
-  padding: 18px;
+  padding:15px;
 }
 
 .card-title {
-  font-weight: 600;
+  font-weight:600;
+  font-size:1rem;
 }
 
 .booking-btn {
-  background-color: #ff385c;
-  border: none;
-  border-radius: 10px;
+  background-color:#ff385c;
+  border:none;
+  border-radius:10px;
+  color:white;
 }
 
 .booking-btn:hover {
-  background-color: #e03150;
+  background-color:#e03150;
 }
 
-/* FILTERS */
-
+/* ===== FILTERS ===== */
 #filters{
   display:flex;
   flex-wrap:wrap;
   align-items:center;
+  gap:0.5rem;
+  margin-bottom:1rem;
 }
 
 .filter{
   text-align:center;
   margin-right:2rem;
-  margin-top:2rem;
   opacity:0.7;
 }
 
@@ -111,221 +146,335 @@ body{
   cursor:pointer;
 }
 
-/* GST TEXT */
+.ms-auto{
+  border:2px solid white;
+  border-radius:25px;
+  padding:6px 14px;
+  background:rgba(255,255,255,0.1);
+  backdrop-filter:blur(6px);
+}
 
 .gst-text{
   display:none;
   margin-left:5px;
   font-weight:500;
 }
-#filters{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:0.5rem;   /* icons ke beech equal spacing */
+
+
+/* ===== CARDS RESPONSIVE ===== */
+.listing-card {
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  background: #fff;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-/* GST switch ko thoda near lao */
-
-#filters .form-check{
-  margin-left:1rem;
+.card-img-wrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
 }
 
-.ms-auto{
-  border:2px solid white;
-  border-radius:25px;
-  padding:6px 14px;
-    background:rgba(255,255,255,0.1);
-  backdrop-filter:blur(6px);
-}
-/* Card container spacing & size */
-.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card {
-    max-width: 330px;   /* card width kam kar di */
-    height: 100px;      /* card height kam kar di */
-    margin: 0 auto;     /* center alignment */
+.card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-/* Card image size */
-.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card-img-top {
-    height: 100px;      /* image height kam kar di */
-    object-fit: cover;  /* image crop nicely */
+.listing-card:hover .card-img-top {
+  transform: scale(1.05);
 }
 
-/* Card body padding adjust */
-.row-cols-sm-1.row-cols-md-2.row-cols-lg-3.g-4.mt-3 .card-body {
-    padding: 10px;
+.overlay-custom {
+  background: rgba(0,0,0,0.25);
+  border-radius: 12px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
 }
+
+.listing-card:hover .overlay-custom {
+  opacity: 1;
+}
+
+.heart-icon {
+  color: #ff4d6d;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.price-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 5px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 0 0 12px 0;
+}
+
+.card-body {
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.booking-btn {
+  background-color: #ff385c;
+  border: none;
+  border-radius: 8px;
+  color: white;
+}
+
+.booking-btn:hover {
+  background-color: #e03150;
+}
+
+/* ===== MEDIA QUERIES FOR RESPONSIVENESS ===== */
+
+/* Tablets */
+@media(max-width: 992px){
+  .card-img-top {
+    height: 160px;
+  }
+}
+
+/* Mobile */
+@media(max-width: 576px){
+  .col-12.col-sm-6.col-md-4.col-lg-3 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .card-img-top {
+    height: 140px;
+  }
+}
+/* ===== CAROUSEL ===== */
+.carousel-item .col-12.col-md-4{
+  margin-bottom:1rem;
+}
+
+@media(max-width:576px){
+  .carousel-item .col-12.col-md-4{
+    flex:0 0 100%;
+    max-width:100%;
+  }
+}
+
+
+/* ===== DANGER STYLE FOR CAROUSEL CONTROLS ===== */
+#listingCarousel .carousel-control-prev,
+#listingCarousel .carousel-control-next {
+    width: 50px;
+    height: 50px;
+    background-color: #dc3545; /* Bootstrap danger red */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+    transition: all 0.3s ease;
+}
+
+#listingCarousel .carousel-control-prev:hover,
+#listingCarousel .carousel-control-next:hover {
+    opacity: 1;
+    background-color: #c82333; /* Darker red on hover */
+}
+
+/* Control icons color */
+#listingCarousel .carousel-control-prev-icon,
+#listingCarousel .carousel-control-next-icon {
+    background-color: white; /* make icon white */
+    width: 20px;
+    height: 20px;
+    mask-size: cover; /* keeps icon shape */
+}
+/* Card body text spacing */
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem; /* elements ke beech ka vertical space kam kare */
+    padding: 12px; /* optional: card body padding adjust */
+}
+
+/* Card title spacing */
+.card-title {
+    font-size: 1rem;
+    margin-bottom: 0.2rem; /* title ke niche thoda kam gap */
+    line-height: 1.2; /* lines ke beech ka space kam kare */
+}
+
+/* Card text spacing */
+.card-text {
+    font-size: 0.85rem;
+    margin-bottom: 0.15rem; /* text lines ke beech kam gap */
+    line-height: 1.2;
+}
+
+/* Small owner text */
+.card-text small {
+    font-size: 0.75rem;
+    margin-bottom: 0.15rem;
+    line-height: 1.1;
+}
+#filters {
+  display: flex;
+  flex-wrap: nowrap;         /* wrap na ho */
+  overflow-x: auto;          /* horizontal scroll allow */
+  -webkit-overflow-scrolling: touch; /* smooth scroll on touch */
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  position: relative;
+}
+
+/* Gradient hint at right side */
+#filters::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;             /* hint width */
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(0,0,0,0.5), transparent);
+}
+
+/* Hide scrollbar visually but still scrollable */
+#filters::-webkit-scrollbar {
+  display: none;
+}
+#filters {
+  -ms-overflow-style: none;  /* IE 10+ */
+  scrollbar-width: none;     /* Firefox */
+}
+
+/* Individual filter box */
+.filter {
+  flex: 0 0 auto;           /* fixed width auto */
+  text-align: center;
+  color: white;
+  font-size: 0.85rem;
+  cursor: pointer;
+  white-space: nowrap;      /* text na wrap ho */
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+.filter:hover {
+  transform: scale(1.1);
+}
+
+/* Icon */
+.filter div {
+  font-size: 1.3rem;
+  margin-bottom: 0.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Text */
+.filter p {
+  margin: 0;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+
 </style>
 
-<hr>
+<hr><br>
 
+<!-- ===== FILTERS ===== -->
 <div id="filters">
+  <div class="filter"><div><i class="fa-solid fa-fire"></i></div><p>Trending</p></div>
+  <div class="filter"><div><i class="fa-solid fa-bed"></i></div><p>Rooms</p></div>
+  <div class="filter"><div><i class="fa-solid fa-mountain-city"></i></div><p>Iconic Cities</p></div>
+  <div class="filter"><div><i class="fa-solid fa-mountain"></i></div><p>Mountains</p></div>
+  <div class="filter"><div><i class="fa-brands fa-fort-awesome"></i></div><p>Castles</p></div>
+  <div class="filter"><div><i class="fa-solid fa-person-swimming"></i></div><p>Amazing Pool</p></div>
+  <div class="filter"><div><i class="fa-solid fa-campground"></i></div><p>Camping</p></div>
+  <div class="filter"><div><i class="fa-solid fa-cow"></i></div><p>Farms</p></div>
+  <div class="filter"><div><i class="fa-regular fa-snowflake"></i></div><p>Arctic</p></div>
+  <div class="filter"><div><i class="fa-solid fa-igloo"></i></div><p>Domes</p></div>
+  <div class="filter"><div><i class="fa-solid fa-sailboat"></i></div><p>Boats</p></div>
 
-  <div class="filter">
-    <div><i class="fa-solid fa-fire"></i></div>
-    <p>tranding</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-bed"></i></div>
-    <p>rooms</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-mountain-city"></i></div>
-    <p>Iconic Cities</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-mountain"></i></div>
-    <p>Mountains</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-brands fa-fort-awesome"></i></div>
-    <p>Castles</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-person-swimming"></i></div>
-    <p>Amozing pool</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-campground"></i></div>
-    <p>Camping</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-cow"></i></div>
-    <p>Farms</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-regular fa-snowflake"></i></div>
-    <p>Arctic</p>
-  </div>
-    <div class="filter">
-    <div><i class="fa-solid fa-igloo"></i></div>
-    <p>Domes</p>
-  </div>
-
-  <div class="filter">
-    <div><i class="fa-solid fa-sailboat"></i></div>
-    <p>Boats</p>
-  </div>
-
-  <!-- BOOTSTRAP GST SWITCH -->
-
+  <!-- GST SWITCH -->
   <div class="ms-auto mt-3 me-4">
-
     <div class="form-check form-switch">
-
       <input class="form-check-input" type="checkbox" id="gstSwitch">
-
-      <label class="form-check-label text-white">
-        Display GST
-      </label>
-
+      <label class="form-check-label text-white">Display GST</label>
     </div>
+  </div>
+</div>
+<!-- ===== LISTING CAROUSEL ===== -->
+<div id="listingCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+
+    <% for(let i = 0; i < allListings.length; i += 3) { %>
+      <div class="carousel-item <%= i===0 ? 'active' : '' %>">
+        <div class="row g-4 justify-content-center">
+
+          <% for(let j=i; j<i+3 && j<allListings.length; j++){ %>
+            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+              <div class="card listing-card h-100 shadow-sm">
+
+                <div class="card-img-wrapper position-relative">
+                  <img src="<%= allListings[j].image.url %>" 
+                       alt="<%= allListings[j].title %>" 
+                       class="card-img-top">
+                  <div class="card-img-overlay overlay-custom d-flex justify-content-center align-items-center">
+                    <span class="heart-icon">&hearts; SANJANA</span>
+                  </div>
+                  <div class="price-overlay">
+                    ₹ Price : <%= allListings[j].price ? allListings[j].price.toLocaleString("en-IN") : "Not Available" %>
+                    <span class="gst-text">+18% GST</span>
+                  </div>
+                </div>
+
+                <div class="card-body d-flex flex-column">
+                  <h5 class="card-title"><%= allListings[j].title %></h5>
+                  <p class="card-text">Location: <%= allListings[j].location %></p>
+                  <p class="card-text">Country: <%= allListings[j].country %></p>
+                  <p class="card-text"><small>Owner: <%= allListings[j].owner ? allListings[j].owner.username : "Unknown" %></small></p>
+                  <a href="/listings/<%= allListings[j]._id %>" class="btn booking-btn mt-auto">Details</a>
+                </div>
+
+              </div>
+            </div>
+          <% } %>
+
+        </div>
+      </div>
+    <% } %>
 
   </div>
 
+  <!-- Carousel Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#listingCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#listingCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
 </div>
-
-<div class="row row-cols-sm-1 row-cols-md-2 row-cols-lg-3 g-4 mt-3">
-
-<% for(let listing of allListings) { %>
-
-<div class="col">
-
-<div class="card listing-card h-100 shadow-sm">
-
-<div class="card-img-wrapper position-relative">
-
-<img 
-src="<%= listing.image.url %>" 
-class="card-img-top" 
-alt="<%= listing.title %>" 
-style="height: 20rem; object-fit: cover; width: 100%;"
-/>
-
-<div class="card-img-overlay overlay-custom d-flex justify-content-center align-items-center">
-<span class="heart-icon">&hearts; SANJANA</span>
-</div>
-
-<div class="price-overlay position-absolute top-0 start-0 text-white px-2 py-1">
-
-₹ Price :
-
-<%= listing.price 
-? listing.price.toLocaleString("en-IN") 
-: "Not Available" 
-%>
-
-<span class="gst-text">
-+18% GST
-</span>
-
-</div>
-
-</div>
-
-<div class="card-body d-flex flex-column">
-
-<h5 class="card-title"><%= listing.title %></h5>
-
-<p class="card-text">
-location: <%= listing.location %>
-</p>
-
-<p class="card-text">
-country: <%= listing.country %>
-</p>
-
-<p class="card-text">
-<small>Owner: <%= listing.owner ? listing.owner.username : "Unknown" %></small>
-</p>
-
-<a href="/listings/<%= listing._id %>" class="btn btn-primary mt-auto booking-btn">
-Details
-</a>
-
-</div>
-
-</div>
-
-</div>
-
-<% } %>
-
-</div>
-
 
 <script>
-
+// ===== GST SWITCH LOGIC =====
 let gstSwitch = document.getElementById("gstSwitch");
-
 gstSwitch.addEventListener("change", function(){
-
-let gstTexts = document.querySelectorAll(".gst-text");
-
-gstTexts.forEach(function(el){
-
-if(gstSwitch.checked){
-
-el.style.display = "inline";
-
-}else{
-
-el.style.display = "none";
-
-}
-
+  let gstTexts = document.querySelectorAll(".gst-text");
+  gstTexts.forEach(el=>{
+    el.style.display = gstSwitch.checked ? "inline" : "none";
+  });
 });
-
-});
-
 </script>
-
-<%- include("../includes/footer.ejs") %>
