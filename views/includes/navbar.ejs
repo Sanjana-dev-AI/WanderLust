@@ -1,111 +1,128 @@
 <style>
-
 /* =========================
-        CUSTOM NAVBAR
+    RESPONSIVE NAVBAR FIX
 ========================= */
 
-.custom-navbar {
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(15px);
-  padding: 12px 20px;
-  transition: 0.3s ease;
-  border-bottom: 1px solid rgba(238, 227, 227, 0.2);
+/* Make navbar brand and toggler properly aligned */
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0; /* prevent shrinking */
 }
 
-/* Moving Top Glow Line */
-
-.custom-navbar::before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: -100%;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #ffffff, transparent);
-  animation: navGlow 5s linear infinite;
+/* Navbar collapse container */
+.navbar-collapse {
+  justify-content: space-between; /* links + search + buttons evenly spaced */
+  flex-wrap: wrap;                /* wrap items on small screens */
 }
 
-@keyframes navGlow {
-  0% { left: -100%; }
-  100% { left: 100%; }
+/* Navbar links spacing */
+.navbar-nav {
+  flex-wrap: wrap;                /* wrap nav items if space is less */
+  justify-content: center;        /* center on small screens */
+  gap: 0.8rem;
 }
 
-/* Brand */
-
-.brand-text {
-  font-size: 20px;
-  font-weight: 700;
-  color: white;
-  letter-spacing: 1px;
-}
-
-.logo-icon {
-  font-size: 22px;
-  color: #ff758c;
-}
-
-/* Links */
-
-.nav-link {
-  color: rgba(255,255,255,0.85) !important;
-  font-weight: 500;
-  position: relative;
-}
-
-.nav-link:hover {
-  color: #ffffff !important;
-}
-
-/* Search Bar */
-
-.search-bar{
-  width:260px;
-  border-radius:30px;
-  padding:6px 14px;
-  border:none;
-  outline:none;
-}
-
-.search-btn{
-  border-radius:30px;
-  padding:6px 16px;
-  background:linear-gradient(45deg,#ff512f,#dd2476);
-  border:none;
-  color:white;
-}
-
-.search-btn:hover{
-  background:linear-gradient(45deg,#00c6ff,#0072ff);
-}
-
-/* Buttons */
-
-.btn-dark {
-  background: linear-gradient(45deg, #ff512f, #dd2476);
-  border: none;
-}
-
-/* Fix Navbar Overlap */
-
-body {
-  padding-top: 75px;
-}
-/* ================= SEARCH BAR FIX ================= */
+/* Search bar responsiveness */
 form.d-flex {
-    width: 100%;          /* Full width container */
-    max-width: 400px;     /* Optional: max width */
+  width: 100%;
+  max-width: 350px;  /* smaller on mobile */
+  margin: 10px 0;    /* spacing on small screens */
 }
 
 input.search-bar {
-    flex: 1;              /* Take remaining space */
-    min-width: 0;         /* Fix flex shrink issue */
+  width: 100%;
+  padding: 6px 12px;
+  min-width: 0; /* important for flex shrink */
 }
 
 button.search-btn {
-    width: auto;          /* Auto width */
-    padding: 0 12px;      /* Comfortable padding */
+  padding: 6px 14px;
 }
 
+/* Logout button responsiveness */
+.d-flex.gap-2 {
+  margin-top: 10px;
+}
+
+/* Toggler button bigger on small screens */
+.navbar-toggler {
+  border: none;
+  outline: none;
+}
+
+/* Fix collapse behavior on mobile */
+@media (max-width: 768px) {
+  .navbar-collapse {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .navbar-nav {
+    justify-content: center;
+  }
+
+  form.d-flex {
+    max-width: 100%;
+  }
+
+  .d-flex.gap-2 {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .search-bar {
+    font-size: 0.9rem;
+  }
+
+  .search-btn {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+  }
+}
+
+/* Optional: smaller brand on mobile */
+@media (max-width: 480px) {
+  .brand-text {
+    font-size: 18px;
+  }
+  .logo-icon {
+    font-size: 20px;
+  }
+}
+
+/* ================= SEARCH BUTTON ================= */
+.search-btn {
+    display: flex;                 /* center the icon */
+    align-items: center;
+    justify-content: center;
+    padding: 8px 16px;             /* comfortable padding */
+    border: none;                  /* remove default border */
+    border-radius: 30px;           /* rounded pill shape */
+    background: linear-gradient(45deg, #ff512f, #dd2476); /* gradient color */
+    color: white;                  /* icon color */
+    cursor: pointer;
+    transition: all 0.3s ease;    /* smooth hover */
+    font-size: 16px;               /* icon size */
+}
+
+.search-btn i {
+    pointer-events: none;          /* so icon doesn’t block click */
+}
+
+/* Hover effect */
+.search-btn:hover {
+    background: linear-gradient(45deg, #00c6ff, #0072ff); /* new gradient on hover */
+    transform: scale(1.05);       /* small zoom effect */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* subtle shadow */
+}
+
+/* Optional: if inside a flex form */
+form .search-btn {
+    flex-shrink: 0;  /* keep button from shrinking */
+}
 </style>
 
 

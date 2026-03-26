@@ -387,12 +387,89 @@ body{
   line-height: 1rem;
 }
 
+/* ===== MAGICAL FALLING STARS & FLOWERS ===== */
+body {
+  position: relative;
+  overflow-x: hidden;
+}
 
+/* Star & Flower container */
+.fall-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* allow clicks through */
+  overflow: hidden;
+  z-index: 0;
+}
+
+.fall-item {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  opacity: 0.8;
+  font-size: 16px;
+  animation: fall linear infinite;
+  user-select: none;
+}
+
+.fall-item.star {
+  color: #fff9c4; /* soft star yellow */
+}
+
+.fall-item.flower {
+  color: #ff69b4; /* hot pink flowers */
+}
+
+/* Randomized falling animation */
+@keyframes fall {
+  0% { transform: translateY(-50px) rotate(0deg); opacity:0; }
+  10% { opacity:1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity:0; }
+}
+.listing-card {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 0 30px rgba(255,255,255,0.2);
+  transition: all 0.5s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 0 50px rgba(255,255,255,0.4), 0 0 100px rgba(255,182,193,0.3);
+}
+.card{
+
+  border-top:3px solid#D62828;
+border-right:3px solid#D62828;
+border-bottom:3px solid#D62828;
+border-left:3px solid#D62828;
+border-image: linear-gradient(
+45deg,
+red,
+orange,
+yellow,
+lime,
+cyan,
+blue,
+magenta,
+red
+) 1;
+
+animation:borderMove 6s linear infinite;
+border-image:linear-gradient(90deg, red, yellow, green, cyan, blue, magenta) 1;
+
+animation:borderMove 5s linear infinite;
+}
 </style>
 
 <hr><br>
 
 <!-- ===== FILTERS ===== -->
+ <div class="fall-container" id="fallContainer"></div>
 <div id="filters">
   <div class="filter"><div><i class="fa-solid fa-fire"></i></div><p>Trending</p></div>
   <div class="filter"><div><i class="fa-solid fa-bed"></i></div><p>Rooms</p></div>
@@ -467,8 +544,28 @@ body{
     <span class="visually-hidden">Next</span>
   </button>
 </div>
-
 <script>
+const fallContainer = document.getElementById("fallContainer");
+const numberOfItems = 50; // total stars + flowers
+
+for(let i=0;i<numberOfItems;i++){
+    const div = document.createElement("div");
+    const isStar = Math.random() > 0.5;
+    div.classList.add("fall-item", isStar ? "star" : "flower");
+    
+    // Random position
+    div.style.left = Math.random() * 100 + "vw";
+    div.style.fontSize = (Math.random() * 18 + 8) + "px";
+    div.style.animationDuration = (Math.random() * 5 + 5) + "s";
+    div.style.animationDelay = (Math.random() * 5) + "s";
+    
+    // Using emojis for stars & flowers
+    div.innerHTML = isStar ? "⭐" : "🌸";
+    
+    fallContainer.appendChild(div);
+}
+
+
 // ===== GST SWITCH LOGIC =====
 let gstSwitch = document.getElementById("gstSwitch");
 gstSwitch.addEventListener("change", function(){

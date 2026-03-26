@@ -26,7 +26,6 @@ body{
     background: linear-gradient(-45deg, #1a2a6c, #b21f1f, #fdbb2d, #000428);
     background-size:400% 400%;
     animation: gradientBG 12s ease infinite;
-  
 }
 
 @keyframes gradientBG{
@@ -150,7 +149,6 @@ button:hover{
     opacity:0.8;
 }
 
-
 /* ================= SPECIAL FOOTER ================= */
 
 .login-footer{
@@ -176,25 +174,26 @@ button:hover{
     font-weight:600;
 }
 
-@keyframes fadeIn{
-  from{opacity:0; transform:scale(0.8);}
-  to{opacity:1; transform:scale(1);}
-}
-
 @keyframes fadeUp{
   from{opacity:0; transform:translateY(20px);}
   to{opacity:1; transform:translateY(0);}
 }
+
+/* ================= HIDE SEARCH BAR ON SIGNUP ================= */
+form.d-flex,
+.search-btn {
+    display: none !important;
+}
 </style>
 </head>
 <body>
+    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
 <div class="circle"></div>
 <div class="circle"></div>
 
-
-    <center><h2>Create Your Welaa Room Account 🏨</h2></center>
-    <center>
+<center><h2>Create Your Welaa Room Account 🏨</h2></center>
+<center>
 <div class="card">
     <form action="/signup" method="POST">
         <input type="text" name="username" placeholder="Enter Username" required>
@@ -211,10 +210,7 @@ button:hover{
     <a href="/login" class="extra-link">Already have an account? Login</a>
 </div>
 </center>
-<footer class="login-footer">
-    <p>🔐 Secure Login System | Your Data is Protected</p>
-    <p>© 2026 <span>Welaa Room</span> | All Rights Reserved</p>
-    <p>Made with ❤️ for Comfortable Stays</p>
-</footer>
+
+
 </body>
 </html>
