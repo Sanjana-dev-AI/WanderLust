@@ -606,7 +606,42 @@ body {
     font-size: 0.6rem;
     color: #ddd;
 }
+/* ============================ */
+/* PRICE OVERLAY FIXED ON CARD */
+/* ============================ */
+.price-overlay {
+    position: absolute;       /* card ke andar top-left fix */
+    top: 8px;                 /* upar se gap */
+    left: 8px;                /* left se gap */
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 4px 8px;
+    font-size: 0.75rem;       /* base font */
+    font-weight: 600;
+    border-radius: 0.5rem;
+    z-index: 10;              /* image ke upar rahe */
+    transition: font-size 0.4s ease, transform 0.3s ease;
+    pointer-events: none;     /* hover me click interference na ho */
+}
 
+/* GST text */
+.price-overlay .gst-text {
+    display: inline-block;
+    font-size: 0.6rem;
+    color: #ddd;
+}
+
+/* Hover effect - font thoda shrink ho lekin chhip na jaye */
+.listing-card:hover .price-overlay {
+    font-size: 0.75rem;       /* ya slightly chhota */
+    transform: translateY(0); /* top se stable */
+}
+
+/* Ensure card height overflow na ho */
+.card-img-wrapper {
+    position: relative;
+    overflow: visible;        /* overlay ke liye visible */
+}
 /* Card body */
 .card-body {
     display: flex;
