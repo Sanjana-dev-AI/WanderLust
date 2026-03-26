@@ -504,6 +504,18 @@ animation:borderMove 5s linear infinite;
               <div class="card listing-card h-100 shadow-sm">
 
                 <div class="card-img-wrapper position-relative">
+                  <div class="card-img-overlay overlay-custom d-flex justify-content-center align-items-center flex-column gap-2">
+  <!-- Like button -->
+  <button class="like-btn" data-id="<%= allListings[j]._id %>">
+    <i class="fa-solid fa-heart"></i> 
+    <span class="like-count"><%= allListings[j].likes || 0 %></span>
+  </button>
+
+  <!-- Share button -->
+  <button class="share-btn" data-url="/listings/<%= allListings[j]._id %>">
+    <i class="fa-solid fa-share-nodes"></i> Share
+  </button>
+</div>
                   <img src="<%= allListings[j].image.url %>" 
                        alt="<%= allListings[j].title %>" 
                        class="card-img-top">

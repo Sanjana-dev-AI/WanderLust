@@ -215,6 +215,7 @@ app.get("/listings/search", async (req,res)=>{
 });
 
 // Show listing
+
 app.get("/listings/:id", async (req, res) => {
   const { id } = req.params;
 
@@ -277,48 +278,73 @@ app.delete("/listings/:id",isLoggedIn,isOwner,async(req,res)=>{
 //        REVIEW ROUTES
 // ============================
 
+
+// ============================
+//        REVIEW ROUTES
+// ============================
+// GET Listing Page
+app.get("/listings/:id", async (req,res)=>{
+    const listing = await Listing.findById(req.params.id)
+        .populate({
+            path: "reviews",
+            populate: { path: "author", select: "username" } // populate author username
+        })
+        .populate("owner", "username"); // optional, if you show owner info
+
+    res.render("listings/show", { listing, currentUser: req.session.userId });
+});
 // Add review
+// Add Review
+app.post("/listings/:id/reviews", isLoggedIn, async (req,res)=>{
+    const { rating, review } = req.body;
 
-app.post("/listings/:id/reviews",isLoggedIn,async(req,res)=>{
+    try {
+        const newReview = new Review({
+            listing: req.params.id,
+            rating,
+            review,
+            author: req.session.userId
+        });
+        await newReview.save();
 
-  const {rating,review} = req.body;
+        // push to Listing reviews array
+        const listing = await Listing.findById(req.params.id);
+        listing.reviews.push(newReview);
+        await listing.save();
 
-  const newReview = new Review({
-
-    listing:req.params.id,
-    rating,
-    review,
-    author:req.session.userId
-
-  });
-
-  await newReview.save();
-
-  req.flash("success","Review added!");
-
-  res.redirect(`/listings/${req.params.id}`);
-
+        req.flash("success","Review added!");
+        res.redirect(`/listings/${req.params.id}`);
+    } catch(err){
+        console.log(err);
+        req.flash("error","Something went wrong!");
+        res.redirect(`/listings/${req.params.id}`);
+    }
 });
 
-// Delete review
-app.delete("/reviews/:reviewId",isLoggedIn,async(req,res)=>{
 
-  const review = await Review.findById(req.params.reviewId);
+// Delete Review
+app.delete("/reviews/:reviewId", isLoggedIn, async(req,res)=>{
+    try{
+        const review = await Review.findById(req.params.reviewId);
+        if(!review.author.equals(req.session.userId)){
+            req.flash("error","You can delete only your review!");
+            return res.redirect(`/listings/${review.listing}`);
+        }
 
-  if(!review.author.equals(req.session.userId)){
+        await Review.findByIdAndDelete(req.params.reviewId);
 
-    req.flash("error","You can delete only your review!");
-    return res.redirect(`/listings/${review.listing}`);
+        // remove reference from listing
+        await Listing.findByIdAndUpdate(review.listing, {$pull: {reviews: review._id}});
 
-  }
-
-  await Review.findByIdAndDelete(req.params.reviewId);
-
-  req.flash("success","Review deleted!");
-
-  res.redirect(`/listings/${review.listing}`);
-
+        req.flash("success","Review deleted!");
+        res.redirect(`/listings/${review.listing}`);
+    } catch(err){
+        console.log(err);
+        req.flash("error","Something went wrong!");
+        res.redirect("/");
+    }
 });
+
 
 // ============================
 //        SERVER
