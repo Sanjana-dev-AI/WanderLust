@@ -441,6 +441,18 @@ body {
   transform: translateY(-10px) scale(1.02);
   box-shadow: 0 0 50px rgba(255,255,255,0.4), 0 0 100px rgba(255,182,193,0.3);
 }
+@media (max-width: 576px) {
+  #listingCarousel .carousel-control-prev,
+  #listingCarousel .carousel-control-next {
+    width: 35px;
+    height: 35px;
+  }
+  #listingCarousel .carousel-control-prev-icon,
+  #listingCarousel .carousel-control-next-icon {
+    width: 15px;
+    height: 15px;
+  }
+}
 .card{
 
   border-top:3px solid#D62828;
@@ -466,7 +478,7 @@ animation:borderMove 5s linear infinite;
 }
 </style>
 
-<hr><br>
+<hr><br><br><br>
 
 <!-- ===== FILTERS ===== -->
  <div class="fall-container" id="fallContainer"></div>
