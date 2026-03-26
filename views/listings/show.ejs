@@ -766,6 +766,53 @@ footer {
   <% } %>
 </div>
 
+
+
+<!-- Map Container -->
+<div id="map" style="width: 100%; height: 50vh; border-radius: 12px;"></div>
+
+<!-- Leaflet CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+  const locationText = "<%= listing.location %>, <%= listing.country %>"; // EJS dynamic
+
+  async function loadMap() {
+    const response = await fetch(
+      `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(locationText)}`
+    );
+    const data = await response.json();
+
+    if(data.length === 0){
+      console.log("Location not found");
+      return;
+    }
+
+    const lat = data[0].lat;
+    const lon = data[0].lon;
+
+    // Initialize responsive map
+    const map = L.map('map').setView([lat, lon], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '© OpenStreetMap contributors'
+    }).addTo(map);
+
+    L.marker([lat, lon])
+      .addTo(map)
+      .bindPopup(`<b><%= listing.title %></b><br><%= listing.location %>`)
+      .openPopup();
+  }
+
+  loadMap();
+</script>
+
 <script>
   const currentUser = {
     id: "<%= user ? user._id : '' %>",
