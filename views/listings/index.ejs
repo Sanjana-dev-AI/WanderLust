@@ -609,20 +609,6 @@ body {
 /* ============================ */
 /* PRICE OVERLAY FIXED ON CARD */
 /* ============================ */
-.price-overlay {
-    position: absolute;       /* card ke andar top-left fix */
-    top: 8px;                 /* upar se gap */
-    left: 8px;                /* left se gap */
-    background: rgba(0,0,0,0.6);
-    color: white;
-    padding: 4px 8px;
-    font-size: 0.75rem;       /* base font */
-    font-weight: 600;
-    border-radius: 0.5rem;
-    z-index: 10;              /* image ke upar rahe */
-    transition: font-size 0.4s ease, transform 0.3s ease;
-    pointer-events: none;     /* hover me click interference na ho */
-}
 
 /* GST text */
 .price-overlay .gst-text {
@@ -734,7 +720,7 @@ body {
     position: absolute;      /* top-left fixed inside card */
     top: 8px;                /* thoda gap upar se */
                /* thoda gap left se */
-    background: rgba(0,0,0,0.6);
+    background: rgba(218, 199, 199, 0.6);
     color: white;
     padding: 4px 8px;
     font-size: 0.75rem;
@@ -753,6 +739,83 @@ body {
 .listing-card:hover .price-overlay {
     font-size: 0.75rem;  /* same size or slightly adjust */
 }
+/* Row containing all cards */
+.listing-row {
+  display: flex;
+  flex-wrap: nowrap;         /* wrap na ho */
+  overflow-x: auto;          /* horizontal scroll */
+  gap: 1rem;                 /* gap between cards */
+  padding: 1rem;
+  scroll-behavior: smooth;
+  cursor: grab;
+  position: relative;
+}
+
+/* Scroll hint (fade on right) */
+.listing-row::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(to left, rgba(255,255,255,0.8), rgba(255,255,255,0));
+}
+
+/* Cards fixed width for horizontal scroll */
+.listing-card {
+  flex: 0 0 250px;           /* fixed width for each card */
+  
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.listing-card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Card image */
+.card-img-wrapper {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.card-img-top {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+.listing-card:hover .card-img-top {
+  transform: scale(1.05);
+}
+
+/* Price overlay */
+.price-overlay {
+  position: absolute;
+  top: 8px;
+  background: rgba(0,0,0,0.6);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.price-overlay .gst-text { font-size: 0.6rem; }
+
+/* Card body */
+.card-body {
+  padding: 12px;
+}
+.card-title { font-size: 0.9rem; margin-bottom: 0.2rem; }
+.card-text small { font-size: 0.7rem; }
+
+/* Hide scrollbar visually */
+.listing-row::-webkit-scrollbar { display: none; }
+.listing-row { -ms-overflow-style: none; scrollbar-width: none; }
 .card{
 
   border-top:3px solid#D62828;
@@ -818,16 +881,6 @@ animation:borderMove 5s linear infinite;
 
                 <div class="card-img-wrapper position-relative">
                   <div class="card-img-overlay overlay-custom d-flex justify-content-center align-items-center flex-column gap-2">
-  <!-- Like button -->
-  <button class="like-btn" data-id="<%= allListings[j]._id %>">
-    <i class="fa-solid fa-heart"></i> 
-    <span class="like-count"><%= allListings[j].likes || 0 %></span>
-  </button>
-
-  <!-- Share button -->
-  <button class="share-btn" data-url="/listings/<%= allListings[j]._id %>">
-    <i class="fa-solid fa-share-nodes"></i> Share
-  </button>
 </div>
                   <img src="<%= allListings[j].image.url %>" 
                        alt="<%= allListings[j].title %>" 
