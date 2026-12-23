@@ -1,0 +1,76 @@
+name: CI and Render deploy
+
+on:
+  push:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Validate application
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.21.0
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check JavaScript syntax
+        run: node --check app.js
+
+      - name: Compile EJS templates
+        run: |
+          node <<'NODE'
+          const fs = require("node:fs");
+          const path = require("node:path");
+          const ejs = require("ejs");
+          const files = [];
+
+          function collectTemplates(directory) {
+            for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+              const filePath = path.join(directory, entry.name);
+              if (entry.isDirectory()) {
+                collectTemplates(filePath);
+              } else if (filePath.endsWith(".ejs")) {
+                files.push(filePath);
+              }
+            }
+          }
+
+          collectTemplates("views");
+          for (const filePath of files) {
+            ejs.compile(fs.readFileSync(filePath, "utf8"), { filename: filePath });
+          }
+          console.log(`Compiled ${files.length} EJS templates.`);
+          NODE
+
+  render-deploy:
+    name: Trigger Render deploy
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger deployment hook
+        env:
+          RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then
+            echo "::warning::Set the RENDER_DEPLOY_HOOK_URL Actions secret to enable Render deployments."
+            exit 0
+          fi
+
+          echo "::add-mask::$RENDER_DEPLOY_HOOK_URL"
+          curl --fail --silent --show-error --output /dev/null \
+            --request POST "$RENDER_DEPLOY_HOOK_URL"
+          echo "Render deploy hook triggered."

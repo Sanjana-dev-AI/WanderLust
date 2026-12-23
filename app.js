@@ -88,13 +88,16 @@ async function isOwner(req, res, next) {
 // ============================
 //        DATABASE CONNECTION
 // ============================
-
+if (dburl) {
+  mongoose.connect(dburl)
+    .then(() => console.log("✅ MongoDB Atlas Connected"))
+    .catch(err => console.log("❌ MongoDB Connection Error:", err));
+} else {
+  console.log("⚠️ ATLASDB_URL is not set. Database routes are unavailable.");
+}
 
 // ============================
 //        HOME ROUTE
-mongoose.connect(dburl)
-    .then(() => console.log("✅ MongoDB Atlas Connected"))
-    .catch(err => console.log("❌ MongoDB Connection Error:", err));
 // ============================
 app.get("/", async (req, res, next) => {
   try {
@@ -178,7 +181,14 @@ app.get("/logout", (req, res) => {
 
 // Show all listings
 app.get("/listings", async (req, res) => {
-  const allListings = await Listing.find({}).populate("owner", "username").sort({ _id: -1 });
+  if (mongoose.connection.readyState !== 1) {
+    req.flash("error", "Database unavailable. Set ATLASDB_URL in .env.");
+    return res.render("listings/index", { allListings: [] });
+  }
+  const allListings = await Listing.find({})
+    .populate("owner", "username")
+    .sort({ _id: -1 });
+
   res.render("listings/index", { allListings });
 });
 
