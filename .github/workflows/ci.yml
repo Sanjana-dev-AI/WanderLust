@@ -71,6 +71,12 @@ jobs:
           fi
 
           echo "::add-mask::$RENDER_DEPLOY_HOOK_URL"
-          curl --fail --silent --show-error --output /dev/null \
-            --request POST "$RENDER_DEPLOY_HOOK_URL"
-          echo "Render deploy hook triggered."
+          http_status="$(curl --silent --show-error --output /dev/null \
+            --write-out '%{http_code}' "$RENDER_DEPLOY_HOOK_URL")"
+
+          if [ "$http_status" != "200" ] && [ "$http_status" != "202" ]; then
+            echo "::error::Render returned HTTP $http_status. Check that the secret is the correct service deploy hook URL and has no invalid ref or imgURL parameters."
+            exit 1
+          fi
+
+          echo "Render accepted the deploy request (HTTP $http_status)."

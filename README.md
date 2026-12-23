@@ -74,6 +74,21 @@ node app.js
 
 The app listens on `http://localhost:8080`.
 
+## CI and Render Deployment
+
+The GitHub Actions workflow at `.github/workflows/ci.yml` runs on pushes and
+pull requests. It installs dependencies, checks JavaScript syntax, and compiles
+the EJS templates. A push to `main` triggers a Render deployment only after
+these checks pass.
+
+To enable deployment, copy the service's deploy hook URL from Render and add it
+to the repository's **Settings > Secrets and variables > Actions** as the
+`RENDER_DEPLOY_HOOK_URL` secret. Do not commit or share the hook URL. If the
+secret is missing, CI warns and skips deployment.
+
+If Render returns HTTP 400, verify the secret is the deploy hook for the correct
+service and does not include invalid `ref` or `imgURL` query parameters.
+
 ## Main Routes
 
 | Route | Description |
