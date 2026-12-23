@@ -88,13 +88,34 @@ async function isOwner(req, res, next) {
 // ============================
 //        DATABASE CONNECTION
 // ============================
-if (dburl) {
-  mongoose.connect(dburl)
-    .then(() => console.log("✅ MongoDB Atlas Connected"))
-    .catch(err => console.log("❌ MongoDB Connection Error:", err));
-} else {
-  console.log("⚠️ ATLASDB_URL is not set. Database routes are unavailable.");
+async function startServer() {
+    try {
+        if (!dburl) {
+            throw new Error("ATLASDB_URL is not set!");
+        }
+
+        console.log("⏳ Connecting to MongoDB Atlas...");
+
+        await mongoose.connect(dburl, {
+            serverSelectionTimeoutMS: 15000
+        });
+
+        console.log("✅ MongoDB Atlas Connected");
+
+        const PORT = process.env.PORT || 8080;
+
+        app.listen(PORT, "0.0.0.0", () => {
+            console.log(`🚀 Server running on port ${PORT}`);
+        });
+
+    } catch (err) {
+        console.error("❌ MongoDB Connection Failed:", err.message);
+        process.exit(1);
+    }
 }
+startServer();
+
+
 
 // ============================
 //        HOME ROUTE
@@ -447,6 +468,6 @@ app.post("/listings/:id/share", async (req, res) => {
 // ============================
 //        SERVER
 // ============================
-app.listen(8080,()=>{
-  console.log("🚀 Server running at http://localhost:8080");
-});
+// app.listen(8080,()=>{
+//   console.log("🚀 Server running at http://localhost:8080");
+// });
