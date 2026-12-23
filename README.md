@@ -34,7 +34,7 @@ shares.
 - **Database:** MongoDB with Mongoose
 - **Templates:** EJS and EJS-Mate
 - **Authentication:** bcrypt and express-session
-- **Image uploads:** Multer with local storage in `public/uploads`
+- **Image uploads:** Multer with image data stored in MongoDB
 - **Frontend:** HTML, CSS, and JavaScript
 
 ## Prerequisites
@@ -53,8 +53,8 @@ SESSION_SECRET=your_session_secret
 ```
 
 `SESSION_SECRET` is optional in development because the app has a fallback
-secret. `ATLASDB_URL` is required for database access. Image uploads are stored
-locally in `public/uploads`; Cloudinary credentials are not required.
+secret. `ATLASDB_URL` is required for database access. Listing images are stored
+in MongoDB, so Cloudinary credentials are not required.
 
 ## Installation
 
@@ -117,9 +117,6 @@ service and does not include invalid `ref` or `imgURL` query parameters.
 ## Notes
 
 - The server currently uses port `8080` directly.
-- Listing images are stored on the server in `public/uploads` and accept PNG/JPEG
-  files up to 5 MB.
-- Local image files may not persist across restarts on hosts with ephemeral
-  filesystems; use persistent storage if deploying there.
+- Listing images are stored in MongoDB and accept PNG/JPEG files up to 5 MB.
 - MongoDB connection errors are logged by the application, but the server may
   continue to listen for requests.

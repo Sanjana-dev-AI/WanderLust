@@ -25,7 +25,12 @@ const listingSchema = new mongoose.Schema({
 
   image: {
     url: String,
-    filename: String
+    filename: String,
+    contentType: String,
+    data: {
+      type: Buffer,
+      select: false
+    }
   },
 
   owner: {

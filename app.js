@@ -13,7 +13,6 @@ const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
 const crypto = require("crypto");
-const fs = require("fs");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
@@ -25,20 +24,13 @@ const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
 
-const uploadDirectory = path.join(__dirname, "public", "uploads");
 const imageExtensions = new Map([
   ["image/jpeg", ".jpg"],
   ["image/png", ".png"],
 ]);
-fs.mkdirSync(uploadDirectory, { recursive: true });
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: uploadDirectory,
-    filename: (req, file, callback) => {
-      callback(null, `${crypto.randomUUID()}${imageExtensions.get(file.mimetype)}`);
-    },
-  }),
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     if (!imageExtensions.has(file.mimetype)) {
@@ -315,11 +307,13 @@ app.post(
         country,
         category,
         image: {
-          url: `/uploads/${req.file.filename}`,
-          filename: req.file.filename,
+          filename: `${crypto.randomUUID()}${imageExtensions.get(req.file.mimetype)}`,
+          contentType: req.file.mimetype,
+          data: req.file.buffer,
         },
         owner: req.session.userId,
       });
+      listing.image.url = `/listings/${listing._id}/image`;
       await listing.save();
       req.flash("success", "Listing created successfully!");
       res.redirect("/listings");
@@ -380,6 +374,28 @@ app.get("/listings/category/:category", async (req, res, next) => {
   }
 });
 
+app.get("/listings/:id/image", async (req, res, next) => {
+  try {
+    const listing = await Listing.findById(req.params.id).select("+image.data");
+    if (!listing || !listing.image) {
+      return res.sendStatus(404);
+    }
+
+    if (listing.image.data && listing.image.contentType) {
+      res.type(listing.image.contentType);
+      res.set("Cache-Control", "no-store");
+      return res.send(listing.image.data);
+    }
+
+    if (listing.image.url && listing.image.url !== `/listings/${listing.id}/image`) {
+      return res.redirect(listing.image.url);
+    }
+    res.sendStatus(404);
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Show listing
 
 app.get("/listings/:id", async (req, res) => {
@@ -423,8 +439,10 @@ app.put("/listings/:id",isLoggedIn,isOwner,uploadListingImage,async(req,res)=>{
 
     if(req.file){
       updatedData.image = {
-        url:`/uploads/${req.file.filename}`,
-        filename:req.file.filename
+        url:`/listings/${id}/image`,
+        filename:`${crypto.randomUUID()}${imageExtensions.get(req.file.mimetype)}`,
+        contentType:req.file.mimetype,
+        data:req.file.buffer
       };
     }
 
