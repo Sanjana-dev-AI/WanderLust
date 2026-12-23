@@ -1,216 +1,217 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <% layout("/layouts/boilerplate") %>
-<meta charset="UTF-8">
-<title>Welaa Room - Signup</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<% layout("/layouts/boilerplate") %>
 
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
+  .signup-page {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: min(640px, calc(100vh - 150px));
+    place-items: center;
+    padding: 44px 12px 32px;
+  }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
-}
+  .signup-page::before,
+  .signup-page::after {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+  }
 
-/* Animated Luxury Background */
-body{
-    height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    background: linear-gradient(-45deg, #1a2a6c, #b21f1f, #fdbb2d, #000428);
-    background-size:400% 400%;
-    animation: gradientBG 12s ease infinite;
-}
+  .signup-page::before {
+    background-position: center;
+    background-size: cover;
+    animation: signup-background 36s infinite ease-in-out;
+  }
 
-@keyframes gradientBG{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
+  .signup-page::after {
+    background: linear-gradient(-45deg, rgba(227, 150, 150, 0.5), rgba(13, 236, 61, 0.3), rgba(218, 63, 200, 0.5));
+    background-size: 400% 400%;
+    animation: signup-overlay 12s ease infinite;
+  }
 
-/* Floating Circles */
-.circle{
-    position:absolute;
-    border-radius:50%;
-    background:rgba(255,255,255,0.05);
-    animation: float 8s linear infinite;
-}
+  @keyframes signup-background {
+    0%, 100% { background-image: url("/images/img1.jpg"); }
+    25% { background-image: url("/images/img2.jpg"); }
+    50% { background-image: url("/images/img3.jpg"); }
+    75% { background-image: url("/images/img4.jpg"); }
+  }
 
-.circle:nth-child(1){
-    width:160px;
-    height:160px;
-    top:12%;
-    left:12%;
-}
+  @keyframes signup-overlay {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
 
-.circle:nth-child(2){
-    width:220px;
-    height:220px;
-    bottom:12%;
-    right:12%;
-    animation-duration:12s;
-}
+  .signup-panel {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    width: min(100%, 380px);
+  }
 
-@keyframes float{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-35px);}
-    100%{transform:translateY(0);}
-}
+  .signup-title {
+    margin: 0;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: clamp(1.35rem, 5vw, 1.65rem);
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  }
 
-/* Glass Card */
-.card{
-    background: rgba(255,255,255,0.08);
-    padding:50px;
-    border-radius:25px;
-    backdrop-filter: blur(20px);
-    box-shadow: 0 0 50px rgba(0,0,0,0.6);
-    text-align:center;
-    width:380px;
-    color:white;
-    animation: fadeIn 1.5s ease;
-}
+  .signup-card {
+    width: 100%;
+    padding: 30px;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 25px;
+    box-shadow: 0 0 60px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+  }
 
-@keyframes fadeIn{
-    from{opacity:0; transform:scale(0.8);}
-    to{opacity:1; transform:scale(1);}
-}
+  .signup-form {
+    display: grid;
+    gap: 12px;
+  }
 
-.card h2{
-    margin-bottom:25px;
-    font-weight:600;
-    letter-spacing:1px;
-}
+  .signup-field {
+    display: grid;
+    gap: 5px;
+    text-align: left;
+  }
 
-/* Inputs */
-input{
-    width:100%;
-    padding:12px;
-    margin:10px 0;
-    border:none;
-    border-radius:30px;
-    outline:none;
-    font-size:14px;
-    background:rgba(255,255,255,0.15);
-    color:white;
-    transition:0.3s;
-}
+  .signup-field label {
+    padding-left: 4px;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
 
-input::placeholder{
-    color:#eee;
-}
+  .signup-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 15px;
+    color: #fff;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.85rem;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 30px;
+    outline: none;
+    transition: background 160ms ease, box-shadow 160ms ease;
+  }
 
-input:focus{
-    box-shadow:0 0 12px #ffd700;
-    background:rgba(255,255,255,0.25);
-}
+  .signup-field input::placeholder {
+    color: rgba(255, 255, 255, 0.82);
+  }
 
-/* Signup Button */
-button{
-    width:100%;
-    padding:12px;
-    border-radius:30px;
-    border:none;
-    background:#ffd700;
-    color:black;
-    font-weight:600;
-    margin-top:15px;
-    cursor:pointer;
-    transition:0.4s;
-}
+  .signup-field input:focus {
+    background: rgba(255, 255, 255, 0.24);
+    box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.28);
+  }
 
-button:hover{
-    background:white;
-    transform:scale(1.07);
-    box-shadow:0 0 25px #ffd700;
-}
+  .signup-password-hint {
+    margin: 1px 3px 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
 
-/* Extra Text */
-.extra-link{
-    margin-top:18px;
-    display:block;
-    font-size:14px;
-    color:#ffd700;
-    text-decoration:none;
-}
+  .signup-submit {
+    width: 100%;
+    min-height: 46px;
+    margin-top: 3px;
+    color: #111827;
+    font-family: "Poppins", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background: #ffd700;
+    border: 0;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: background 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  }
 
-.extra-link:hover{
-    text-decoration:underline;
-}
+  .signup-submit:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+  }
 
-.password-hint{
-    font-size:12px;
-    margin-top:5px;
-    opacity:0.8;
-}
+  .signup-login {
+    display: block;
+    margin-top: 16px;
+    padding: 10px 14px;
+    color: #fff;
+    font-size: 0.82rem;
+    text-decoration: none;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    border-radius: 30px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
 
-/* ================= SPECIAL FOOTER ================= */
+  .signup-login:hover {
+    color: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 0 20px rgba(255, 81, 47, 0.45);
+  }
 
-.login-footer{
-    margin-top:40px;
-    padding:20px;
-    width:100%;
-    text-align:center;
-    color:white;
-    background: rgba(0,0,0,0.35);
-    backdrop-filter: blur(10px);
-    border-top:1px solid rgba(255,255,255,0.2);
-    animation: fadeUp 2s ease;
-}
+  @media (max-width: 576px) {
+    .signup-page {
+      min-height: auto;
+      padding: 60px 4px 28px;
+    }
 
-.login-footer p{
-    margin:5px 0;
-    font-size:14px;
-    letter-spacing:1px;
-}
+    .signup-card {
+      padding: 25px 20px;
+    }
+  }
 
-.login-footer span{
-    color:#ffd700;
-    font-weight:600;
-}
-
-@keyframes fadeUp{
-  from{opacity:0; transform:translateY(20px);}
-  to{opacity:1; transform:translateY(0);}
-}
-
-/* ================= HIDE SEARCH BAR ON SIGNUP ================= */
-form.d-flex,
-.search-btn {
-    display: none !important;
-}
+  @media (prefers-reduced-motion: reduce) {
+    .signup-page::before,
+    .signup-page::after {
+      animation: none;
+    }
+  }
 </style>
-</head>
-<body>
-    <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
 
-<div class="circle"></div>
-<div class="circle"></div>
-
-<center><h2>Create Your Welaa Room Account 🏨</h2></center>
-<center>
-<div class="card">
-    <form action="/signup" method="POST">
-        <input type="text" name="username" placeholder="Enter Username" required>
-        <input type="email" name="email" placeholder="Enter Email" required>
-        <input type="password" name="password" placeholder="Create Password" required>
-
-        <div class="password-hint">
-            Use strong password (min 6 characters)
+<main class="signup-page">
+  <div class="signup-panel">
+    <h1 class="signup-title">Create Your Wanderlust Account</h1>
+    <section class="signup-card" aria-label="Create account form">
+      <form class="signup-form" action="/signup" method="POST">
+        <div class="signup-field">
+          <label for="signupUsername">Username</label>
+          <input id="signupUsername" type="text" name="username"
+            placeholder="Enter Username" autocomplete="username" required>
         </div>
 
-        <button type="submit">Signup</button>
-    </form>
+        <div class="signup-field">
+          <label for="signupEmail">Email address</label>
+          <input id="signupEmail" type="email" name="email"
+            placeholder="Enter Gmail address" autocomplete="email" required>
+        </div>
 
-    <a href="/login" class="extra-link">Already have an account? Login</a>
-</div>
-</center>
+        <div class="signup-field">
+          <label for="signupPassword">Password</label>
+          <input id="signupPassword" type="password" name="password"
+            placeholder="Create Password" autocomplete="new-password"
+            minlength="6" required>
+          <p class="signup-password-hint">Use a Gmail address and a password of at least 6 characters.</p>
+        </div>
 
+        <button class="signup-submit" type="submit">Create account</button>
+      </form>
 
-</body>
-</html>
+      <a href="/login" class="signup-login">Already have an account? Login</a>
+    </section>
+  </div>
+</main>

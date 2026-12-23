@@ -1,198 +1,852 @@
 <% layout("/layouts/boilerplate") %>
-<div></div>
-<head>
-<meta charset="UTF-8">
-<title>Welaa Room - Luxury Stay</title>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
 
 <style>
-/* RESET */
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
-}
+  .home-page {
+    width: 100%;
+    max-width: 1280px;
+    margin: 86px auto 0;
+    padding: 0.75rem 0 2.5rem;
+    color: #e2e8f0;
+  }
 
-/* BODY + BACKGROUND */
-body{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    position:relative;
-    overflow:hidden;
-}
+  .home-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(380px, 1.08fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+    background:
+      radial-gradient(ellipse at 2% 5%, rgba(124, 58, 237, 0.35), transparent 38%),
+      radial-gradient(ellipse at 95% 95%, rgba(14, 165, 233, 0.2), transparent 42%),
+      linear-gradient(135deg, #0b1220, #111c2f 58%, #17243a);
+    border: 1px solid rgba(148, 163, 184, 0.24);
+    border-radius: 1.75rem;
+    box-shadow: 0 24px 65px rgba(15, 23, 42, 0.2);
+  }
 
-/* Animated background */
-body::before{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    top:0;
-    left:0;
-    z-index:-3;
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    animation: bgSlider 36s infinite ease-in-out;
-}
+  .home-copy,
+  .mood-finder {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+    scroll-margin-top: 160px;
+  }
 
-@keyframes bgSlider{
-    0%{background-image:url("/images/img1.jpg"); transform:scale(1);}
-    16%{background-image:url("/images/img2.jpg"); transform:scale(1.05);}
-    32%{background-image:url("/images/img3.jpg"); transform:scale(1.1);}
-    48%{background-image:url("/images/img4.jpg"); transform:scale(1.05);}
-    64%{background-image:url("/images/img5.jpg"); transform:scale(1.1);}
-    80%{background-image:url("/images/img6.jpg"); transform:scale(1.05);}
-    100%{background-image:url("/images/img1.jpg"); transform:scale(1);}
-}
+  .home-eyebrow,
+  .finder-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: #c4b5fd;
+    font-size: 0.73rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
 
-/* Gradient overlay */
-body::after{
-    content:"";
-    position:absolute;
-    width:100%;
-    height:100%;
-    top:0;
-    left:0;
-    z-index:-2;
-    background: linear-gradient(-45deg, rgba(227, 150, 150, 0.7), rgba(13, 236, 61, 0.5), rgba(218, 63, 200, 0.7));
-    background-size:400% 400%;
-    animation: gradientMove 12s ease infinite;
-}
+  .home-eyebrow {
+    padding: 0.55rem 0.8rem;
+    background: rgba(139, 92, 246, 0.13);
+    border: 1px solid rgba(196, 181, 253, 0.2);
+    border-radius: 999px;
+  }
 
-@keyframes gradientMove{
-    0%{background-position:0% 50%;}
-    50%{background-position:100% 50%;}
-    100%{background-position:0% 50%;}
-}
+  .home-title {
+    max-width: 660px;
+    margin: 1.35rem 0 1rem;
+    color: #f8fafc;
+    font-size: clamp(2.4rem, 5vw, 4.6rem);
+    font-weight: 750;
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+  }
 
-/* Floating circles */
-.circle{
-    position:absolute;
-    border-radius:50%;
-    background:rgba(255,255,255,0.1);
-    animation: float 8s linear infinite;
-    z-index:-1;
-}
+  .home-title span {
+    color: #a5b4fc;
+  }
 
-.circle:nth-child(1){ width:120px; height:120px; top:10%; left:10%; }
-.circle:nth-child(2){ width:200px; height:200px; bottom:10%; right:10%; animation-duration:12s; }
+  .home-description {
+    max-width: 490px;
+    margin: 0;
+    color: #b7c3d5;
+    font-size: clamp(1rem, 1.35vw, 1.12rem);
+    line-height: 1.75;
+  }
 
-@keyframes float{
-    0%{transform:translateY(0);}
-    50%{transform:translateY(-30px);}
-    100%{transform:translateY(0);}
-}
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 1.8rem;
+  }
 
-/* Glass Card */
-.card{
-    background: rgba(255,255,255,0.1);
-    padding:3vh 3vw; 
-    border-radius:20px;
-    backdrop-filter: blur(15px);
-    box-shadow: 0 0 40px rgba(0,0,0,0.4);
-    text-align:center;
-    color:white;
-    animation: fadeIn 2s ease;
-    width:50vw;       /* responsive width */
-    max-width:600px;  /* max limit for large screens */
-    min-width:280px;  /* min limit for mobiles */
-}
+  .home-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 2.9rem;
+    padding: 0.75rem 1rem;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 0.85rem;
+    transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+  }
 
-/* Card Text */
-.card h1{
-    font-size:2.5vw; /* responsive font size */
-    margin-bottom:1.5vh;
-    letter-spacing:1px;
-    animation: slideDown 1.5s ease;
-}
+  .home-action-primary {
+    background: linear-gradient(120deg, #7c3aed, #2563eb);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.24);
+  }
 
-.card p{
-    font-size:1.2vw;
-    margin-bottom:3vh;
-    opacity:0.9;
-}
+  .home-action-secondary {
+    color: #dbeafe;
+    background: rgba(148, 163, 184, 0.08);
+    border-color: rgba(148, 163, 184, 0.24);
+  }
 
-/* Buttons */
-.btn{
-    display:inline-block;
-    margin:1vh 1vw;
-    padding:1vh 2vw;
-    border-radius:30px;
-    text-decoration:none;
-    font-weight:500;
-    transition:0.4s ease;
-    border:2px solid rgb(199, 6, 6);
-    color:white;
-    font-size:1.2vw;
-}
+  .home-action:hover {
+    color: #fff;
+    transform: translateY(-2px);
+  }
 
-.btn:hover{
-    background:rgb(215, 30, 30);
-    color:#1e3c72;
-    transform:scale(1.1);
-    box-shadow:0 0 20px white;
-}
+  .home-action-secondary:hover {
+    background: rgba(148, 163, 184, 0.16);
+    border-color: rgba(191, 219, 254, 0.4);
+  }
 
-/* Animations */
-@keyframes fadeIn{
-    from{opacity:0; transform:scale(0.8);}
-    to{opacity:1; transform:scale(1);}
-}
+  .home-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.4rem 2rem;
+    margin-top: 2.3rem;
+    padding-top: 1.35rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.18);
+  }
 
-@keyframes slideDown{
-    from{transform:translateY(-50px); opacity:0;}
-    to{transform:translateY(0); opacity:1;}
-}
+  .home-stat {
+    display: grid;
+    gap: 0.2rem;
+  }
 
-/* Media Queries */
+  .home-stat strong {
+    color: #f8fafc;
+    font-size: 1.1rem;
+  }
 
-/* Medium Screens (Tablets) */
-@media screen and (max-width:1024px){
-    .card{ width:60vw; padding:4vh 4vw; }
-    .card h1{ font-size:3vw; }
-    .card p{ font-size:1.5vw; }
-    .btn{ font-size:1.5vw; padding:1.5vh 2.5vw; }
-}
+  .home-stat span {
+    color: #94a3b8;
+    font-size: 0.78rem;
+  }
 
-/* Small Screens (Mobiles) */
-@media screen and (max-width:768px){
-    .card{ width:75vw; padding:5vh 5vw; }
-    .card h1{ font-size:5vw; }
-    .card p{ font-size:3vw; }
-    .btn{ font-size:3vw; padding:2vh 4vw; display:block; margin:2vh auto; }
-}
+  .mood-finder {
+    padding: clamp(1.2rem, 3vw, 2rem);
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(203, 213, 225, 0.2);
+    border-radius: 1.35rem;
+    box-shadow: 0 22px 50px rgba(2, 6, 23, 0.28);
+    backdrop-filter: blur(18px);
+  }
 
-/* Extra Small Screens (Phones) */
-@media screen and (max-width:412px){
-    .card{ width:90vw; padding:5vh 5vw; }
-    .card h1{ font-size:7vw; }
-    .card p{ font-size:4vw; }
-    .btn{ font-size:4vw; padding:2.5vh 5vw; }
-}
+  .finder-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .finder-title {
+    margin: 0.4rem 0 0;
+    color: #f8fafc;
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+  }
+
+  .finder-step {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #c4b5fd;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background: rgba(139, 92, 246, 0.14);
+    border: 1px solid rgba(196, 181, 253, 0.24);
+    border-radius: 50%;
+  }
+
+  .finder-label {
+    display: block;
+    margin: 1.1rem 0 0.6rem;
+    color: #cbd5e1;
+    font-size: 0.83rem;
+    font-weight: 650;
+  }
+
+  .mood-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .mood-choice {
+    display: flex;
+    min-height: 3.2rem;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 0.8rem;
+    color: #cbd5e1;
+    font: inherit;
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-align: left;
+    background: rgba(30, 41, 59, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 0.85rem;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease, border-color 160ms ease, transform 160ms ease;
+  }
+
+  .mood-choice i {
+    width: 1.15rem;
+    color: #a5b4fc;
+    text-align: center;
+  }
+
+  .mood-choice:hover {
+    color: #fff;
+    border-color: rgba(165, 180, 252, 0.55);
+    transform: translateY(-1px);
+  }
+
+  .mood-choice[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(120deg, rgba(124, 58, 237, 0.28), rgba(37, 99, 235, 0.25));
+    border-color: rgba(165, 180, 252, 0.75);
+    box-shadow: inset 0 0 0 1px rgba(165, 180, 252, 0.12);
+  }
+
+  .budget-select {
+    width: 100%;
+    min-height: 2.85rem;
+    padding: 0.65rem 0.8rem;
+    color: #f1f5f9;
+    background: #1e293b;
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    border-radius: 0.8rem;
+  }
+
+  .budget-select:focus {
+    border-color: #a5b4fc;
+    outline: 3px solid rgba(129, 140, 248, 0.18);
+  }
+
+  .find-stay-button {
+    display: inline-flex;
+    width: 100%;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    margin-top: 1rem;
+    padding: 0.8rem 1rem;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    background: linear-gradient(110deg, #7c3aed, #2563eb);
+    border: 0;
+    border-radius: 0.85rem;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.2);
+    cursor: pointer;
+    transition: filter 160ms ease, transform 160ms ease;
+  }
+
+  .find-stay-button:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+  }
+
+  .find-stay-button:focus-visible,
+  .mood-choice:focus-visible,
+  .home-action:focus-visible,
+  .match-link:focus-visible {
+    outline: 3px solid #c4b5fd;
+    outline-offset: 3px;
+  }
+
+  .finder-hint,
+  .finder-message {
+    margin: 0.8rem 0 0;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    line-height: 1.5;
+  }
+
+  .finder-message {
+    color: #fda4af;
+  }
+
+  .match-card {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: center;
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: rgba(30, 41, 59, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 1rem;
+  }
+
+  .match-image {
+    width: 7rem;
+    height: 7rem;
+    object-fit: cover;
+    background: #334155;
+    border-radius: 0.75rem;
+  }
+
+  .match-kicker {
+    margin: 0 0 0.25rem;
+    color: #a5b4fc;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .match-title {
+    margin: 0;
+    color: #f8fafc;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .match-location,
+  .match-price {
+    margin: 0.3rem 0 0;
+    color: #cbd5e1;
+    font-size: 0.78rem;
+  }
+
+  .match-price {
+    color: #bfdbfe;
+    font-weight: 700;
+  }
+
+  .match-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-top: 0.6rem;
+    color: #c4b5fd;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .match-link:hover {
+    color: #fff;
+  }
+
+  .home-bottom-note {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.2rem;
+    padding: 1rem 0.25rem;
+    color: #475569;
+    font-size: 0.9rem;
+  }
+
+  .home-bottom-note a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #3730a3;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .home-bottom-note a:hover {
+    color: #1d4ed8;
+  }
+
+  .destination-pulse {
+    margin-top: 1.2rem;
+  }
+
+  .pulse-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .pulse-heading h2 {
+    margin: 0;
+    color: #172033;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    letter-spacing: -0.025em;
+  }
+
+  .pulse-heading p {
+    margin: 0.25rem 0 0;
+    color: #64748b;
+    font-size: 0.82rem;
+  }
+
+  .pulse-live {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 0.45rem;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+
+  .pulse-live::before {
+    width: 8px;
+    height: 8px;
+    content: "";
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.12);
+  }
+
+  .pulse-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .pulse-card {
+    position: relative;
+    min-height: 210px;
+    overflow: hidden;
+    color: #fff;
+    text-decoration: none;
+    background: #172033;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 1.15rem;
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  }
+
+  .pulse-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    transition: transform 350ms ease, filter 350ms ease;
+  }
+
+  .pulse-card::after {
+    position: absolute;
+    inset: 35% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgba(2, 6, 23, 0.92));
+  }
+
+  .pulse-card:hover {
+    color: #fff;
+  }
+
+  .pulse-card:hover img {
+    filter: saturate(1.12);
+    transform: scale(1.035);
+  }
+
+  .pulse-card-copy {
+    position: absolute;
+    right: 1rem;
+    bottom: 0.9rem;
+    left: 1rem;
+    z-index: 1;
+  }
+
+  .pulse-card-copy span {
+    display: block;
+    margin-bottom: 0.3rem;
+    color: #dbeafe;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .pulse-card-copy strong {
+    display: block;
+    max-width: 90%;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+
+  .pulse-card-copy small {
+    display: block;
+    margin-top: 0.35rem;
+    color: #cbd5e1;
+  }
+
+  @media (max-width: 900px) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2rem;
+    }
+
+    .home-copy {
+      max-width: 700px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .home-page {
+      margin-top: 158px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .home-page {
+      padding-top: 0;
+    }
+
+    .home-hero {
+      gap: 1.5rem;
+      padding: 1.25rem;
+      border-radius: 1.2rem;
+    }
+
+    .home-title {
+      margin-top: 1rem;
+      font-size: clamp(2.25rem, 11vw, 3rem);
+    }
+
+    .home-description {
+      font-size: 0.95rem;
+    }
+
+    .home-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      margin-top: 1.35rem;
+    }
+
+    .home-action {
+      width: 100%;
+    }
+
+    .home-stats {
+      gap: 1rem 1.35rem;
+      margin-top: 1.6rem;
+    }
+
+    .mood-finder {
+      padding: 1rem;
+      border-radius: 1rem;
+    }
+
+    .mood-options {
+      gap: 0.5rem;
+    }
+
+    .mood-choice {
+      gap: 0.45rem;
+      padding: 0.65rem 0.55rem;
+      font-size: 0.78rem;
+    }
+
+    .match-card {
+      grid-template-columns: 5.25rem minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+
+    .match-image {
+      width: 5.25rem;
+      height: 5.25rem;
+    }
+
+    .home-bottom-note {
+      align-items: flex-start;
+      flex-direction: column;
+      padding-inline: 0.25rem;
+    }
+
+    .pulse-heading {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .pulse-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pulse-card,
+    .pulse-card img {
+      min-height: 190px;
+      height: 190px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-action,
+    .mood-choice,
+    .find-stay-button {
+      transition: none;
+    }
+  }
 </style>
-</head>
 
-<body>
-    <br><br><br><br><br><br><br><br> <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
-     <br><br><br><br><br><br><br><br>
-<center>
-<div class="circle"></div>
-<div class="circle"></div>
+<main class="home-page" data-stays="<%= JSON.stringify(availableStays) %>">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-copy">
+      <span class="home-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Stay discovery, made personal</span>
+      <h1 class="home-title" id="home-title">A stay that fits <span>your kind of escape.</span></h1>
+      <p class="home-description">
+        Pick a mood, set a nightly budget, and let Wanderlust find a place
+        that feels right for this trip.
+      </p>
 
-<div class="card">
-    <h1>Welcome to Welaa Room 🏨</h1>
-    <p>Experience Luxury, Comfort & Premium Hospitality</p>
+      <div class="home-actions">
+        <a class="home-action home-action-primary" href="#mood-finder">
+          Find my escape <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        </a>
+        <a class="home-action home-action-secondary" href="/listings">
+          Browse all stays <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
 
-    <a href="/login" class="btn">Login</a>
-    <a href="/signup" class="btn">Signup</a>
-</div>
-</center>
-</body>
-</html>
+      <div class="home-stats" aria-label="Wanderlust listing overview">
+        <div class="home-stat">
+          <strong><%= availableStays.length %></strong>
+          <span>stays to explore</span>
+        </div>
+        <div class="home-stat">
+          <strong><%= new Set(availableStays.map((stay) => stay.category).filter(Boolean)).size %></strong>
+          <span>ways to get away</span>
+        </div>
+        <div class="home-stat">
+          <strong>1</strong>
+          <span>trip that feels like you</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="mood-finder" id="mood-finder" aria-labelledby="finder-title">
+      <div class="finder-header">
+        <div>
+          <span class="finder-eyebrow">Your escape, your rules</span>
+          <h2 class="finder-title" id="finder-title">What sounds like you?</h2>
+        </div>
+        <span class="finder-step" aria-hidden="true">01</span>
+      </div>
+
+      <span class="finder-label" id="mood-label">Choose a travel mood</span>
+      <div class="mood-options" role="group" aria-labelledby="mood-label">
+        <button class="mood-choice" type="button" data-mood="coast" aria-pressed="true">
+          <i class="fa-solid fa-water" aria-hidden="true"></i> Coast &amp; pool
+        </button>
+        <button class="mood-choice" type="button" data-mood="mountain" aria-pressed="false">
+          <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Mountain reset
+        </button>
+        <button class="mood-choice" type="button" data-mood="city" aria-pressed="false">
+          <i class="fa-solid fa-city" aria-hidden="true"></i> City energy
+        </button>
+        <button class="mood-choice" type="button" data-mood="slow" aria-pressed="false">
+          <i class="fa-solid fa-leaf" aria-hidden="true"></i> Slow living
+        </button>
+      </div>
+
+      <label class="finder-label" for="stay-budget">Nightly budget</label>
+      <select class="budget-select" id="stay-budget">
+        <option value="any">Any budget</option>
+        <option value="under-2500">Up to ₹2,500</option>
+        <option value="2500-5000">₹2,501–₹5,000</option>
+        <option value="over-5000">Above ₹5,000</option>
+      </select>
+
+      <button class="find-stay-button" id="find-stay" type="button">
+        Find my stay <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+      </button>
+      <p class="finder-hint" id="finder-hint">One tap. One thoughtful match. No endless scrolling.</p>
+      <p class="finder-message" id="finder-message" role="status" hidden></p>
+
+      <article class="match-card" id="match-card" aria-live="polite" hidden>
+        <img class="match-image" id="match-image" alt="">
+        <div>
+          <p class="match-kicker">Your mood match</p>
+          <h3 class="match-title" id="match-title"></h3>
+          <p class="match-location" id="match-location"></p>
+          <p class="match-price" id="match-price"></p>
+          <a class="match-link" id="match-link" href="#">
+            View this stay <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </div>
+      </article>
+    </section>
+  </section>
+
+  <section class="destination-pulse" aria-labelledby="pulse-title">
+    <header class="pulse-heading">
+      <div>
+        <h2 id="pulse-title">Destination pulse</h2>
+        <p>Three places with a different kind of energy.</p>
+      </div>
+      <span class="pulse-live">Fresh on Wanderlust</span>
+    </header>
+    <div class="pulse-grid" id="pulse-grid" aria-live="polite"></div>
+  </section>
+
+  <div class="home-bottom-note">
+    <span>More curious than decisive? The full collection is ready when you are.</span>
+    <a href="/listings">Explore every stay <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
+</main>
+
+<script>
+  (() => {
+    const root = document.querySelector(".home-page");
+    const stays = JSON.parse(root.dataset.stays || "[]");
+    const moodButtons = [...document.querySelectorAll(".mood-choice")];
+    const budget = document.getElementById("stay-budget");
+    const findButton = document.getElementById("find-stay");
+    const message = document.getElementById("finder-message");
+    const hint = document.getElementById("finder-hint");
+    const result = document.getElementById("match-card");
+    const matchImage = document.getElementById("match-image");
+    const matchTitle = document.getElementById("match-title");
+    const matchLocation = document.getElementById("match-location");
+    const matchPrice = document.getElementById("match-price");
+    const matchLink = document.getElementById("match-link");
+    const moodRules = {
+      coast: {
+        categories: ["Amazing Pool", "Boats"],
+        keywords: ["beach", "coast", "ocean", "island", "pool", "shore", "malibu", "water"]
+      },
+      mountain: {
+        categories: ["Mountains", "Arctic", "Camping", "Domes"],
+        keywords: ["mountain", "alps", "arctic", "snow", "forest", "hill", "camp", "dome", "banff"]
+      },
+      city: {
+        categories: ["Iconic Cities", "Rooms", "Castles"],
+        keywords: ["city", "tokyo", "paris", "london", "rome", "urban", "apartment", "castle"]
+      },
+      slow: {
+        categories: ["Farms", "Rooms"],
+        keywords: ["farm", "countryside", "quiet", "cottage", "rural", "retreat", "lake", "village"]
+      }
+    };
+    let selectedMood = "coast";
+    let lastMatchId = "";
+
+    moodButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        selectedMood = button.dataset.mood;
+        moodButtons.forEach((choice) => {
+          choice.setAttribute("aria-pressed", String(choice === button));
+        });
+        result.hidden = true;
+        message.hidden = true;
+        hint.textContent = "Mood updated. Find a stay made for this kind of escape.";
+      });
+    });
+
+    findButton.addEventListener("click", () => {
+      const rule = moodRules[selectedMood];
+      const candidates = stays.filter((stay) => {
+        const searchable = [stay.title, stay.location, stay.country, stay.category]
+          .filter(Boolean)
+          .join(" ")
+          .toLowerCase();
+        const moodMatch = rule.categories.includes(stay.category)
+          || rule.keywords.some((keyword) => searchable.includes(keyword));
+        const price = Number(stay.price);
+        const budgetMatch = budget.value === "any"
+          || (budget.value === "under-2500" && price <= 2500)
+          || (budget.value === "2500-5000" && price > 2500 && price <= 5000)
+          || (budget.value === "over-5000" && price > 5000);
+        return moodMatch && budgetMatch;
+      });
+
+      if (candidates.length === 0) {
+        result.hidden = true;
+        message.textContent = stays.length
+          ? "No stay matches that mood and budget yet. Try another combination or browse every stay."
+          : "We're adding stays right now. Please browse again soon.";
+        message.hidden = false;
+        hint.textContent = "";
+        return;
+      }
+
+      const alternatives = candidates.filter((stay) => String(stay._id) !== lastMatchId);
+      const pool = alternatives.length ? alternatives : candidates;
+      const match = pool[Math.floor(Math.random() * pool.length)];
+      lastMatchId = String(match._id);
+
+      matchTitle.textContent = match.title || "A Wanderlust stay";
+      matchLocation.textContent = [match.location, match.country].filter(Boolean).join(", ");
+      matchPrice.textContent = Number.isFinite(Number(match.price))
+        ? `₹${Number(match.price).toLocaleString("en-IN")} / night`
+        : "Price available on request";
+      matchLink.href = `/listings/${encodeURIComponent(match._id)}`;
+      if (match.image && match.image.url) {
+        matchImage.src = match.image.url;
+        matchImage.alt = match.title ? `Photo of ${match.title}` : "Stay photo";
+        matchImage.hidden = false;
+      } else {
+        matchImage.removeAttribute("src");
+        matchImage.alt = "";
+        matchImage.hidden = true;
+      }
+
+      message.hidden = true;
+      result.hidden = false;
+      hint.textContent = "Not quite your mood? Tap again for another match.";
+    });
+
+    const pulseGrid = document.getElementById("pulse-grid");
+    if (pulseGrid) {
+      const pulsePool = [...stays].sort((a, b) => {
+        const categoryBonus = (stay) =>
+          ["Amazing Pool", "Iconic Cities", "Mountains", "Farms"].includes(stay.category) ? 1 : 0;
+        return categoryBonus(b) - categoryBonus(a);
+      });
+      const pulseStays = pulsePool.slice(0, 3);
+      pulseGrid.replaceChildren(...pulseStays.map((stay) => {
+        const location = [stay.location, stay.country].filter(Boolean).join(", ");
+        const image = stay.image && stay.image.url ? stay.image.url : "";
+        const price = Number.isFinite(Number(stay.price))
+          ? `From ₹${Number(stay.price).toLocaleString("en-IN")} / night`
+          : "Explore availability";
+        const card = document.createElement("a");
+        card.className = "pulse-card";
+        card.href = `/listings/${encodeURIComponent(stay._id)}`;
+
+        const photo = document.createElement("img");
+        photo.src = image;
+        photo.alt = stay.title ? `Photo of ${stay.title}` : "Wanderlust stay";
+        photo.loading = "lazy";
+
+        const copy = document.createElement("span");
+        copy.className = "pulse-card-copy";
+        const category = document.createElement("span");
+        category.textContent = stay.category || "Curated stay";
+        const title = document.createElement("strong");
+        title.textContent = stay.title || "A Wanderlust escape";
+        const details = document.createElement("small");
+        details.textContent = `${location} · ${price}`;
+        copy.append(category, title, details);
+        card.append(photo, copy);
+        return card;
+      }));
+    }
+  })();
+</script>

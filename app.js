@@ -78,7 +78,7 @@ function isLoggedIn(req, res, next) {
 
 async function isOwner(req, res, next) {
   const listing = await Listing.findById(req.params.id);
-  if (!listing || !listing.owner.equals(req.session.userId)) {
+  if (!listing || !listing.owner || !listing.owner.equals(req.session.userId)) {
     req.flash("error", "Not authorized!");
     return res.redirect("/listings");
   }
@@ -96,8 +96,15 @@ mongoose.connect(dburl)
     .then(() => console.log("✅ MongoDB Atlas Connected"))
     .catch(err => console.log("❌ MongoDB Connection Error:", err));
 // ============================
-app.get("/", (req, res) => {
-  res.render("welcome");
+app.get("/", async (req, res, next) => {
+  try {
+    const availableStays = await Listing.find({})
+      .select("title location country category price image.url")
+      .lean();
+    res.render("welcome", { availableStays });
+  } catch (error) {
+    next(error);
+  }
 });
 
 // ============================
@@ -171,7 +178,7 @@ app.get("/logout", (req, res) => {
 
 // Show all listings
 app.get("/listings", async (req, res) => {
-  const allListings = await Listing.find({}).populate("owner", "username");
+  const allListings = await Listing.find({}).populate("owner", "username").sort({ _id: -1 });
   res.render("listings/index", { allListings });
 });
 
@@ -182,23 +189,37 @@ app.get("/listings/new", isLoggedIn, (req, res) =>
 
 // Create listing
 app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
-  const { title, price, description, location, country } = req.body.listing;
-  if (!req.file) {
-    req.flash("error", "Image required!");
-    return res.redirect("/listings/new");
+  try {
+    const listingData = req.body.listing;
+    if (!listingData) {
+      req.flash("error", "Listing details are required!");
+      return res.redirect("/listings/new");
+    }
+
+    const { title, price, description, location, country, category } = listingData;
+    if (!req.file) {
+      req.flash("error", "Image required!");
+      return res.redirect("/listings/new");
+    }
+
+    const listing = new Listing({
+      title,
+      price,
+      description,
+      location,
+      country,
+      category,
+      image: { url: req.file.path, filename: req.file.filename },
+      owner: req.session.userId,
+    });
+    await listing.save();
+    req.flash("success", "Listing created successfully!");
+    res.redirect("/listings");
+  } catch (err) {
+    console.error("Listing creation error:", err);
+    req.flash("error", "Could not create listing!");
+    res.redirect("/listings/new");
   }
-  const listing = new Listing({
-    title,
-    price,
-    description,
-    location,
-    country,
-    image: { url: req.file.path, filename: req.file.filename },
-    owner: req.session.userId,
-  });
-  await listing.save();
-  req.flash("success", "Listing created successfully!");
-  res.redirect("/listings");
 });
 
 // Search route FIRST
@@ -214,15 +235,51 @@ app.get("/listings/search", async (req,res)=>{
   res.render("listings/index",{allListings:listings});
 });
 
+// Dedicated category collection page
+app.get("/listings/category/:category", async (req, res, next) => {
+  try {
+    const categoryMap = {
+      all: "All",
+      trending: "Trending",
+      rooms: "Rooms",
+      "iconic-cities": "Iconic Cities",
+      mountains: "Mountains",
+      castles: "Castles",
+      "amazing-pool": "Amazing Pool",
+      camping: "Camping",
+      farms: "Farms",
+      arctic: "Arctic",
+      domes: "Domes",
+      boats: "Boats"
+    };
+    const slug = req.params.category.toLowerCase();
+    const category = categoryMap[slug];
+    if (!category) {
+      return res.redirect("/listings");
+    }
+    if (category === "All") {
+      return res.redirect("/listings");
+    }
+
+    const allListings = category === "All"
+      ? await Listing.find({}).populate("owner", "username").sort({ _id: -1 })
+      : await Listing.find({ category }).populate("owner", "username").sort({ _id: -1 });
+
+    res.render("listings/category", { category, allListings, categoryMap });
+  } catch (error) {
+    next(error);
+  }
+});
+
 // Show listing
 
 app.get("/listings/:id", async (req, res) => {
   const { id } = req.params;
-
-  
   const listing = await Listing.findById(id).populate("owner", "username");
-
-
+  if (!listing) {
+    req.flash("error", "Listing not found!");
+    return res.redirect("/listings");
+  }
   const reviews = await Review.find({ listing: id }).populate("author", "username");
 
   // Logged-in user
@@ -245,21 +302,31 @@ app.get("/listings/:id/edit",isLoggedIn,isOwner,async(req,res)=>{
 });
 
 // Update listing
-app.put("/listings/:id",upload.single("image"),async(req,res)=>{
+app.put("/listings/:id",isLoggedIn,isOwner,upload.single("image"),async(req,res)=>{
+  try {
+    const {id} = req.params;
+    const updatedData = req.body.listing;
 
-  let {id} = req.params;
-  let updatedData = req.body.listing;
+    if(!updatedData){
+      req.flash("error","Listing details are required!");
+      return res.redirect(`/listings/${id}/edit`);
+    }
 
-  if(req.file){
-    updatedData.image = {
-      url:req.file.path,
-      filename:req.file.filename
-    };
+    if(req.file){
+      updatedData.image = {
+        url:req.file.path,
+        filename:req.file.filename
+      };
+    }
+
+    await Listing.findByIdAndUpdate(id,updatedData);
+    req.flash("success","Listing updated!");
+    res.redirect(`/listings/${id}`);
+  } catch(err){
+    console.error("Listing update error:",err);
+    req.flash("error","Could not update listing!");
+    res.redirect(`/listings/${req.params.id}/edit`);
   }
-
-  await Listing.findByIdAndUpdate(id,updatedData);
-
-  res.redirect(`/listings/${id}`);
 
 });
 
@@ -274,25 +341,6 @@ app.delete("/listings/:id",isLoggedIn,isOwner,async(req,res)=>{
 
 });
 
-// ============================
-//        REVIEW ROUTES
-// ============================
-
-
-// ============================
-//        REVIEW ROUTES
-// ============================
-// GET Listing Page
-app.get("/listings/:id", async (req,res)=>{
-    const listing = await Listing.findById(req.params.id)
-        .populate({
-            path: "reviews",
-            populate: { path: "author", select: "username" } // populate author username
-        })
-        .populate("owner", "username"); // optional, if you show owner info
-
-    res.render("listings/show", { listing, currentUser: req.session.userId });
-});
 // Add review
 // Add Review
 app.post("/listings/:id/reviews", isLoggedIn, async (req,res)=>{
@@ -309,6 +357,7 @@ app.post("/listings/:id/reviews", isLoggedIn, async (req,res)=>{
 
         // push to Listing reviews array
         const listing = await Listing.findById(req.params.id);
+        if(!listing.reviews) listing.reviews = [];
         listing.reviews.push(newReview);
         await listing.save();
 
@@ -356,7 +405,7 @@ app.post("/listings/:id/like", async (req, res) => {
       return res.json({ success: false });
     }
 
-    listing.likes += 1; // increase count
+    listing.likes = (listing.likes || 0) + 1;
 
     await listing.save();
 

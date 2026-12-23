@@ -92,24 +92,49 @@ width:100%;
 
 /* ================= INPUT ================= */
 
-.listing-form input,
-.listing-form textarea{
+.listing-form input:not(.file-input),
+.listing-form textarea,
+.listing-form select {
 padding:12px;
 border:1px solid #ccc;
 border-radius:6px;
 font-size:14px;
-transition:0.3s;
+color:#1f2937;
+background:rgba(255,255,255,0.94);
+transition:border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
 width:100%;
 box-sizing:border-box;
 }
 
-/* ================= INPUT FOCUS ================= */
+/* ================= FIELD INTERACTION ================= */
 
-.listing-form input:focus,
-.listing-form textarea:focus{
-border-color:#ff385c;
-outline:none;
-box-shadow:0 0 5px rgba(255,56,92,0.3);
+.listing-form input:not(.file-input):hover,
+.listing-form textarea:hover,
+.listing-form select:hover {
+border-color:#a1a1aa;
+background:#fff;
+}
+
+.listing-form input:not(.file-input):focus,
+.listing-form textarea:focus,
+.listing-form select:focus {
+border-color:#e11d48;
+outline:3px solid rgba(225,29,72,0.2);
+outline-offset:1px;
+box-shadow:0 4px 14px rgba(190,24,93,0.18);
+transform:translateY(-1px);
+}
+
+.listing-form input::placeholder,
+.listing-form textarea::placeholder {
+color:#64748b;
+opacity:1;
+transition:color 0.2s ease;
+}
+
+.listing-form input:focus::placeholder,
+.listing-form textarea:focus::placeholder {
+color:#94a3b8;
 }
 
 /* ================= TEXTAREA ================= */
@@ -137,12 +162,35 @@ border:none;
 border-radius:6px;
 font-size:16px;
 cursor:pointer;
-transition:0.3s;
+transition:background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 color:white;
 }
 
 .listing-form button:hover{
 background:#e31c5f;
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(190,24,93,0.25);
+}
+
+.listing-form button:focus-visible,
+.file-label:focus-within {
+outline:3px solid rgba(225,29,72,0.3);
+outline-offset:3px;
+}
+
+.listing-form button:active,
+.file-label:active {
+transform:scale(0.98);
+}
+
+.file-label {
+position:relative;
+transition:transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.file-label:hover {
+transform:translateY(-2px);
+box-shadow:0 8px 18px rgba(37,99,235,0.24);
 }
 
 /* ================= RESPONSIVE ================= */
@@ -192,7 +240,15 @@ padding:10px;
 }
 /* Hide default file input button */
 .file-input {
-    display: none;
+    position:absolute;
+    width:1px;
+    height:1px;
+    padding:0 !important;
+    margin:-1px;
+    overflow:hidden;
+    clip:rect(0,0,0,0);
+    white-space:nowrap;
+    border:0;
 }
 
 /* Custom file label */
@@ -230,21 +286,37 @@ padding:10px;
 
 <form action="/listings" method="POST" enctype="multipart/form-data" class="listing-form">
 
-<input name="listing[title]" type="text" placeholder="Enter Title" required>
+<input name="listing[title]" type="text" placeholder="Enter Title" aria-label="Listing title" required>
 
-<textarea name="listing[description]" placeholder="Enter Description" required></textarea>
+<textarea name="listing[description]" placeholder="Enter Description" aria-label="Listing description" required></textarea>
+
+<select name="listing[category]" aria-label="Listing category" required>
+    <option value="">Select Category</option>
+    <option value="Trending">Trending</option>
+    <option value="Rooms">Rooms</option>
+    <option value="Iconic Cities">Iconic Cities</option>
+    <option value="Mountains">Mountains</option>
+    <option value="Castles">Castles</option>
+    <option value="Amazing Pool">Amazing Pool</option>
+    <option value="Camping">Camping</option>
+    <option value="Farms">Farms</option>
+    <option value="Arctic">Arctic</option>
+    <option value="Domes">Domes</option>
+    <option value="Boats">Boats</option>
+</select>
 
 <label class="file-label">
     Choose File
-    <input type="file" name="image" class="file-input" accept="image/*" onchange="document.getElementById('file-name').textContent = this.files[0].name">
+    <input type="file" name="image" class="file-input" accept="image/*" aria-label="Listing image"
+      onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'No file chosen'">
 </label>
-<span id="file-name" class="file-name">No file chosen</span>
+<span id="file-name" class="file-name" aria-live="polite">No file chosen</span>
 
-<input name="listing[price]" type="number" placeholder="Enter Price" required>
+<input name="listing[price]" type="number" placeholder="Enter Price" aria-label="Price per night" required>
 
-<input name="listing[location]" type="text" placeholder="Enter Location" required>
+<input name="listing[location]" type="text" placeholder="Enter Location" aria-label="Listing location" required>
 
-<input name="listing[country]" type="text" placeholder="Enter Country" required>
+<input name="listing[country]" type="text" placeholder="Enter Country" aria-label="Listing country" required>
 
 <button type="submit">Add Listing</button>
 

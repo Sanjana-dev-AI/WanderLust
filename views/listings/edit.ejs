@@ -252,6 +252,12 @@ footer {
 
     <textarea name="listing[description]" required><%= listing.description %></textarea>
 
+    <select name="listing[category]" required>
+        <% ["Trending","Rooms","Iconic Cities","Mountains","Castles","Amazing Pool","Camping","Farms","Arctic","Domes","Boats"].forEach(function(category){ %>
+            <option value="<%= category %>" <%= listing.category === category ? "selected" : "" %>><%= category %></option>
+        <% }) %>
+    </select>
+
     <p>Current Image</p>
     
 <div class="image-upload-box">

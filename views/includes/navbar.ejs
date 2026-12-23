@@ -1,193 +1,336 @@
 <style>
-/* =========================
-    RESPONSIVE NAVBAR FIX
-========================= */
+  .custom-navbar {
+    min-height: 72px;
+    margin: 0;
+    width: 100%;
+    padding: 10px 0;
+    background: rgba(255, 255, 255, 0.94);
+    border: 0;
+    border-bottom: 1px solid #e8edf4;
+    border-radius: 0;
+    box-shadow: 0 5px 18px rgba(15, 23, 42, 0.07);
+    backdrop-filter: blur(18px);
+  }
 
-/* Make navbar brand and toggler properly aligned */
-.navbar-brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-shrink: 0; /* prevent shrinking */
-}
+  .custom-navbar .container-fluid {
+    max-width: 1320px;
+  }
 
-/* Navbar collapse container */
-.navbar-collapse {
-  justify-content: space-between; /* links + search + buttons evenly spaced */
-  flex-wrap: wrap;                /* wrap items on small screens */
-}
-
-/* Navbar links spacing */
-.navbar-nav {
-  flex-wrap: wrap;                /* wrap nav items if space is less */
-  justify-content: center;        /* center on small screens */
-  gap: 0.8rem;
-}
-
-/* Search bar responsiveness */
-form.d-flex {
-  width: 100%;
-  max-width: 350px;  /* smaller on mobile */
-  margin: 10px 0;    /* spacing on small screens */
-}
-
-input.search-bar {
-  width: 100%;
-  padding: 6px 12px;
-  min-width: 0; /* important for flex shrink */
-}
-
-button.search-btn {
-  padding: 6px 14px;
-}
-
-/* Logout button responsiveness */
-.d-flex.gap-2 {
-  margin-top: 10px;
-}
-
-/* Toggler button bigger on small screens */
-.navbar-toggler {
-  border: none;
-  outline: none;
-}
-
-/* Fix collapse behavior on mobile */
-@media (max-width: 768px) {
-  .navbar-collapse {
-    flex-direction: column;
+  .navbar-brand {
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
+    gap: 9px;
+    flex-shrink: 0;
+    color: #172033 !important;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .navbar-brand:hover {
+    color: #172033 !important;
+  }
+
+  .logo-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: #fff;
+    font-size: 16px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    border-radius: 50%;
+    box-shadow: 0 7px 18px rgba(37, 99, 235, 0.22);
+  }
+
+  .navbar-collapse {
+    justify-content: space-between;
   }
 
   .navbar-nav {
-    justify-content: center;
+    align-items: center;
+    gap: 2px;
   }
 
-  form.d-flex {
-    max-width: 100%;
+  .navbar-primary-links {
+    flex-direction: row;
+    margin-bottom: 0;
   }
 
-  .d-flex.gap-2 {
-    justify-content: center;
-    width: 100%;
+  .custom-navbar .navbar-primary-links .nav-link {
+    color: #526176 !important;
+    white-space: nowrap;
   }
 
-  .search-bar {
-    font-size: 0.9rem;
+  .custom-navbar .nav-link {
+    position: relative;
+    padding: 10px 12px !important;
+    color: #526176 !important;
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .custom-navbar .nav-link::after {
+    position: absolute;
+    right: 12px;
+    bottom: 4px;
+    left: 12px;
+    height: 2px;
+    content: "";
+    background: #2563eb;
+    border-radius: 999px;
+    transform: scaleX(0);
+    transition: transform 160ms ease;
+  }
+
+  .custom-navbar .nav-link:hover,
+  .custom-navbar .nav-link.active {
+    color: #172033 !important;
+  }
+
+  .custom-navbar .nav-link:hover::after,
+  .custom-navbar .nav-link.active::after {
+    transform: scaleX(1);
+  }
+
+  .navbar-search {
+    width: min(310px, 24vw);
+    margin: 0 12px 0 18px;
+  }
+
+  .navbar-search .search-bar {
+    min-width: 0;
+    height: 44px;
+    color: #172033;
+    background: #f7f9fc;
+    border: 1px solid #dde5ef;
+    border-right: 0;
+    border-radius: 999px 0 0 999px;
+  }
+
+  .navbar-search .search-bar::placeholder {
+    color: #8391a3;
+  }
+
+  .navbar-search .search-bar:focus {
+    background: #fff;
+    border-color: #9fb9dd;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
   }
 
   .search-btn {
-    font-size: 0.9rem;
-    padding: 5px 10px;
+    display: grid;
+    width: 46px;
+    height: 44px;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #fff;
+    background: #2563eb;
+    border: 0;
+    border-radius: 0 999px 999px 0;
   }
-}
 
-/* Optional: smaller brand on mobile */
-@media (max-width: 480px) {
-  .brand-text {
-    font-size: 18px;
+  .search-btn:hover {
+    background: #1d4ed8;
   }
-  .logo-icon {
-    font-size: 20px;
-  }
-}
 
-/* ================= SEARCH BUTTON ================= */
-.search-btn {
-    display: flex;                 /* center the icon */
+  .profile-menu,
+  .navbar-login {
+    display: inline-flex;
+    min-height: 42px;
     align-items: center;
+    gap: 8px;
+    color: #172033;
+    font-size: 13px;
+    font-weight: 750;
+    text-decoration: none;
+  }
+
+  .profile-menu {
+    padding: 5px 10px 5px 5px;
+    border: 1px solid #dce4ef;
+    border-radius: 999px;
+    background: #fff;
+  }
+
+  .profile-menu:hover {
+    color: #172033;
+    border-color: #bfcbda;
+  }
+
+  .profile-avatar {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    color: #fff;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    border-radius: 50%;
+  }
+
+  .profile-name {
+    max-width: 100px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .navbar-login {
+    min-width: 88px;
     justify-content: center;
-    padding: 8px 16px;             /* comfortable padding */
-    border: none;                  /* remove default border */
-    border-radius: 30px;           /* rounded pill shape */
-    background: linear-gradient(45deg, #ff512f, #dd2476); /* gradient color */
-    color: white;                  /* icon color */
-    cursor: pointer;
-    transition: all 0.3s ease;    /* smooth hover */
-    font-size: 16px;               /* icon size */
-}
+    padding: 0.64rem 1rem;
+    color: #fff;
+    background: #172033;
+    border-radius: 10px;
+  }
 
-.search-btn i {
-    pointer-events: none;          /* so icon doesn’t block click */
-}
+  .navbar-login:hover {
+    color: #fff;
+    background: #2563eb;
+  }
 
-/* Hover effect */
-.search-btn:hover {
-    background: linear-gradient(45deg, #00c6ff, #0072ff); /* new gradient on hover */
-    transform: scale(1.05);       /* small zoom effect */
-    box-shadow: 0 5px 15px rgba(0,0,0,0.3); /* subtle shadow */
-}
+  .navbar-toggler {
+    width: 42px;
+    height: 42px;
+    padding: 7px;
+    background: #f7f9fc;
+    border: 1px solid #dde5ef;
+    border-radius: 10px;
+  }
 
-/* Optional: if inside a flex form */
-form .search-btn {
-    flex-shrink: 0;  /* keep button from shrinking */
-}
+  .navbar-toggler:focus {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .navbar-toggler-icon {
+    filter: none;
+  }
+
+  @media (max-width: 767.98px) {
+    .custom-navbar {
+      min-height: 64px;
+      padding: 8px 0;
+      z-index: 3000;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    .navbar-brand {
+      gap: 6px;
+      font-size: 16px;
+    }
+
+    .logo-icon {
+      width: 30px;
+      height: 30px;
+    }
+
+    .navbar-collapse {
+      position: absolute;
+      top: 60px;
+      right: 10px;
+      left: 10px;
+      z-index: 3001;
+      align-items: stretch;
+      gap: 8px;
+      width: auto;
+      max-height: calc(100vh - 76px);
+      margin-top: 0;
+      padding: 12px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      overflow-y: auto;
+      flex-direction: column !important;
+      flex-wrap: nowrap;
+    }
+
+    .navbar-collapse .navbar-nav {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      width: 100%;
+      align-items: stretch;
+      flex-direction: column !important;
+      gap: 6px;
+    }
+
+    #navbarNav .nav-link {
+      display: block;
+      width: 100%;
+      color: #172033 !important;
+      padding: 10px 12px !important;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #edf2f7;
+      border-radius: 9px;
+    }
+
+    .custom-navbar .nav-link::after {
+      display: none;
+    }
+
+    .navbar-search {
+      width: 100%;
+      margin: 0;
+    }
+
+    .profile-menu,
+    .navbar-login {
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .navbar-brand .brand-text {
+      font-size: 14px;
+    }
+
+    .navbar-toggler {
+      width: 36px;
+      height: 38px;
+    }
+  }
 </style>
 
-
-
 <nav class="navbar navbar-expand-md fixed-top custom-navbar">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/" aria-label="Wanderlust home">
+      <i class="fa-regular fa-compass logo-icon" aria-hidden="true"></i>
+      <span class="brand-text">Wanderlust</span>
+    </a>
 
-<div class="container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+      data-bs-target="#navbarNav" aria-controls="navbarNav"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
 
-<a class="navbar-brand d-flex align-items-center gap-2" href="/">
-<i class="fa-regular fa-compass logo-icon"></i>
-<span class="brand-text">Wanderlust</span>
-</a>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav mx-auto navbar-primary-links">
+        <li class="nav-item"><a class="nav-link" href="/listings">Explore</a></li>
+        <li class="nav-item"><a class="nav-link" href="/listings/new">Host a stay</a></li>
+      </ul>
 
+      <form class="d-flex navbar-search" action="/listings/search" method="GET" role="search">
+        <input class="form-control search-bar" type="search" name="q"
+          placeholder="Search destination" aria-label="Search destination">
+        <button class="search-btn" type="submit" aria-label="Search">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        </button>
+      </form>
 
-<button
-class="navbar-toggler"
-type="button"
-data-bs-toggle="collapse"
-data-bs-target="#navbarNav"
->
-<span class="navbar-toggler-icon"></span>
-</button>
-
-
-<div class="collapse navbar-collapse" id="navbarNav">
-
-
-<ul class="navbar-nav mx-auto gap-3">
-
-<li class="nav-item">
-<a class="nav-link" href="/listings/new">Host</a>
-</li>
-
-<li class="nav-item">
-<a class="nav-link" href="/listings">All Listing</a>
-</li>
-
-</ul>
-
-
-<!-- SEARCH BAR -->
-
-<form class="d-flex me-3" action="/listings/search" method="GET">
-
-<input
-class="form-control search-bar me-2"
-type="search"
-name="q"
-placeholder="Search location..."
->
-
-<button class="search-btn">
-<i class="fa-solid fa-magnifying-glass"></i>
-</button>
-
-</form>
-
-
-<div class="d-flex gap-2">
-
-<a href="/logout" class="btn btn-dark btn-sm">Logout</a>
-
-</div>
-
-
-</div>
-</div>
+      <% if (user) { %>
+        <a href="/logout" class="profile-menu" title="Logout">
+          <span class="profile-avatar"><%= user.username ? user.username.charAt(0).toUpperCase() : "U" %></span>
+          <span class="profile-name"><%= user.username %></span>
+        </a>
+      <% } else { %>
+        <a href="/login" class="navbar-login">Sign in</a>
+      <% } %>
+    </div>
+  </div>
 </nav>

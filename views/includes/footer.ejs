@@ -1,182 +1,318 @@
 <style>
-/* =========================
-   FULL HEIGHT LAYOUT
-========================= */
-html, body {
-  height: 100%;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-/* Content pushes footer down */
-.main-content {
-  flex: 1 0 auto;
-}
-
-/* =========================
-   CUSTOM FOOTER
-========================= */
-.custom-footer {
-  flex-shrink: 0; /* ensures footer doesn't shrink */
-  position: relative;
-  color: white;
-  background: rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(15px);
-  border-top: 1px solid rgba(255,255,255,0.2);
-  overflow: hidden;
-  width: 100%;
-}
-
-/* Glow line */
-.custom-footer::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, #ffffff, transparent);
-  animation: glowLine 5s linear infinite;
-  z-index: 2;
-}
-
-@keyframes glowLine {
-  0% { left: -100%; }
-  100% { left: 100%; }
-}
-
-/* Brand */
-.footer-brand {
-  font-size: 22px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  margin-bottom: 15px;
-  color: #fff;
-}
-
-.footer-brand i { margin-right: 8px; color: #ff758c; }
-
-/* Footer Text */
-.footer-text { font-size: 14px; opacity: 0.9; line-height: 1.6; }
-
-/* Section Titles */
-.footer-title { font-size: 15px; font-weight: 600; margin-bottom: 15px; }
-
-/* Links */
-.footer-links { list-style: none; padding: 0; }
-.footer-links li { margin-bottom: 8px; }
-.footer-links a {
-  text-decoration: none;
-  color: rgba(255,255,255,0.8);
-  font-size: 14px;
-  transition: 0.3s ease;
-}
-.footer-links a:hover { color: #fff; padding-left: 6px; }
-
-/* Social Icons */
-.footer-social a {
-  display: inline-block;
-  margin: 5px;
-  width: 38px; height: 38px; line-height: 38px;
-  text-align: center;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-  color: white;
-  font-size: 14px;
-  transition: 0.3s ease;
-}
-.footer-social a:hover {
-  transform: translateY(-5px);
-  background: linear-gradient(45deg, #ff512f, #dd2476);
-  box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
-/* Bottom Bar */
-.footer-bottom {
-  background: rgba(0, 0, 0, 0.4);
-  font-size: 13px;
-  letter-spacing: 0.5px;
-  text-align: center;
-  padding: 8px 0;
-}
-
-/* ===== RESPONSIVE ===== */
-@media(max-width: 992px){
-  .custom-footer .row { flex-wrap: wrap; text-align: center; }
-  .footer-brand, .footer-title, .footer-text, .footer-links, .footer-social {
-    text-align: center !important;
-    margin-bottom: 20px;
+  .custom-footer {
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 0;
+    overflow: hidden;
+    color: #e2e8f0;
+    text-align: left;
+    background: linear-gradient(125deg, #0b1220 0%, #111c2f 58%, #17243a 100%);
+    border-top: 1px solid rgba(148, 163, 184, 0.22);
   }
-  .footer-links li { display: inline-block; margin: 0 10px 8px 10px; }
-  .footer-social a { margin: 5px; }
-}
 
-@media(max-width: 576px){
-  .footer-links li { display: block; margin-bottom: 8px; }
-  .footer-brand { font-size: 20px; }
-  .footer-title { font-size: 14px; }
-  .footer-text { font-size: 13px; }
-}
+  .custom-footer::before {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    content: "";
+    background: linear-gradient(90deg, #7c3aed, #3b82f6, #22d3ee);
+  }
+
+  .footer-main {
+    padding: 2.75rem 0 2.5rem;
+  }
+
+  .footer-cta-wrap {
+    padding-top: 2rem;
+  }
+
+  .footer-cta {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    overflow: hidden;
+    padding: 1.65rem clamp(1.25rem, 3vw, 2.25rem);
+    background: linear-gradient(110deg, #6d35d4, #2563eb 58%, #0789a7);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 1.25rem;
+    box-shadow: 0 16px 38px rgba(37, 99, 235, 0.2);
+  }
+
+  .footer-cta::after {
+    position: absolute;
+    top: -5rem;
+    right: 12%;
+    width: 14rem;
+    height: 14rem;
+    content: "";
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 68%);
+  }
+
+  .footer-cta-copy,
+  .footer-cta-button {
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-cta-eyebrow {
+    margin: 0 0 0.4rem;
+    color: #dbeafe;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .footer-cta h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(1.2rem, 2.5vw, 1.65rem);
+    font-weight: 700;
+  }
+
+  .footer-cta-text {
+    margin: 0.45rem 0 0;
+    color: rgba(239, 246, 255, 0.88);
+    font-size: 0.9rem;
+  }
+
+  .footer-cta-button {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    color: #1e3a8a;
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    background: #fff;
+    border-radius: 0.8rem;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.16);
+    transition: transform 160ms ease, box-shadow 160ms ease;
+  }
+
+  .footer-cta-button:hover {
+    color: #1e3a8a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.22);
+  }
+
+  .footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    color: #f8fafc;
+    font-size: 1.35rem;
+    font-weight: 750;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+  }
+
+  .footer-brand:hover {
+    color: #fff;
+  }
+
+  .footer-brand-mark {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+    color: white;
+    font-size: 1.15rem;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 0.9rem;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.25);
+  }
+
+  .footer-text,
+  .footer-connect-text {
+    max-width: 22rem;
+    margin: 0;
+    color: #aab7ca;
+    font-size: 0.92rem;
+    line-height: 1.75;
+  }
+
+  .footer-title {
+    margin: 0 0 1.1rem;
+    color: #f8fafc;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .footer-links {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links a {
+    display: inline-block;
+    color: #aab7ca;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: color 160ms ease, transform 160ms ease;
+  }
+
+  .footer-links a:hover {
+    color: #fff;
+    transform: translateX(3px);
+  }
+
+  .footer-social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.15rem;
+  }
+
+  .footer-social a {
+    display: grid;
+    width: 2.55rem;
+    height: 2.55rem;
+    place-items: center;
+    color: #dbeafe;
+    font-size: 0.95rem;
+    text-decoration: none;
+    background: rgba(148, 163, 184, 0.1);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 0.8rem;
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+  }
+
+  .footer-social a:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    transform: translateY(-2px);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    color: #94a3b8;
+    font-size: 0.82rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.16);
+  }
+
+  .footer-note {
+    color: #cbd5e1;
+  }
+
+  @media (max-width: 575.98px) {
+    .footer-cta {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 1.15rem;
+      padding: 1.35rem;
+    }
+
+    .footer-main {
+      padding: 2.25rem 0 2rem;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-links a,
+    .footer-social a {
+      transition: none;
+    }
+
+    .footer-cta-button {
+      transition: none;
+    }
+  }
 </style>
 
-<body>
-  <!-- MAIN CONTENT -->
-  <div class="main-content">
+<footer class="custom-footer">
+  <div class="footer-cta-wrap">
+    <div class="container">
+      <div class="footer-cta">
+        <div class="footer-cta-copy">
+          <p class="footer-cta-eyebrow">Plan your next escape</p>
+          <h2>A new view is closer than you think.</h2>
+          <p class="footer-cta-text">Find a stay that makes the journey memorable.</p>
+        </div>
+        <a class="footer-cta-button" href="/listings">
+          Explore stays <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
   </div>
 
-  <!-- FOOTER -->
-  <footer class="custom-footer mt-5">
-    <div class="container py-5">
-      <div class="row">
-
-        <!-- Brand -->
-        <div class="col-md-4 mb-4 text-center text-md-start">
-          <h5 class="footer-brand">
-            <i class="fa-regular fa-compass"></i> Wanderlust
-          </h5>
+  <div class="footer-main">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-12 col-md-5 col-lg-4">
+          <a class="footer-brand" href="/" aria-label="Wanderlust home">
+            <span class="footer-brand-mark" aria-hidden="true">
+              <i class="fa-regular fa-compass"></i>
+            </span>
+            <span>Wanderlust</span>
+          </a>
           <p class="footer-text">
-            Discover unique places to stay, experiences to explore,
-            and adventures around the world.
+            Find a place that feels like yours. Discover unique stays and plan
+            your next memorable escape.
           </p>
         </div>
 
-        <!-- Links -->
-        <div class="col-6 col-md-2 mb-4 text-center text-md-start">
-          <h6 class="footer-title">Company</h6>
+        <nav class="col-6 col-md-3 col-lg-2" aria-label="Explore">
+          <h2 class="footer-title">Explore</h2>
           <ul class="footer-links">
-            <li><a href="#">About</a></li>
-            <li><a href="#">Careers</a></li>
-            <li><a href="#">Press</a></li>
+            <li><a href="/listings">Browse stays</a></li>
+            <li><a href="/listings/new">List your place</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <div class="col-6 col-md-2 mb-4 text-center text-md-start">
-          <h6 class="footer-title">Support</h6>
+        <nav class="col-6 col-md-4 col-lg-2" aria-label="Your account">
+          <h2 class="footer-title">Your account</h2>
           <ul class="footer-links">
-            <li><a href="#">Help Center</a></li>
-            <li><a href="#">Safety</a></li>
-            <li><a href="#">Cancellation</a></li>
+            <li><a href="/login">Sign in</a></li>
+            <li><a href="/signup">Create account</a></li>
           </ul>
-        </div>
+        </nav>
 
-        <!-- Social -->
-        <div class="col-12 col-md-4 mb-4 text-center text-md-start">
-          <h6 class="footer-title">Follow Us</h6>
-          <div class="footer-social">
-            <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-            <a href="#"><i class="fa-brands fa-instagram"></i></a>
-            <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <div class="col-12 col-lg-4">
+          <h2 class="footer-title">Follow the journey</h2>
+          <p class="footer-connect-text">A little inspiration for wherever you go next.</p>
+          <div class="footer-social" aria-label="Social media">
+            <a href="#" aria-label="Wanderlust on Facebook"><i class="fa-brands fa-facebook-f" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Wanderlust on Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Wanderlust on X"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a href="#" aria-label="Wanderlust on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
           </div>
         </div>
-
       </div>
     </div>
+  </div>
 
+  <div class="container">
     <div class="footer-bottom">
-      &copy; 2026 Wanderlust. All rights reserved.
+      <span>&copy; 2026 Wanderlust. All rights reserved.</span>
+      <span class="footer-note">Thoughtful stays. Memorable trips.</span>
     </div>
-  </footer>
-</body>
+  </div>
+</footer>

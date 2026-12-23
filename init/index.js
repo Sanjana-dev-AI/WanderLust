@@ -1,7 +1,23 @@
+require('dotenv').config();
 const mongoose = require('mongoose');
 const Listing = require('../models/listing.js');
+const User = require('../models/user.js');
 const initData = require('./data.js'); // contains { data: [...] }
-const MONGO_URL = 'mongodb://localhost:27017/wanderlust';
+const MONGO_URL = process.env.ATLASDB_URL || 'mongodb://127.0.0.1:27017/hotelDB';
+
+const categories = [
+  "Trending",
+  "Rooms",
+  "Iconic Cities",
+  "Mountains",
+  "Castles",
+  "Amazing Pool",
+  "Camping",
+  "Farms",
+  "Arctic",
+  "Domes",
+  "Boats"
+];
 
 mongoose.connect(MONGO_URL)
   .then(() => {
@@ -12,16 +28,23 @@ mongoose.connect(MONGO_URL)
 
 const initDB = async () => {
   try {
+    const owner = await User.findOne({});
     await Listing.deleteMany({}); // delete old data
 
-    // Map each listing's image object to a string URL
-    const formattedData = initData.data.map(listing => ({
+    const formattedData = initData.data.map((listing, index) => ({
       title: listing.title,
       description: listing.description,
       price: listing.price,
       location: listing.location,
       country: listing.country,
-      image: listing.image.url // <-- important: extract URL
+      category: categories[index % categories.length],
+      image: {
+        url: listing.image.url,
+        filename: listing.image.filename || "listingimage"
+      },
+      owner: owner ? owner._id : undefined,
+      likes: 0,
+      shares: 0
     }));
 
     await Listing.insertMany(formattedData);

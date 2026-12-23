@@ -1,0 +1,25 @@
+<%
+  const categoryNavItems = [
+    { name: "All", slug: "all", icon: "fa-solid fa-grip" },
+    { name: "Trending", slug: "trending", icon: "fa-solid fa-fire" },
+    { name: "Rooms", slug: "rooms", icon: "fa-solid fa-bed" },
+    { name: "Iconic Cities", slug: "iconic-cities", icon: "fa-solid fa-mountain-city" },
+    { name: "Mountains", slug: "mountains", icon: "fa-solid fa-mountain" },
+    { name: "Castles", slug: "castles", icon: "fa-brands fa-fort-awesome" },
+    { name: "Amazing Pool", slug: "amazing-pool", icon: "fa-solid fa-person-swimming" },
+    { name: "Camping", slug: "camping", icon: "fa-solid fa-campground" },
+    { name: "Farms", slug: "farms", icon: "fa-solid fa-cow" },
+    { name: "Arctic", slug: "arctic", icon: "fa-regular fa-snowflake" },
+    { name: "Domes", slug: "domes", icon: "fa-solid fa-igloo" },
+    { name: "Boats", slug: "boats", icon: "fa-solid fa-sailboat" }
+  ];
+%>
+<nav class="category-rail" aria-label="Stay categories">
+  <% categoryNavItems.forEach(function(item) { %>
+    <% const isActive = activeCategory === item.name; %>
+    <a class="category-rail-link <%= isActive ? 'active' : '' %>"
+      href="/listings/category/<%= item.slug %>" <%= isActive ? 'aria-current="page"' : '' %>>
+      <i class="<%= item.icon %>" aria-hidden="true"></i> <%= item.name %>
+    </a>
+  <% }) %>
+</nav>
