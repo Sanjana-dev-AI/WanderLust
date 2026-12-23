@@ -282,6 +282,10 @@ padding:10px;
 </center>
 
 <center>
+<p>You can create up to <%= listingLimit %> listings. <%= listingLimit - listingCount %> remaining.</p>
+</center>
+
+<center>
 <div class="listing-form-container">
 
 <form action="/listings" method="POST" enctype="multipart/form-data" class="listing-form">
@@ -307,7 +311,7 @@ padding:10px;
 
 <label class="file-label">
     Choose File
-    <input type="file" name="image" class="file-input" accept="image/*" aria-label="Listing image"
+    <input type="file" name="image" class="file-input" accept="image/jpeg,image/png" aria-label="Listing image"
       onchange="document.getElementById('file-name').textContent = this.files[0] ? this.files[0].name : 'No file chosen'">
 </label>
 <span id="file-name" class="file-name" aria-live="polite">No file chosen</span>

@@ -12,6 +12,8 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
+const crypto = require("crypto");
+const fs = require("fs");
 const methodOverride = require("method-override");
 const ejsMate = require("ejs-mate");
 const session = require("express-session");
@@ -23,8 +25,29 @@ const Listing = require("./models/listing");
 const Review = require("./models/review");
 const User = require("./models/user");
 
-const { storage } = require("./CloudeConFig.js");
-const upload = multer({ storage });
+const uploadDirectory = path.join(__dirname, "public", "uploads");
+const imageExtensions = new Map([
+  ["image/jpeg", ".jpg"],
+  ["image/png", ".png"],
+]);
+fs.mkdirSync(uploadDirectory, { recursive: true });
+
+const upload = multer({
+  storage: multer.diskStorage({
+    destination: uploadDirectory,
+    filename: (req, file, callback) => {
+      callback(null, `${crypto.randomUUID()}${imageExtensions.get(file.mimetype)}`);
+    },
+  }),
+  limits: { fileSize: 5 * 1024 * 1024 },
+  fileFilter: (req, file, callback) => {
+    if (!imageExtensions.has(file.mimetype)) {
+      return callback(new multer.MulterError("LIMIT_UNEXPECTED_FILE", file.fieldname));
+    }
+    callback(null, true);
+  },
+});
+const MAX_LISTINGS_PER_OWNER = 10;
 
 // ============================
 //        VIEW ENGINE
@@ -73,6 +96,40 @@ function isLoggedIn(req, res, next) {
     return res.redirect("/login");
   }
   next();
+}
+
+async function checkListingLimit(req, res, next) {
+  try {
+    const listingCount = await Listing.countDocuments({ owner: req.session.userId });
+    if (listingCount >= MAX_LISTINGS_PER_OWNER) {
+      req.flash("error", `You can create up to ${MAX_LISTINGS_PER_OWNER} listings.`);
+      return res.redirect("/listings");
+    }
+    next();
+  } catch (error) {
+    next(error);
+  }
+}
+
+function uploadListingImage(req, res, next) {
+  upload.single("image")(req, res, (error) => {
+    if (!error) {
+      return next();
+    }
+
+    const redirectPath = req.params.id
+      ? `/listings/${req.params.id}/edit`
+      : "/listings/new";
+    if (error.code === "LIMIT_FILE_SIZE") {
+      req.flash("error", "Image must be 5 MB or smaller.");
+    } else if (error.code === "LIMIT_UNEXPECTED_FILE") {
+      req.flash("error", "Choose a PNG or JPEG image.");
+    } else {
+      console.error("Listing image upload error:", error);
+      req.flash("error", "Could not upload image.");
+    }
+    res.redirect(redirectPath);
+  });
 }
 
 
@@ -214,44 +271,65 @@ app.get("/listings", async (req, res) => {
 });
 
 // New listing
-app.get("/listings/new", isLoggedIn, (req, res) =>
-  res.render("listings/new")
-);
-
-// Create listing
-app.post("/listings", isLoggedIn, upload.single("image"), async (req, res) => {
+app.get("/listings/new", isLoggedIn, async (req, res, next) => {
   try {
-    const listingData = req.body.listing;
-    if (!listingData) {
-      req.flash("error", "Listing details are required!");
-      return res.redirect("/listings/new");
+    const listingCount = await Listing.countDocuments({ owner: req.session.userId });
+    if (listingCount >= MAX_LISTINGS_PER_OWNER) {
+      req.flash("error", `You can create up to ${MAX_LISTINGS_PER_OWNER} listings.`);
+      return res.redirect("/listings");
     }
-
-    const { title, price, description, location, country, category } = listingData;
-    if (!req.file) {
-      req.flash("error", "Image required!");
-      return res.redirect("/listings/new");
-    }
-
-    const listing = new Listing({
-      title,
-      price,
-      description,
-      location,
-      country,
-      category,
-      image: { url: req.file.path, filename: req.file.filename },
-      owner: req.session.userId,
+    res.render("listings/new", {
+      listingCount,
+      listingLimit: MAX_LISTINGS_PER_OWNER,
     });
-    await listing.save();
-    req.flash("success", "Listing created successfully!");
-    res.redirect("/listings");
-  } catch (err) {
-    console.error("Listing creation error:", err);
-    req.flash("error", "Could not create listing!");
-    res.redirect("/listings/new");
+  } catch (error) {
+    next(error);
   }
 });
+
+// Create listing
+app.post(
+  "/listings",
+  isLoggedIn,
+  checkListingLimit,
+  uploadListingImage,
+  async (req, res) => {
+    try {
+      const listingData = req.body.listing;
+      if (!listingData) {
+        req.flash("error", "Listing details are required!");
+        return res.redirect("/listings/new");
+      }
+
+      const { title, price, description, location, country, category } = listingData;
+      if (!req.file) {
+        req.flash("error", "Choose a PNG or JPEG image (maximum 5 MB).");
+        return res.redirect("/listings/new");
+      }
+
+      const listing = new Listing({
+        title,
+        price,
+        description,
+        location,
+        country,
+        category,
+        image: {
+          url: `/uploads/${req.file.filename}`,
+          filename: req.file.filename,
+        },
+        owner: req.session.userId,
+      });
+      await listing.save();
+      req.flash("success", "Listing created successfully!");
+      res.redirect("/listings");
+    } catch (err) {
+      console.error("Listing creation error:", err);
+      req.flash("error", "Could not create listing!");
+      res.redirect("/listings/new");
+    }
+  }
+);
 
 // Search route FIRST
 app.get("/listings/search", async (req,res)=>{
@@ -333,7 +411,7 @@ app.get("/listings/:id/edit",isLoggedIn,isOwner,async(req,res)=>{
 });
 
 // Update listing
-app.put("/listings/:id",isLoggedIn,isOwner,upload.single("image"),async(req,res)=>{
+app.put("/listings/:id",isLoggedIn,isOwner,uploadListingImage,async(req,res)=>{
   try {
     const {id} = req.params;
     const updatedData = req.body.listing;
@@ -345,7 +423,7 @@ app.put("/listings/:id",isLoggedIn,isOwner,upload.single("image"),async(req,res)
 
     if(req.file){
       updatedData.image = {
-        url:req.file.path,
+        url:`/uploads/${req.file.filename}`,
         filename:req.file.filename
       };
     }
