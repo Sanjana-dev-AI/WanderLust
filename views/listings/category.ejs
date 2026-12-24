@@ -1,6 +1,56 @@
 <% layout("/layouts/boilerplate") %>
 
+<%
+  const categorySlug = String(category).trim().toLowerCase().replace(/-/g, " ");
+  const categoryBackground = {
+    trending: "/images/trending-couple-background.png",
+    rooms: "/images/rooms-background.png",
+    "iconic cities": "/images/iconic-cities-background.png",
+    mountains: "/images/mountain-background.png",
+    castles: "/images/castles-background.png",
+    camping: "/images/camping-background.png",
+    farms: "/images/farms-background.png",
+    arctic: "/images/arctic-background.png",
+    domes: "/images/domes-background.png",
+    boats: "/images/boats-background.png",
+    "amazing pool": "/images/pool-background.png"
+  }[categorySlug];
+%>
+
 <style>
+  <% if (categoryBackground) { %>
+    .category-photo-background {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: #20231c;
+    }
+
+    .category-photo-background::before,
+    .category-photo-background::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+    }
+
+    .category-photo-background::before {
+      background: url("<%= categoryBackground %>") center 42% / cover no-repeat;
+      filter: blur(14px) brightness(0.58);
+      transform: scale(1.06);
+    }
+
+    .category-photo-background::after {
+      background-image:
+        linear-gradient(rgba(12, 16, 17, 0.24), rgba(12, 16, 17, 0.3)),
+        url("<%= categoryBackground %>");
+      background-position: center, right 5% center;
+      background-size: cover, contain;
+      background-repeat: no-repeat;
+    }
+  <% } %>
+
   .category-page {
     position: relative;
     z-index: 1;
@@ -446,6 +496,10 @@
     }
   }
 </style>
+
+<% if (categoryBackground) { %>
+  <div class="category-photo-background" aria-hidden="true"></div>
+<% } %>
 
 <main class="category-page">
   <div class="destination-rain-layer" id="destinationRain"

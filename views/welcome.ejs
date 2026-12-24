@@ -603,24 +603,964 @@
       transition: none;
     }
   }
+
+  .container.mt-4:has(> .home-page) {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: none;
+    margin-top: 72px !important;
+    padding: 0 clamp(16px, 5vw, 72px);
+    background: transparent;
+  }
+
+  body:has(.home-page) {
+    background: #f7f6f2;
+  }
+
+  body:has(.home-page) .global-rain-layer {
+    display: none;
+  }
+
+  .home-page {
+    position: relative;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 0 72px;
+    color: #172a25;
+  }
+
+  .home-background {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    background: #f7f6f2;
+    pointer-events: none;
+  }
+
+  .home-background img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.72;
+    filter: saturate(0.82);
+    transition: opacity 260ms ease;
+  }
+
+  .home-background::after {
+    position: absolute;
+    inset: 0;
+    content: "";
+    background: rgba(247, 246, 242, 0.5);
+  }
+
+  .home-background.is-transitioning img {
+    opacity: 0;
+  }
+
+  .home-page > :not(.home-background) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .home-hero {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(32px, 6vw, 88px);
+    overflow: visible;
+    padding: clamp(18px, 3vw, 42px) 0 48px;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .home-copy {
+    max-width: 590px;
+  }
+
+  .home-eyebrow,
+  .finder-eyebrow {
+    color: #39705c;
+    letter-spacing: 0.12em;
+  }
+
+  .home-eyebrow {
+    padding: 0;
+    background: none;
+    border: 0;
+  }
+
+  .home-title {
+    margin: 22px 0 18px;
+    color: #17352b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(3.35rem, 6.6vw, 6.35rem);
+    font-weight: 500;
+    letter-spacing: -0.07em;
+    line-height: 0.98;
+  }
+
+  .home-title span {
+    color: #bd6848;
+  }
+
+  .home-description {
+    max-width: 450px;
+    color: #65756e;
+    font-size: 1.05rem;
+    line-height: 1.8;
+  }
+
+  .home-actions {
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .home-action {
+    min-height: 50px;
+    padding: 13px 19px;
+    border-radius: 999px;
+  }
+
+  .home-action-primary {
+    background: #1d493a;
+    box-shadow: 0 10px 24px rgba(29, 73, 58, 0.18);
+  }
+
+  .home-action-primary:hover {
+    background: #28614d;
+  }
+
+  .home-action-secondary {
+    color: #244b3e;
+    background: transparent;
+    border-color: #cfd8d1;
+  }
+
+  .home-action-secondary:hover {
+    color: #17352b;
+    background: #e9eee9;
+    border-color: #b7c8bc;
+  }
+
+  .home-stats {
+    gap: 18px 30px;
+    margin-top: 34px;
+    padding-top: 20px;
+    border-color: #dce2dc;
+  }
+
+  .home-stat strong {
+    color: #17352b;
+    font-size: 1.3rem;
+  }
+
+  .home-stat span {
+    color: #728078;
+  }
+
+  .hero-visual {
+    position: relative;
+    min-width: 0;
+    min-height: 520px;
+    padding: 0 0 32px 32px;
+  }
+
+  .hero-photo-frame {
+    position: absolute;
+    inset: 0 0 32px 32px;
+    overflow: hidden;
+    background: #d9e2d9;
+    border-radius: 46% 46% 22px 22px;
+    box-shadow: 0 24px 60px rgba(32, 54, 43, 0.15);
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 700ms cubic-bezier(0.2, 0.65, 0.25, 1), opacity 260ms ease;
+  }
+
+  .hero-photo.is-transitioning {
+    opacity: 0.18;
+  }
+
+  .hero-visual:hover .hero-photo {
+    transform: scale(1.035);
+  }
+
+  .hero-slide-toggle {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 3;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    color: #fff;
+    background: rgba(23, 53, 43, 0.76);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 50%;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+  }
+
+  .hero-slide-toggle[hidden] {
+    display: none;
+  }
+
+  .hero-slide-toggle:hover {
+    background: #1d493a;
+    transform: scale(1.05);
+  }
+
+  .hero-slide-toggle:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .hero-photo-frame::after {
+    position: absolute;
+    inset: 45% 0 0;
+    content: "";
+    background: linear-gradient(transparent, rgba(10, 28, 22, 0.38));
+  }
+
+  .hero-photo-caption {
+    position: absolute;
+    right: 24px;
+    bottom: 56px;
+    left: 28px;
+    z-index: 1;
+    color: #fff;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    line-height: 1.1;
+  }
+
+  .hero-photo-caption small {
+    display: block;
+    margin-top: 8px;
+    color: rgba(255, 255, 255, 0.84);
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-stamp {
+    position: absolute;
+    top: 28px;
+    left: 0;
+    z-index: 2;
+    display: grid;
+    width: 104px;
+    height: 104px;
+    place-content: center;
+    color: #f8f6ed;
+    text-align: center;
+    background: #bd6848;
+    border: 5px solid #f7f6f2;
+    border-radius: 50%;
+    transform: rotate(-9deg);
+  }
+
+  .hero-stamp strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .hero-stamp span {
+    margin-top: 5px;
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .hero-stay-card {
+    position: absolute;
+    right: -14px;
+    bottom: 0;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    width: min(300px, 78%);
+    padding: 11px;
+    color: #17352b;
+    background: #fff;
+    border: 1px solid rgba(29, 73, 58, 0.09);
+    border-radius: 16px;
+    box-shadow: 0 16px 38px rgba(21, 43, 32, 0.16);
+  }
+
+  .hero-stay-card img {
+    width: 76px;
+    height: 76px;
+    object-fit: cover;
+    border-radius: 11px;
+  }
+
+  .hero-stay-card span,
+  .hero-stay-card strong,
+  .hero-stay-card small {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .hero-stay-card span {
+    margin-bottom: 4px;
+    color: #78867d;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .hero-stay-card strong {
+    font-size: 0.92rem;
+  }
+
+  .hero-stay-card small {
+    margin-top: 4px;
+    color: #65756e;
+    font-size: 0.75rem;
+  }
+
+  .mood-finder {
+    display: grid;
+    gap: 24px;
+    padding: clamp(22px, 3.5vw, 38px);
+    color: #17352b;
+    background: linear-gradient(135deg, #fff7ed 0%, #fdf2f8 48%, #eff6ff 100%);
+    border: 1px solid #eadcf3;
+    border-radius: 24px;
+    box-shadow: 0 20px 48px rgba(91, 56, 122, 0.12);
+  }
+
+  .finder-header {
+    align-items: center;
+    margin-bottom: 0;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(124, 58, 237, 0.16);
+  }
+
+  .finder-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(260px, 0.9fr);
+    gap: clamp(20px, 3.5vw, 42px);
+    align-items: start;
+  }
+
+  .finder-mood-panel,
+  .finder-budget-panel {
+    min-width: 0;
+  }
+
+  .finder-mood-panel {
+    padding-top: 6px;
+  }
+
+  .finder-budget-panel {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    padding: 20px;
+    background: linear-gradient(145deg, #fff 0%, #fff7ed 54%, #fdf2f8 100%);
+    border: 1px solid #f0dce8;
+    border-radius: 18px;
+  }
+
+  .finder-eyebrow {
+    color: #7c3aed;
+  }
+
+  .finder-title {
+    color: #312e81;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    font-weight: 500;
+  }
+
+  .finder-step {
+    color: #fff;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    border-color: transparent;
+  }
+
+  .finder-label {
+    margin: 0 0 12px;
+    color: #54645b;
+  }
+
+  .mood-options {
+    gap: 10px;
+  }
+
+  .mood-choice {
+    min-width: 0;
+    min-height: 58px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+    color: #374151;
+    background: #fff;
+    border-color: rgba(148, 163, 184, 0.22);
+  }
+
+  .mood-choice i {
+    flex: 0 0 auto;
+  }
+
+  .mood-choice:nth-child(1) {
+    background: linear-gradient(135deg, #fff1e8, #fffaf5);
+  }
+
+  .mood-choice:nth-child(1) i {
+    color: #ea580c;
+  }
+
+  .mood-choice:nth-child(2) {
+    background: linear-gradient(135deg, #eef2ff, #f8f7ff);
+  }
+
+  .mood-choice:nth-child(2) i {
+    color: #4f46e5;
+  }
+
+  .mood-choice:nth-child(3) {
+    background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  }
+
+  .mood-choice:nth-child(3) i {
+    color: #0284c7;
+  }
+
+  .mood-choice:nth-child(4) {
+    background: linear-gradient(135deg, #ecfccb, #f7fee7);
+  }
+
+  .mood-choice:nth-child(4) i {
+    color: #65a30d;
+  }
+
+  .mood-choice:hover:not([aria-pressed="true"]) {
+    color: #312e81;
+    filter: saturate(1.2);
+    border-color: rgba(124, 58, 237, 0.34);
+  }
+
+  .mood-choice[aria-pressed="true"] {
+    color: #fff;
+    background: linear-gradient(120deg, #7c3aed, #db2777);
+    border-color: transparent;
+    box-shadow: 0 8px 18px rgba(124, 58, 237, 0.22);
+  }
+
+  .mood-choice[aria-pressed="true"] i {
+    color: #fff;
+  }
+
+  .finder-budget-panel .finder-label {
+    margin: 0 0 -4px;
+  }
+
+  .budget-select {
+    width: 100%;
+    min-width: 0;
+    color: #312e81;
+    background: #fff;
+    border-color: #e8dff0;
+  }
+
+  .budget-select:focus {
+    border-color: #a78bfa;
+    outline-color: rgba(124, 58, 237, 0.16);
+  }
+
+  .find-stay-button {
+    margin-top: 0;
+    background: linear-gradient(110deg, #7c3aed, #db2777 58%, #f97316);
+    box-shadow: 0 9px 20px rgba(190, 24, 93, 0.2);
+  }
+
+  .find-stay-button:hover {
+    filter: brightness(1.06);
+  }
+
+  .finder-hint,
+  .finder-message {
+    min-width: 0;
+    margin: 0;
+    color: #78867d;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .finder-message {
+    color: #a64e3d;
+  }
+
+  .match-card {
+    --match-photo-size: clamp(100px, 12vw, 132px);
+    grid-template-columns: var(--match-photo-size) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 0;
+    min-width: 0;
+    color: #312e81;
+    background: linear-gradient(135deg, #fff 0%, #fff1f7 100%);
+    border-color: #f2d5e5;
+  }
+
+  .match-card > div {
+    min-width: 0;
+  }
+
+  .match-image-frame {
+    position: relative;
+    width: var(--match-photo-size);
+    height: var(--match-photo-size);
+    flex: 0 0 auto;
+    overflow: hidden;
+    background: #ede9fe;
+    border-radius: 12px;
+  }
+
+  .match-card .match-image {
+    width: 100%;
+    height: 100%;
+    border-radius: 12px;
+  }
+
+  .match-card .match-image[hidden] {
+    display: none;
+  }
+
+  .match-title {
+    overflow-wrap: anywhere;
+    color: #312e81;
+  }
+
+  .match-kicker {
+    color: #7c3aed;
+  }
+
+  .match-location {
+    color: #64748b;
+  }
+
+  .match-price {
+    color: #be185d;
+  }
+
+  .match-link {
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+    color: #7c3aed;
+  }
+
+  .destination-pulse {
+    margin-top: 64px;
+  }
+
+  .pulse-heading {
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .pulse-heading h2 {
+    color: #17352b;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 500;
+  }
+
+  .pulse-heading p {
+    color: #728078;
+    font-size: 0.92rem;
+  }
+
+  .pulse-live {
+    color: #52836b;
+  }
+
+  .pulse-live::before {
+    background: #52836b;
+    box-shadow: 0 0 0 5px rgba(82, 131, 107, 0.12);
+  }
+
+  .pulse-heading-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .pulse-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pulse-controls[hidden] {
+    display: none;
+  }
+
+  .pulse-control {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: #5b21b6;
+    background: #fff;
+    border: 1px solid #e8dff0;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease, transform 160ms ease;
+  }
+
+  .pulse-control:hover {
+    color: #fff;
+    background: #7c3aed;
+    transform: translateY(-1px);
+  }
+
+  .pulse-control:focus-visible {
+    outline: 3px solid #a78bfa;
+    outline-offset: 2px;
+  }
+
+  .pulse-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .pulse-viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pulse-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 100%;
+    gap: 18px;
+    padding: 2px 2px 12px;
+  }
+
+  .pulse-card {
+    flex: 0 0 clamp(280px, 38vw, 440px);
+    min-height: 230px;
+    border: 0;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(32, 54, 43, 0.12);
+    scroll-snap-align: start;
+  }
+
+  .pulse-card img {
+    height: 230px;
+  }
+
+  .pulse-card::after {
+    inset: 25% 0 0;
+    background: linear-gradient(transparent, rgba(10, 28, 22, 0.88));
+  }
+
+  .pulse-card-copy {
+    right: 20px;
+    bottom: 18px;
+    left: 20px;
+  }
+
+  .pulse-card-copy strong {
+    font-size: 1.15rem;
+  }
+
+  .pulse-card-osaka img {
+    object-position: 0% center;
+    animation: pulse-osaka-pan 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulse-osaka-pan {
+    to {
+      object-position: 100% center;
+    }
+  }
+
+  .home-bottom-note {
+    margin-top: 24px;
+    padding: 18px 0;
+    color: #65756e;
+    border-top: 1px solid #dce2dc;
+  }
+
+  .home-bottom-note a {
+    color: #1d493a;
+  }
+
+  @media (max-width: 900px) {
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      gap: 28px;
+    }
+
+    .hero-visual {
+      min-height: 440px;
+    }
+
+    .home-title {
+      font-size: clamp(3.2rem, 7.6vw, 5rem);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .container.mt-4:has(> .home-page) {
+      margin-top: 64px !important;
+      padding-inline: 20px;
+    }
+
+    .home-page {
+      padding-top: 18px;
+    }
+
+    .home-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+      padding: 18px 0 36px;
+    }
+
+    .home-copy {
+      max-width: 640px;
+    }
+
+    .home-title {
+      max-width: 600px;
+      font-size: clamp(3.2rem, 11vw, 5.2rem);
+    }
+
+    .hero-visual {
+      width: min(100%, 620px);
+      min-height: clamp(350px, 78vw, 480px);
+      margin: 0 auto;
+    }
+
+    .finder-controls {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .finder-mood-panel {
+      padding-top: 0;
+    }
+
+    .finder-budget-panel {
+      padding: 18px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    .container.mt-4:has(> .home-page) {
+      padding-inline: 16px;
+    }
+
+    .home-page {
+      padding-top: 14px;
+    }
+
+    .home-title {
+      font-size: clamp(3rem, 14vw, 4.2rem);
+    }
+
+    .home-description {
+      font-size: 0.98rem;
+    }
+
+    .home-stats {
+      gap: 14px 20px;
+    }
+
+    .home-stat span {
+      max-width: 96px;
+      line-height: 1.4;
+    }
+
+    .hero-visual {
+      min-height: 370px;
+      padding-left: 18px;
+    }
+
+    .hero-photo-frame {
+      inset: 0 0 28px 18px;
+      border-radius: 46% 46% 18px 18px;
+    }
+
+    .hero-stamp {
+      top: 18px;
+      width: 82px;
+      height: 82px;
+    }
+
+    .hero-stamp strong {
+      font-size: 1.15rem;
+    }
+
+    .hero-stamp span {
+      font-size: 0.48rem;
+    }
+
+    .hero-stay-card {
+      right: -4px;
+      grid-template-columns: 60px minmax(0, 1fr);
+      gap: 9px;
+      width: min(270px, 84%);
+      padding: 9px;
+    }
+
+    .hero-stay-card img {
+      width: 60px;
+      height: 60px;
+    }
+
+    .hero-photo-caption {
+      right: 16px;
+      bottom: 48px;
+      left: 18px;
+    }
+
+    .mood-finder {
+      gap: 20px;
+      padding: 21px;
+      border-radius: 18px;
+    }
+
+    .finder-header {
+      gap: 12px;
+      padding-bottom: 16px;
+    }
+
+    .finder-controls {
+      gap: 18px;
+    }
+
+    .finder-budget-panel {
+      gap: 10px;
+      padding: 16px;
+    }
+
+    .mood-options {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mood-choice {
+      min-height: 54px;
+      padding: 0.65rem;
+      font-size: 0.78rem;
+    }
+
+    .match-card {
+      --match-photo-size: 84px;
+      grid-template-columns: var(--match-photo-size) minmax(0, 1fr);
+      gap: 10px;
+      padding: 12px;
+    }
+
+    .match-image-frame {
+      width: var(--match-photo-size);
+      height: var(--match-photo-size);
+    }
+
+    .match-card .match-image {
+      width: 100%;
+      height: 100%;
+    }
+
+    .pulse-heading-actions {
+      width: 100%;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pulse-card {
+      flex-basis: min(86vw, 340px);
+    }
+
+    .destination-pulse {
+      margin-top: 46px;
+    }
+
+    .pulse-card,
+    .pulse-card img {
+      min-height: clamp(165px, 50vw, 190px);
+      height: clamp(165px, 50vw, 190px);
+    }
+
+    .home-bottom-note {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-photo {
+      transition: none;
+    }
+
+    .hero-slide-toggle {
+      transition: none;
+    }
+
+    .home-background img {
+      transition: none;
+    }
+
+    .pulse-card-osaka img,
+    .pulse-control {
+      animation: none;
+      transition: none;
+    }
+  }
 </style>
 
+<% const heroStay = availableStays.find((stay) => stay.image && stay.image.url) || availableStays[0]; %>
+<% const cardStay = availableStays.find((stay) => heroStay && String(stay._id) !== String(heroStay._id) && stay.image && stay.image.url) || heroStay; %>
 <main class="home-page" data-stays="<%= JSON.stringify(availableStays) %>">
+  <div class="home-background" aria-hidden="true">
+    <img
+      class="home-background-image"
+      src="<%= heroStay && heroStay.image && heroStay.image.url ? heroStay.image.url : '/images/img3.jpg' %>"
+      alt="">
+  </div>
   <section class="home-hero" aria-labelledby="home-title">
     <div class="home-copy">
-      <span class="home-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Stay discovery, made personal</span>
-      <h1 class="home-title" id="home-title">A stay that fits <span>your kind of escape.</span></h1>
+      <span class="home-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> A little farther from ordinary</span>
+      <h1 class="home-title" id="home-title">Find your <span>somewhere.</span></h1>
       <p class="home-description">
-        Pick a mood, set a nightly budget, and let Wanderlust find a place
-        that feels right for this trip.
+        The tucked-away cabin. The sunlit room. The view you keep thinking about.
+        Find a stay that turns a few days away into your favorite story.
       </p>
 
       <div class="home-actions">
         <a class="home-action home-action-primary" href="#mood-finder">
-          Find my escape <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+          Find your escape <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
         <a class="home-action home-action-secondary" href="/listings">
-          Browse all stays <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          Explore all stays <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
 
@@ -635,74 +1575,136 @@
         </div>
         <div class="home-stat">
           <strong>1</strong>
-          <span>trip that feels like you</span>
+          <span>trip, your way</span>
         </div>
       </div>
     </div>
 
-    <section class="mood-finder" id="mood-finder" aria-labelledby="finder-title">
-      <div class="finder-header">
-        <div>
-          <span class="finder-eyebrow">Your escape, your rules</span>
-          <h2 class="finder-title" id="finder-title">What sounds like you?</h2>
+    <div class="hero-visual" aria-label="Featured Wanderlust stay">
+      <div class="hero-photo-frame">
+        <img
+          class="hero-photo"
+          data-stay-id="<%= heroStay ? heroStay._id : '' %>"
+          src="<%= heroStay && heroStay.image && heroStay.image.url ? heroStay.image.url : '/images/img3.jpg' %>"
+          alt="<%= heroStay && heroStay.title ? `A stay at ${heroStay.title}` : 'A memorable city stay' %>"
+          fetchpriority="high">
+        <button class="hero-slide-toggle" id="hero-slide-toggle" type="button"
+          aria-label="Pause featured stay photos" aria-pressed="false" hidden>
+          <i class="fa-solid fa-pause" aria-hidden="true"></i>
+        </button>
+        <div class="hero-photo-caption">
+          Take the scenic route.
+          <small>Stay a little differently</small>
         </div>
-        <span class="finder-step" aria-hidden="true">01</span>
+      </div>
+      <div class="hero-stamp" aria-hidden="true">
+        <strong>Go</strong>
+        <span>where you feel</span>
+      </div>
+      <div class="hero-stay-card">
+        <img
+          src="<%= cardStay && cardStay.image && cardStay.image.url ? cardStay.image.url : '/images/img5.jpg' %>"
+          alt=""
+          loading="lazy">
+        <div>
+          <span>Worth the getaway</span>
+          <strong><%= cardStay && cardStay.title ? cardStay.title : 'Your next favorite stay' %></strong>
+          <small><%= cardStay && cardStay.location ? cardStay.location : 'Somewhere lovely' %><%= cardStay && cardStay.price ? ` · From ₹${Number(cardStay.price).toLocaleString("en-IN")}` : '' %></small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mood-finder" id="mood-finder" aria-labelledby="finder-title">
+    <div class="finder-header">
+      <div>
+        <span class="finder-eyebrow">Your escape, your rules</span>
+        <h2 class="finder-title" id="finder-title">What sounds like you?</h2>
+      </div>
+      <span class="finder-step" aria-hidden="true">01</span>
+    </div>
+
+    <div class="finder-controls">
+      <div class="finder-mood-panel">
+        <span class="finder-label" id="mood-label">Choose a travel mood</span>
+        <div class="mood-options" role="group" aria-labelledby="mood-label">
+          <button class="mood-choice" type="button" data-mood="coast" aria-pressed="true">
+            <i class="fa-solid fa-water" aria-hidden="true"></i> Coast &amp; pool
+          </button>
+          <button class="mood-choice" type="button" data-mood="mountain" aria-pressed="false">
+            <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Mountain reset
+          </button>
+          <button class="mood-choice" type="button" data-mood="city" aria-pressed="false">
+            <i class="fa-solid fa-city" aria-hidden="true"></i> City energy
+          </button>
+          <button class="mood-choice" type="button" data-mood="slow" aria-pressed="false">
+            <i class="fa-solid fa-leaf" aria-hidden="true"></i> Slow living
+          </button>
+        </div>
       </div>
 
-      <span class="finder-label" id="mood-label">Choose a travel mood</span>
-      <div class="mood-options" role="group" aria-labelledby="mood-label">
-        <button class="mood-choice" type="button" data-mood="coast" aria-pressed="true">
-          <i class="fa-solid fa-water" aria-hidden="true"></i> Coast &amp; pool
+      <div class="finder-budget-panel">
+        <label class="finder-label" for="stay-budget">Nightly budget</label>
+        <select class="budget-select" id="stay-budget">
+          <option value="any">Any budget</option>
+          <option value="under-2500">Up to ₹2,500</option>
+          <option value="2500-5000">₹2,501–₹5,000</option>
+          <option value="over-5000">Above ₹5,000</option>
+        </select>
+
+        <button class="find-stay-button" id="find-stay" type="button">
+          Find my stay <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
         </button>
-        <button class="mood-choice" type="button" data-mood="mountain" aria-pressed="false">
-          <i class="fa-solid fa-mountain-sun" aria-hidden="true"></i> Mountain reset
-        </button>
-        <button class="mood-choice" type="button" data-mood="city" aria-pressed="false">
-          <i class="fa-solid fa-city" aria-hidden="true"></i> City energy
-        </button>
-        <button class="mood-choice" type="button" data-mood="slow" aria-pressed="false">
-          <i class="fa-solid fa-leaf" aria-hidden="true"></i> Slow living
-        </button>
+        <p class="finder-hint" id="finder-hint">One tap. One thoughtful match. No endless scrolling.</p>
+        <p class="finder-message" id="finder-message" role="status" hidden></p>
+
+        <article class="match-card" id="match-card" aria-live="polite" hidden>
+          <div class="match-image-frame listing-auto-flip-frame">
+            <div class="listing-auto-flip-surface">
+              <img class="match-image" id="match-image" alt="" hidden>
+              <img class="match-image listing-auto-flip-back" id="match-image-back" alt="" aria-hidden="true" hidden>
+            </div>
+          </div>
+          <div>
+            <p class="match-kicker">Your mood match</p>
+            <h3 class="match-title" id="match-title"></h3>
+            <p class="match-location" id="match-location"></p>
+            <p class="match-price" id="match-price"></p>
+            <a class="match-link" id="match-link" href="#">
+              View this stay <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </article>
       </div>
-
-      <label class="finder-label" for="stay-budget">Nightly budget</label>
-      <select class="budget-select" id="stay-budget">
-        <option value="any">Any budget</option>
-        <option value="under-2500">Up to ₹2,500</option>
-        <option value="2500-5000">₹2,501–₹5,000</option>
-        <option value="over-5000">Above ₹5,000</option>
-      </select>
-
-      <button class="find-stay-button" id="find-stay" type="button">
-        Find my stay <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-      </button>
-      <p class="finder-hint" id="finder-hint">One tap. One thoughtful match. No endless scrolling.</p>
-      <p class="finder-message" id="finder-message" role="status" hidden></p>
-
-      <article class="match-card" id="match-card" aria-live="polite" hidden>
-        <img class="match-image" id="match-image" alt="">
-        <div>
-          <p class="match-kicker">Your mood match</p>
-          <h3 class="match-title" id="match-title"></h3>
-          <p class="match-location" id="match-location"></p>
-          <p class="match-price" id="match-price"></p>
-          <a class="match-link" id="match-link" href="#">
-            View this stay <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-          </a>
-        </div>
-      </article>
-    </section>
+    </div>
   </section>
 
   <section class="destination-pulse" aria-labelledby="pulse-title">
     <header class="pulse-heading">
       <div>
         <h2 id="pulse-title">Destination pulse</h2>
-        <p>Three places with a different kind of energy.</p>
+        <p>Find a stay worth going a little farther for.</p>
       </div>
-      <span class="pulse-live">Fresh on Wanderlust</span>
+      <div class="pulse-heading-actions">
+        <span class="pulse-live">Fresh on Wanderlust</span>
+        <div class="pulse-controls" id="pulse-controls" aria-label="Destination slider controls" hidden>
+          <button class="pulse-control" id="pulse-prev" type="button" aria-label="Previous stays">
+            <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          </button>
+          <button class="pulse-control" id="pulse-toggle" type="button"
+            aria-label="Pause destination slider" aria-pressed="false">
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+          </button>
+          <button class="pulse-control" id="pulse-next" type="button" aria-label="Next stays">
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
     </header>
-    <div class="pulse-grid" id="pulse-grid" aria-live="polite"></div>
+    <div class="pulse-viewport" id="pulse-viewport" role="region"
+      aria-label="Destination stays" aria-roledescription="carousel" tabindex="0">
+      <div class="pulse-grid" id="pulse-grid" aria-live="polite"></div>
+    </div>
   </section>
 
   <div class="home-bottom-note">
@@ -715,6 +1717,18 @@
   (() => {
     const root = document.querySelector(".home-page");
     const stays = JSON.parse(root.dataset.stays || "[]");
+    const heroPhoto = document.querySelector(".hero-photo");
+    const backgroundLayer = document.querySelector(".home-background");
+    const backgroundPhoto = document.querySelector(".home-background-image");
+    const slideToggle = document.getElementById("hero-slide-toggle");
+    const heroSlides = [
+      ...stays.filter((stay) => stay.image && stay.image.url),
+      { title: "A Wanderlust escape", image: { url: "/images/img3.jpg" } },
+      { title: "A Wanderlust escape", image: { url: "/images/img5.jpg" } }
+    ]
+      .filter((stay, index, slides) =>
+        slides.findIndex((candidate) => candidate.image.url === stay.image.url) === index
+      );
     const moodButtons = [...document.querySelectorAll(".mood-choice")];
     const budget = document.getElementById("stay-budget");
     const findButton = document.getElementById("find-stay");
@@ -722,10 +1736,74 @@
     const hint = document.getElementById("finder-hint");
     const result = document.getElementById("match-card");
     const matchImage = document.getElementById("match-image");
+    const matchImageBack = document.getElementById("match-image-back");
     const matchTitle = document.getElementById("match-title");
     const matchLocation = document.getElementById("match-location");
     const matchPrice = document.getElementById("match-price");
     const matchLink = document.getElementById("match-link");
+    if (heroPhoto && slideToggle && heroSlides.length > 1) {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const initialIndex = heroSlides.findIndex(
+        (stay) => String(stay._id) === heroPhoto.dataset.stayId
+      );
+      let slideIndex = initialIndex >= 0 ? initialIndex : 0;
+      let paused = reducedMotion;
+      let slideTimer;
+
+      const updateSlideToggle = () => {
+        slideToggle.setAttribute("aria-pressed", String(paused));
+        slideToggle.setAttribute(
+          "aria-label",
+          paused ? "Play featured stay photos" : "Pause featured stay photos"
+        );
+        slideToggle.innerHTML = `<i class="fa-solid fa-${paused ? "play" : "pause"}" aria-hidden="true"></i>`;
+      };
+
+      const showNextSlide = () => {
+        const nextIndex = (slideIndex + 1) % heroSlides.length;
+        const nextStay = heroSlides[nextIndex];
+        const preload = new Image();
+        preload.onload = () => {
+          heroPhoto.classList.add("is-transitioning");
+          backgroundLayer.classList.add("is-transitioning");
+          window.setTimeout(() => {
+            heroPhoto.src = nextStay.image.url;
+            heroPhoto.alt = nextStay.title ? `A stay at ${nextStay.title}` : "A Wanderlust stay";
+            heroPhoto.dataset.stayId = String(nextStay._id);
+            backgroundPhoto.src = nextStay.image.url;
+            heroPhoto.classList.remove("is-transitioning");
+            backgroundLayer.classList.remove("is-transitioning");
+            slideIndex = nextIndex;
+          }, 260);
+        };
+        preload.onerror = () => {
+          console.error("Could not load homepage slideshow image:", nextStay.image.url);
+          slideIndex = nextIndex;
+        };
+        preload.src = nextStay.image.url;
+      };
+
+      const startSlideshow = () => {
+        if (paused || slideTimer) return;
+        slideTimer = window.setInterval(showNextSlide, 6500);
+      };
+
+      const pauseSlideshow = () => {
+        window.clearInterval(slideTimer);
+        slideTimer = undefined;
+      };
+
+      slideToggle.hidden = false;
+      slideToggle.addEventListener("click", () => {
+        paused = !paused;
+        updateSlideToggle();
+        if (paused) pauseSlideshow();
+        else startSlideshow();
+      });
+      updateSlideToggle();
+      startSlideshow();
+    }
+
     const moodRules = {
       coast: {
         categories: ["Amazing Pool", "Boats"],
@@ -799,12 +1877,16 @@
       matchLink.href = `/listings/${encodeURIComponent(match._id)}`;
       if (match.image && match.image.url) {
         matchImage.src = match.image.url;
+        matchImageBack.src = match.image.url;
         matchImage.alt = match.title ? `Photo of ${match.title}` : "Stay photo";
         matchImage.hidden = false;
+        matchImageBack.hidden = false;
       } else {
         matchImage.removeAttribute("src");
+        matchImageBack.removeAttribute("src");
         matchImage.alt = "";
         matchImage.hidden = true;
+        matchImageBack.hidden = true;
       }
 
       message.hidden = true;
@@ -813,25 +1895,33 @@
     });
 
     const pulseGrid = document.getElementById("pulse-grid");
-    if (pulseGrid) {
-      const pulsePool = [...stays].sort((a, b) => {
+    const pulseViewport = document.getElementById("pulse-viewport");
+    const pulseControls = document.getElementById("pulse-controls");
+    const pulsePrevious = document.getElementById("pulse-prev");
+    const pulseNext = document.getElementById("pulse-next");
+    const pulseToggle = document.getElementById("pulse-toggle");
+    if (pulseGrid && pulseViewport) {
+      const pulsePool = stays
+        .filter((stay) => stay.image && stay.image.url)
+        .sort((a, b) => {
         const categoryBonus = (stay) =>
           ["Amazing Pool", "Iconic Cities", "Mountains", "Farms"].includes(stay.category) ? 1 : 0;
         return categoryBonus(b) - categoryBonus(a);
       });
-      const pulseStays = pulsePool.slice(0, 3);
-      pulseGrid.replaceChildren(...pulseStays.map((stay) => {
+      pulseGrid.replaceChildren(...pulsePool.map((stay) => {
         const location = [stay.location, stay.country].filter(Boolean).join(", ");
-        const image = stay.image && stay.image.url ? stay.image.url : "";
         const price = Number.isFinite(Number(stay.price))
           ? `From ₹${Number(stay.price).toLocaleString("en-IN")} / night`
           : "Explore availability";
         const card = document.createElement("a");
         card.className = "pulse-card";
         card.href = `/listings/${encodeURIComponent(stay._id)}`;
+        if (/\bosaka\b/i.test([stay.title, stay.location, stay.country].filter(Boolean).join(" "))) {
+          card.classList.add("pulse-card-osaka");
+        }
 
         const photo = document.createElement("img");
-        photo.src = image;
+        photo.src = stay.image.url;
         photo.alt = stay.title ? `Photo of ${stay.title}` : "Wanderlust stay";
         photo.loading = "lazy";
 
@@ -847,6 +1937,79 @@
         card.append(photo, copy);
         return card;
       }));
+
+      const pulseCards = [...pulseGrid.querySelectorAll(".pulse-card")];
+      if (pulseCards.length > 1) {
+        pulseControls.hidden = false;
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let pulseUserPaused = reducedMotion;
+        let pointerPaused = false;
+        let focusPaused = false;
+        let pulseTimer;
+
+        const isPulsePaused = () => pulseUserPaused || pointerPaused || focusPaused;
+        const updatePulseToggle = () => {
+          const paused = isPulsePaused();
+          pulseToggle.setAttribute("aria-pressed", String(paused));
+          pulseToggle.setAttribute(
+            "aria-label",
+            paused ? "Play destination slider" : "Pause destination slider"
+          );
+          pulseToggle.innerHTML = `<i class="fa-solid fa-${paused ? "play" : "pause"}" aria-hidden="true"></i>`;
+        };
+
+        const scrollPulse = (direction) => {
+          const maxScroll = pulseViewport.scrollWidth - pulseViewport.clientWidth;
+          if (maxScroll <= 1) return;
+          const firstCard = pulseGrid.querySelector(".pulse-card");
+          const gap = parseFloat(window.getComputedStyle(pulseGrid).gap) || 0;
+          const step = firstCard.getBoundingClientRect().width + gap;
+          const atStart = pulseViewport.scrollLeft <= 2;
+          const atEnd = maxScroll - pulseViewport.scrollLeft <= 2;
+          const target = direction > 0 && atEnd
+            ? 0
+            : direction < 0 && atStart
+              ? maxScroll
+              : Math.max(0, Math.min(maxScroll, pulseViewport.scrollLeft + direction * step));
+          pulseViewport.scrollTo({ left: target, behavior: "smooth" });
+        };
+
+        const updatePulsePlayback = () => {
+          window.clearInterval(pulseTimer);
+          pulseTimer = undefined;
+          if (!isPulsePaused()) {
+            pulseTimer = window.setInterval(() => scrollPulse(1), 2000);
+          }
+          updatePulseToggle();
+        };
+
+        pulsePrevious.addEventListener("click", () => scrollPulse(-1));
+        pulseNext.addEventListener("click", () => scrollPulse(1));
+        pulseToggle.addEventListener("click", () => {
+          pulseUserPaused = !pulseUserPaused;
+          updatePulsePlayback();
+        });
+        pulseViewport.addEventListener("pointerenter", () => {
+          pointerPaused = true;
+          updatePulsePlayback();
+        });
+        pulseViewport.addEventListener("pointerleave", () => {
+          pointerPaused = false;
+          updatePulsePlayback();
+        });
+        pulseViewport.addEventListener("focusin", () => {
+          focusPaused = true;
+          updatePulsePlayback();
+        });
+        pulseViewport.addEventListener("focusout", (event) => {
+          if (!pulseViewport.contains(event.relatedTarget)) {
+            focusPaused = false;
+            updatePulsePlayback();
+          }
+        });
+        updatePulseToggle();
+        if (!isPulsePaused()) pulseTimer = window.setInterval(() => scrollPulse(1), 2000);
+      }
     }
   })();
 </script>

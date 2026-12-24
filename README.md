@@ -6,11 +6,6 @@ details with images, leave reviews, and interact with listings through likes and
 shares.
 
 ## Screenshots
-
-### Welcome Page
-
-![Wanderlust welcome page](README-images/welcome-page.png)
-
 ### Login Page
 
 ![Wanderlust login page](README-images/login-page.png)

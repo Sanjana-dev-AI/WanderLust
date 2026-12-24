@@ -1032,6 +1032,7 @@ animation:borderMove 5s linear infinite;
 
 </style>
 
+<div class="romantic-scene-background" aria-hidden="true"></div>
 <div class="destination-rain-layer" id="destinationRain" data-category="All" aria-hidden="true"></div>
 
 <!-- ===== FILTERS ===== -->
@@ -1227,13 +1228,41 @@ document.querySelectorAll(".card-icons").forEach(card => {
 
 body {
   border: 0;
-  background:
-    radial-gradient(ellipse at 12% 10%, rgba(147, 197, 253, 0.3), transparent 34%),
-    radial-gradient(ellipse at 88% 18%, rgba(216, 180, 254, 0.24), transparent 32%),
-    linear-gradient(135deg, #f8fafc 0%, #eef2ff 52%, #fff7ed 100%);
+  background: #30243a;
   background-attachment: fixed;
   color: #1e293b;
   animation: none;
+}
+
+.romantic-scene-background {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background-color: #30243a;
+}
+
+.romantic-scene-background::before,
+.romantic-scene-background::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.romantic-scene-background::before {
+  background: url("/images/explore-couple-background.png") center 42% / cover no-repeat;
+  filter: blur(14px) brightness(0.58);
+  transform: scale(1.06);
+}
+
+.romantic-scene-background::after {
+  background-image:
+    linear-gradient(rgba(9, 17, 22, 0.28), rgba(9, 17, 22, 0.32)),
+    url("/images/explore-couple-background.png");
+  background-position: center, right 5% center;
+  background-size: cover, contain;
+  background-repeat: no-repeat;
 }
 
 #filters {

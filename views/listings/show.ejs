@@ -667,7 +667,7 @@ footer {
   }
 
   .map-section h2 {
-    color: #172033;
+    color: #2c898e;
     font-size: clamp(1.25rem, 3vw, 1.75rem);
     margin-bottom: 4px;
   }
@@ -723,11 +723,14 @@ footer {
 
   /* Keep these rules after the legacy page styles so they remain responsive. */
   body {
-    background:
-      radial-gradient(ellipse at 12% 8%, rgba(147, 197, 253, 0.34), transparent 34%),
-      radial-gradient(ellipse at 88% 18%, rgba(216, 180, 254, 0.28), transparent 32%),
-      linear-gradient(135deg, #f8fafc 0%, #eef2ff 52%, #fff7ed 100%);
+    background-color: #d93f14;
+    background-image:
+      linear-gradient(rgba(23, 202, 17, 0.34), rgba(199, 11, 155, 0.42)),
+      url("/images/listing-details-background.png");
     background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
     animation: none;
     color: #1f2937;
   }
@@ -743,10 +746,10 @@ footer {
     min-height: 480px;
     margin: 86px auto 40px;
     flex-wrap: nowrap;
-    background: #fff;
-    border: 1px solid #e5e7eb;
+    background: #2cd826;
+    border: 1px solid #881818;
     border-radius: 18px;
-    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+    box-shadow: 0 18px 45px rgba(246, 6, 6, 0.12);
     overflow: hidden;
     position: relative;
   }
@@ -1086,8 +1089,10 @@ footer {
 
   .review-login-note {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+    min-width: 0;
     gap: 16px;
     margin-bottom: 28px;
     padding: 16px 18px;
@@ -1097,13 +1102,19 @@ footer {
   }
 
   .review-login-note p {
+    flex: 1 1 18rem;
+    min-width: 0;
     margin: 0;
     color: #dbeafe;
+    overflow-wrap: anywhere;
   }
 
   .review-login-note .edit-btn {
     min-width: 0;
-    white-space: nowrap;
+    max-width: 100%;
+    padding: 10px 16px;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   .reviews-section h3 {
@@ -1189,6 +1200,169 @@ footer {
     background: linear-gradient(135deg, #2563eb, #7c3aed);
   }
 
+  :root {
+    --details-rainbow-surface: linear-gradient(
+      115deg,
+      #d11522 0%,
+      #fff7ed 16%,
+      #fefce8 32%,
+      #f0fdf4 48%,
+      #eff6ff 64%,
+      #eef2ff 80%,
+      #faf5ff 100%
+    );
+  }
+
+  .listing-container,
+  .listing-details,
+  .map-section,
+  .reviews-section,
+  #reviewForm,
+  .review-login-note,
+  .review-item,
+  .reviews-empty,
+  .listing-price-card,
+  .listing-details h1,
+  .weather-mood,
+  .listing-details li:nth-child(1),
+  .listing-details li:nth-child(2),
+  .listing-details li:nth-child(3) {
+    background: var(--details-rainbow-surface);
+  }
+
+  .listing-details,
+  .map-section,
+  .reviews-section,
+  #reviewForm {
+    color: #334155;
+  }
+
+  .map-section h2,
+  .reviews-section h2,
+  .reviews-section h3,
+  #reviewForm label {
+    color: #312e81;
+  }
+
+  .map-location,
+  #mapStatus,
+  .reviews-intro,
+  .review-login-note p,
+  .review-content p,
+  .reviews-empty {
+    color: #475569;
+  }
+
+  .reviews-count {
+    border-color: #c7d2fe;
+    background: rgba(255, 255, 255, 0.78);
+    color: #3730a3;
+  }
+
+  #reviewForm select,
+  #reviewForm textarea {
+    border-color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.88);
+    color: #1e293b;
+  }
+
+  #reviewForm select:focus,
+  #reviewForm textarea:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  }
+
+  .review-content strong {
+    color: #172033;
+  }
+
+  .listing-price-card {
+    border-color: #fed7aa;
+    color: #9a3412;
+  }
+
+  .listing-price-card strong {
+    color: #9a3412;
+  }
+
+  .listing-price-card span {
+    border-color: #fed7aa;
+    background: #fff;
+    color: #c2410c;
+  }
+
+  .listing-details h1 {
+    margin-bottom: 12px;
+    padding: 0.75rem 1rem;
+    border-left: 4px solid #4f46e5;
+    border-radius: 0.85rem;
+    color: #312e81;
+  }
+
+  .weather-mood {
+    border-color: #bae6fd;
+    color: #075985;
+  }
+
+  .listing-details ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .listing-details li {
+    min-width: 0;
+    margin: 0;
+    padding: 0.8rem 0.9rem 0.8rem 1.5rem;
+    border: 1px solid transparent;
+    border-left-width: 4px;
+    border-radius: 0.85rem;
+    color: #334155;
+    box-shadow: 0 5px 14px rgba(15, 23, 42, 0.07);
+    overflow-wrap: anywhere;
+  }
+
+  .listing-details li::before {
+    position: absolute;
+    top: 0.8rem;
+    left: 0.65rem;
+    width: auto;
+    margin: 0;
+  }
+
+  .listing-details li:nth-child(1) {
+    grid-column: 1 / -1;
+    border-color: #fed7aa;
+    border-left-color: #ea580c;
+  }
+
+  .listing-details li:nth-child(1)::before {
+    color: #ea580c;
+  }
+
+  .listing-details li:nth-child(2) {
+    border-color: #c7d2fe;
+    border-left-color: #4f46e5;
+  }
+
+  .listing-details li:nth-child(2)::before {
+    color: #4f46e5;
+  }
+
+  .listing-details li:nth-child(3) {
+    border-color: #bae6fd;
+    border-left-color: #0284c7;
+  }
+
+  .listing-details li:nth-child(3)::before {
+    color: #0284c7;
+  }
+
   @media (max-width: 576px) {
     .reviews-section,
     .map-section {
@@ -1205,9 +1379,23 @@ footer {
       flex-direction: column;
     }
 
+    .review-login-note .edit-btn {
+      align-self: flex-start;
+    }
+
     .review-item {
       flex-direction: row;
       padding: 14px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .listing-details ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .listing-details li:nth-child(1) {
+      grid-column: auto;
     }
   }
 
@@ -1347,13 +1535,6 @@ footer {
 </div>
 
 <script>
-  const listingImage = document.querySelector(".listing-image");
-  document.body.style.backgroundImage =
-    `linear-gradient(135deg, rgba(248,250,252,0.78), rgba(224,231,255,0.72)), url("${listingImage.src}")`;
-  document.body.style.backgroundAttachment = "fixed";
-  document.body.style.backgroundPosition = "center";
-  document.body.style.backgroundSize = "cover";
-
   const regionText = document.querySelector(".map-location").textContent;
   const coldPlaces = /\b(aspen|banff|canada|switzerland|verbier|montana|new hampshire|scottish highlands|arctic|alps)\b/i;
   const rainTheme = coldPlaces.test(regionText) ? "cold" : "summer";
